@@ -8,14 +8,15 @@
 <meta name="theme-color" content="#062a4a">
 <title>海洋消消乐</title>
 <style>
+  :root{--bg1:#2aa0d2;--bg2:#0f6394;--bg3:#08375e;--bg4:#041b33;--panel1:rgba(26,88,136,.97);--panel2:rgba(7,36,64,.99);--ov:rgba(3,20,38,.72);--chip:rgba(3,25,48,.92);--border:rgba(140,220,255,.36);--line:rgba(170,230,255,.34)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0;overflow:hidden;background:#05203b}
+  html,body{height:100%;margin:0;overflow:hidden;background:var(--bg4);transition:background .3s ease}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
     color:#eaf8ff;user-select:none;-webkit-user-select:none;touch-action:manipulation;
     position:fixed;inset:0;overscroll-behavior:none;-webkit-touch-callout:none;
   }
-  .bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(130% 100% at 50% -20%,#2aa0d2 0%,#0f6394 30%,#08375e 62%,#041b33 100%)}
+  .bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(130% 100% at 50% -20%,var(--bg1) 0%,var(--bg2) 30%,var(--bg3) 62%,var(--bg4) 100%);transition:background .3s ease}
   .bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 2px,transparent 2px 28px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 62%);mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 62%)}
   .bubbles{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
   .bubbles i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(160,225,255,.12) 60%,rgba(255,255,255,0) 72%);border:1px solid rgba(255,255,255,.22);animation:rise linear infinite}
@@ -96,8 +97,8 @@
   .col-head{height:20px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;color:rgba(214,244,255,.8);letter-spacing:.3px}
   .col-body{
     flex:1;min-height:0;position:relative;border-radius:14px;padding:2px;display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:var(--vgap,4px);
-    background:linear-gradient(180deg,rgba(165,228,255,.16),rgba(6,44,78,.4));
-    border:1px solid rgba(170,230,255,.34);
+    background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(0,18,32,.42));
+    border:1px solid var(--line);
     box-shadow:inset 0 2px 10px rgba(0,8,20,.3),0 6px 14px rgba(0,10,25,.22);
     transition:border-color .15s ease,box-shadow .15s ease;
   }
@@ -138,14 +139,14 @@
 
   .float-pop{
     position:absolute;left:50%;top:42%;z-index:45;padding:10px 18px;border-radius:999px;white-space:nowrap;pointer-events:none;
-    background:rgba(4,30,56,.92);border:1px solid rgba(255,224,138,.6);color:#ffe08a;font-weight:900;font-size:16px;
+    background:var(--chip);border:1px solid rgba(255,224,138,.6);color:#ffe08a;font-weight:900;font-size:16px;
     box-shadow:0 10px 30px rgba(0,0,0,.4);animation:floatPop 1.05s ease forwards;
   }
   @keyframes floatPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
 
   .toast{
     position:absolute;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:60;
-    background:rgba(3,25,48,.92);border:1px solid rgba(255,255,255,.22);color:#fff;
+    background:var(--chip);border:1px solid rgba(255,255,255,.22);color:#fff;
     padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;
     box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92%;overflow:hidden;text-overflow:ellipsis;
   }
@@ -153,14 +154,14 @@
 
   .overlay{
     position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:22px;
-    background:rgba(3,20,38,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    background:var(--ov);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     opacity:0;pointer-events:none;transition:opacity .22s ease;
   }
   .overlay.show{opacity:1;pointer-events:auto}
   .card{
     width:100%;max-width:350px;max-height:100%;overflow:auto;text-align:center;border-radius:24px;padding:22px 18px;
-    background:linear-gradient(180deg,rgba(26,88,136,.97),rgba(7,36,64,.99));
-    border:1px solid rgba(140,220,255,.36);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);
+    background:linear-gradient(180deg,var(--panel1),var(--panel2));
+    border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);
     transform:translateY(8px) scale(.98);transition:transform .22s ease;
   }
   .overlay.show .card{transform:translateY(0) scale(1)}
@@ -216,6 +217,24 @@
   .lv.locked{opacity:.38;cursor:default}
   .lv.current{border-color:#ffe08a;box-shadow:0 0 0 2px rgba(255,224,138,.35),0 0 14px rgba(255,224,138,.25);background:rgba(255,224,138,.14)}
 
+  .theme-row{display:flex;align-items:center;gap:8px;margin:2px 0 2px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .theme-label{font-size:12px;color:rgba(220,244,255,.75);flex:none;white-space:nowrap}
+  .theme-opts{display:flex;gap:6px;flex:1;justify-content:flex-end;min-width:0}
+  .theme-btn{flex:1;max-width:88px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 4px}
+  .theme-btn:active{transform:scale(.96)}
+  .theme-btn.active{border-color:#ffe08a;background:rgba(255,224,138,.2);color:#ffe08a;box-shadow:0 0 0 1px rgba(255,224,138,.35)}
+
+  .ach-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;text-align:left;max-height:52vh;overflow:auto}
+  .ach{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+  .ach .ai{font-size:22px;width:30px;text-align:center;flex:none;line-height:1}
+  .ach .at{min-width:0;flex:1}
+  .ach .at b{display:block;font-size:13.5px;color:#fff}
+  .ach .at small{display:block;font-size:11.5px;color:rgba(220,244,255,.7);line-height:1.35}
+  .ach .ast{font-size:11px;font-weight:800;color:rgba(220,244,255,.45);flex:none;white-space:nowrap}
+  .ach.done{border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.1)}
+  .ach.done .ast{color:#ffd166}
+  .ach.locked .ai{filter:grayscale(1);opacity:.45}
+
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 </style>
 </head>
@@ -226,12 +245,12 @@
   <div id="timebar"><i id="timeFill"></i></div>
 
   <header class="topbar">
-    <div class="logo"><em>🌊</em><span>海洋消消乐</span></div>
+    <div class="logo"><em id="logoEmoji">🌊</em><span>海洋消消乐</span></div>
     <div class="spacer"></div>
     <button class="iconbtn" id="btnUndo" title="撤销" aria-label="撤销">↩︎</button>
-    <button class="iconbtn" id="btnRestart" title="重玩本关" aria-label="重玩本关">⟳</button>
     <button class="iconbtn" id="btnHint" title="提示（每关 3 次）" aria-label="提示">💡<span class="badge" id="hintCount">3</span></button>
     <button class="iconbtn" id="btnAddCol" title="加一列空位（每关 1 次）" aria-label="加空列">➕<span class="badge" id="extraCount">1</span></button>
+    <button class="iconbtn" id="btnMagic" title="魔法一步（每关 1 次）" aria-label="魔法一步">✨<span class="badge" id="magicCount">1</span></button>
     <button class="iconbtn" id="btnLevels" title="模式与关卡" aria-label="模式与关卡">☰</button>
   </header>
 
@@ -305,13 +324,36 @@
           <span class="mc-arrow">→</span>
         </button>
       </div>
-      <div class="sub" style="margin:14px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
+      <div class="theme-row">
+        <span class="theme-label">🎨 主题</span>
+        <div class="theme-opts" id="themeOpts">
+          <button class="theme-btn" data-theme="ocean">🌊 海洋</button>
+          <button class="theme-btn" data-theme="sweet">🍭 甜品</button>
+          <button class="theme-btn" data-theme="fruit">🍉 水果</button>
+        </div>
+      </div>
+      <div class="sub" style="margin:12px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
       <div class="levels-grid" id="levelsGrid"></div>
       <div class="btn-row">
+        <button class="btn ghost" id="btnAch">🏆 成就</button>
+        <button class="btn ghost" id="btnRestart2">⟳ 重玩本关</button>
+      </div>
+      <div class="btn-row" style="margin-top:9px">
         <button class="btn ghost" id="btnHelp2">玩法说明</button>
         <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
       </div>
       <button class="btn ghost" id="btnCloseLevels" style="margin-top:9px">返回游戏</button>
+    </div>
+  </div>
+
+  <!-- 成就 -->
+  <div class="overlay" id="achOverlay">
+    <div class="card">
+      <div class="big-emoji">🏆</div>
+      <h2>成就</h2>
+      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">14</b> · 慢慢收集吧</div>
+      <div class="ach-list" id="achList"></div>
+      <button class="btn ghost" id="btnCloseAch">返回</button>
     </div>
   </div>
 
@@ -325,9 +367,10 @@
         <p><i>②</i><span>图标只能放到<b>空列</b>，或顶上是<b>相同图案</b>的列里。</span></p>
         <p><i>③</i><span>带 <b>?</b> 的蓝色格子是被遮住的图标，等它露到最上面就会翻开。</span></p>
         <p><i>④</i><span>把<b>每一列都整理成相同图案</b>（空列也可以），就通关啦！</span></p>
-        <p><i>⑤</i><span>道具：<b>💡 提示</b> 每关 3 次，会标出该走的列；<b>➕ 加空列</b> 每关 1 次，卡住时多一格空位。</span></p>
+        <p><i>⑤</i><span>道具：<b>💡 提示</b>（每关 3 次）标出该走的列；<b>➕ 加空列</b>（每关 1 次）多一格空位；<b>✨ 魔法一步</b>（每关 1 次）自动替你走最优一步。</span></p>
         <p><i>⑥</i><span>连续成功移动会累计 <b>🔥 连击</b>，连击越高每步得分越多；整理满一列还有 <b>+30 分</b>。</span></p>
-        <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
+        <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
+        <p><i>⑧</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（海洋 / 甜品 / 水果）、查看 🏆 成就、重玩本关和开关音效。</span></p>
       </div>
       <button class="btn" id="btnCloseHelp" style="margin-top:8px">开始整理</button>
     </div>
@@ -342,37 +385,127 @@
 'use strict';
 
 /* ---------------- 数据与存档 ---------------- */
-const TYPES = [
-  {e:'🐠', name:'热带鱼', c1:'#9df3d8', c2:'#12b5a2', glow:'rgba(60,230,200,.7)'},
-  {e:'🐡', name:'河豚',   c1:'#fff0a0', c2:'#f0b400', glow:'rgba(255,210,70,.7)'},
-  {e:'🐬', name:'海豚',   c1:'#b5e0ff', c2:'#2a8cf0', glow:'rgba(90,180,255,.7)'},
-  {e:'🦈', name:'鲨鱼',   c1:'#e2edf7', c2:'#6488b3', glow:'rgba(150,190,230,.7)'},
-  {e:'🦀', name:'螃蟹',   c1:'#ffc2a6', c2:'#ef5a2c', glow:'rgba(255,130,80,.7)'},
-  {e:'⭐', name:'海星',   c1:'#fff0a8', c2:'#f59e0b', glow:'rgba(255,210,90,.7)'},
-  {e:'🐙', name:'章鱼',   c1:'#ffb5da', c2:'#e5489b', glow:'rgba(255,120,190,.7)'},
-  {e:'🐢', name:'海龟',   c1:'#c8f3ad', c2:'#38a169', glow:'rgba(110,210,130,.7)'},
-  {e:'🦑', name:'鱿鱼',   c1:'#e0c2ff', c2:'#8b5cf6', glow:'rgba(170,120,255,.7)'},
-  {e:'🐳', name:'鲸鱼',   c1:'#b3d0ff', c2:'#3b5bdb', glow:'rgba(100,130,255,.7)'},
-  {e:'🦞', name:'龙虾',   c1:'#ffb1b1', c2:'#e03131', glow:'rgba(255,110,110,.7)'},
-  {e:'🦐', name:'小虾',   c1:'#ffdcb5', c2:'#f97316', glow:'rgba(255,160,90,.7)'}
+// 三套主题皮肤：图标、名称、配色各不相同
+const THEMES = {
+  ocean: {
+    key:'ocean', name:'海洋', logo:'🌊',
+    bg:['#2aa0d2','#0f6394','#08375e','#041b33'],
+    panel:['rgba(26,88,136,.97)','rgba(7,36,64,.99)'],
+    ov:'rgba(3,20,38,.72)', chip:'rgba(3,25,48,.92)',
+    border:'rgba(140,220,255,.36)', line:'rgba(170,230,255,.34)',
+    types:[
+      {e:'🐠', name:'热带鱼', c1:'#9df3d8', c2:'#12b5a2', glow:'rgba(60,230,200,.7)'},
+      {e:'🐡', name:'河豚',   c1:'#fff0a0', c2:'#f0b400', glow:'rgba(255,210,70,.7)'},
+      {e:'🐬', name:'海豚',   c1:'#b5e0ff', c2:'#2a8cf0', glow:'rgba(90,180,255,.7)'},
+      {e:'🦈', name:'鲨鱼',   c1:'#e2edf7', c2:'#6488b3', glow:'rgba(150,190,230,.7)'},
+      {e:'🦀', name:'螃蟹',   c1:'#ffc2a6', c2:'#ef5a2c', glow:'rgba(255,130,80,.7)'},
+      {e:'⭐', name:'海星',   c1:'#fff0a8', c2:'#f59e0b', glow:'rgba(255,210,90,.7)'},
+      {e:'🐙', name:'章鱼',   c1:'#ffb5da', c2:'#e5489b', glow:'rgba(255,120,190,.7)'},
+      {e:'🐢', name:'海龟',   c1:'#c8f3ad', c2:'#38a169', glow:'rgba(110,210,130,.7)'},
+      {e:'🦑', name:'鱿鱼',   c1:'#e0c2ff', c2:'#8b5cf6', glow:'rgba(170,120,255,.7)'},
+      {e:'🐳', name:'鲸鱼',   c1:'#b3d0ff', c2:'#3b5bdb', glow:'rgba(100,130,255,.7)'},
+      {e:'🦞', name:'龙虾',   c1:'#ffb1b1', c2:'#e03131', glow:'rgba(255,110,110,.7)'},
+      {e:'🦐', name:'小虾',   c1:'#ffdcb5', c2:'#f97316', glow:'rgba(255,160,90,.7)'}
+    ]
+  },
+  sweet: {
+    key:'sweet', name:'甜品', logo:'🍭',
+    bg:['#ff9ec4','#d9559b','#7a2d6b','#34123c'],
+    panel:['rgba(140,52,104,.97)','rgba(52,18,58,.99)'],
+    ov:'rgba(32,8,30,.72)', chip:'rgba(40,10,36,.92)',
+    border:'rgba(255,190,225,.38)', line:'rgba(255,200,230,.34)',
+    types:[
+      {e:'🍩', name:'甜甜圈', c1:'#ffc2dc', c2:'#ec4899', glow:'rgba(255,120,180,.7)'},
+      {e:'🧁', name:'纸杯蛋糕', c1:'#ffe1b0', c2:'#f59e0b', glow:'rgba(255,200,100,.7)'},
+      {e:'🍪', name:'曲奇',   c1:'#f1d3a8', c2:'#b9773a', glow:'rgba(220,170,110,.7)'},
+      {e:'🍬', name:'糖果',   c1:'#b9f0ff', c2:'#38bdf8', glow:'rgba(110,210,255,.7)'},
+      {e:'🍭', name:'棒棒糖', c1:'#ffb3c7', c2:'#f43f5e', glow:'rgba(255,120,150,.7)'},
+      {e:'🍫', name:'巧克力', c1:'#d6a77a', c2:'#7c3f1d', glow:'rgba(190,130,80,.7)'},
+      {e:'🍰', name:'草莓蛋糕', c1:'#ffd0d8', c2:'#fb7185', glow:'rgba(255,150,170,.7)'},
+      {e:'🍮', name:'焦糖布丁', c1:'#ffe9a6', c2:'#d99a1c', glow:'rgba(255,210,110,.7)'},
+      {e:'🥧', name:'苹果派', c1:'#ffdf9e', c2:'#e0a02a', glow:'rgba(255,200,110,.7)'},
+      {e:'🍡', name:'三色团子', c1:'#d8f5c8', c2:'#65a30d', glow:'rgba(160,220,120,.7)'},
+      {e:'🍦', name:'冰淇淋', c1:'#d9ecff', c2:'#60a5fa', glow:'rgba(140,190,255,.7)'},
+      {e:'🧇', name:'华夫饼', c1:'#ffd9a0', c2:'#c2701c', glow:'rgba(255,190,110,.7)'}
+    ]
+  },
+  fruit: {
+    key:'fruit', name:'水果', logo:'🍉',
+    bg:['#9fe27a','#2f9e6a','#0c5a45','#04241d'],
+    panel:['rgba(30,100,78,.97)','rgba(6,38,32,.99)'],
+    ov:'rgba(4,22,18,.72)', chip:'rgba(5,28,22,.92)',
+    border:'rgba(180,245,210,.36)', line:'rgba(190,240,215,.32)',
+    types:[
+      {e:'🍎', name:'苹果',   c1:'#ffb3b3', c2:'#e03131', glow:'rgba(255,120,120,.7)'},
+      {e:'🍊', name:'橘子',   c1:'#ffd8a0', c2:'#f97316', glow:'rgba(255,170,90,.7)'},
+      {e:'🍋', name:'柠檬',   c1:'#fff2a0', c2:'#eab308', glow:'rgba(255,225,100,.7)'},
+      {e:'🍇', name:'葡萄',   c1:'#e2c8ff', c2:'#8b5cf6', glow:'rgba(180,140,255,.7)'},
+      {e:'🍉', name:'西瓜',   c1:'#ffb0c0', c2:'#e11d48', glow:'rgba(255,130,150,.7)'},
+      {e:'🍓', name:'草莓',   c1:'#ffc2cf', c2:'#ec4899', glow:'rgba(255,140,180,.7)'},
+      {e:'🍑', name:'桃子',   c1:'#ffd1c2', c2:'#fb7185', glow:'rgba(255,160,150,.7)'},
+      {e:'🍍', name:'菠萝',   c1:'#fff0a8', c2:'#e0a800', glow:'rgba(255,215,110,.7)'},
+      {e:'🥝', name:'奇异果', c1:'#c8f5a8', c2:'#65a30d', glow:'rgba(160,220,110,.7)'},
+      {e:'🍒', name:'樱桃',   c1:'#ff9aa2', c2:'#be123c', glow:'rgba(255,120,130,.7)'},
+      {e:'🥥', name:'椰子',   c1:'#f0e2c8', c2:'#a16207', glow:'rgba(210,180,130,.7)'},
+      {e:'🥭', name:'芒果',   c1:'#ffe08a', c2:'#f59e0b', glow:'rgba(255,200,90,.7)'}
+    ]
+  }
+};
+
+// 成就定义：条件基于存档统计
+const ACHIEVEMENTS = [
+  {id:'first_win',    icon:'🐣', name:'第一次整理', desc:'任意模式通关一关', cond:function(st){ return (st.wins||0) >= 1; }},
+  {id:'no_undo',      icon:'⚡', name:'一气呵成',   desc:'不撤销直接通关任意一关', cond:function(st){ return (st.noUndoWins||0) >= 1; }},
+  {id:'combo10',      icon:'🔥', name:'连击小达人', desc:'单次连击达到 10', cond:function(st){ return (st.maxCombo||0) >= 10; }},
+  {id:'combo20',      icon:'🌋', name:'连击狂人',   desc:'单次连击达到 20', cond:function(st){ return (st.maxCombo||0) >= 20; }},
+  {id:'ten_levels',   icon:'🗺️', name:'小有心得',   desc:'经典模式累计通过 10 关', cond:function(st){ return (st.classicWins||0) >= 10; }},
+  {id:'thirty_levels',icon:'👑', name:'全关清道夫', desc:'经典模式累计通过 30 关', cond:function(st){ return (st.classicWins||0) >= 30; }},
+  {id:'three_star',   icon:'⭐', name:'三星收藏家', desc:'累计 10 关拿到三星', cond:function(st){ return (st.threeStarWins||0) >= 10; }},
+  {id:'daily3',       icon:'📅', name:'打卡新星',   desc:'每日挑战连续打卡 3 天', cond:function(st, sv){ return Math.max(st.dailyMaxStreak||0, sv.daily.streak||0) >= 3; }},
+  {id:'daily7',       icon:'📆', name:'自律达人',   desc:'每日挑战连续打卡 7 天', cond:function(st, sv){ return Math.max(st.dailyMaxStreak||0, sv.daily.streak||0) >= 7; }},
+  {id:'timed1000',    icon:'⏱️', name:'手速初成',   desc:'限时挑战单局达到 1000 分', cond:function(st, sv){ return (sv.timedBest||0) >= 1000; }},
+  {id:'timed3000',    icon:'🚀', name:'限时王者',   desc:'限时挑战单局达到 3000 分', cond:function(st, sv){ return (sv.timedBest||0) >= 3000; }},
+  {id:'themes',       icon:'🎨', name:'换装达人',   desc:'体验全部 3 套主题皮肤', cond:function(st, sv){ return ['ocean','sweet','fruit'].every(function(k){ return (sv.themesUsed||'ocean').indexOf(k) !== -1; }); }},
+  {id:'hints10',      icon:'💡', name:'善用提示',   desc:'累计使用提示 10 次', cond:function(st){ return (st.hintsUsed||0) >= 10; }},
+  {id:'magic5',       icon:'✨', name:'魔法学徒',   desc:'累计使用魔法一步 5 次', cond:function(st){ return (st.magicUsed||0) >= 5; }}
 ];
+
 const SAVE_KEY = 'ocean-sort-save-v1';
+const DEFAULT_STATS = {
+  wins:0, classicWins:0, threeStarWins:0, maxCombo:0, dailyMaxStreak:0,
+  noUndoWins:0, hintsUsed:0, magicUsed:0
+};
 const DEFAULT_SAVE = {
   unlocked:1, level:1, best:{}, bestScore:{}, sound:true, seenHelp:false,
-  daily:{last:'', streak:0, best:0}, timedBest:0
+  daily:{last:'', streak:0, best:0}, timedBest:0,
+  theme:'ocean', themesUsed:'ocean', stats:DEFAULT_STATS, ach:{}
 };
 const MAX_LEVEL_SHOWN = 30;
 const HINTS_PER_LEVEL = 3;
 const EXTRA_COLS_PER_LEVEL = 1;
+const MAGIC_PER_LEVEL = 1;
 
 function loadSave(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
     if(!raw) return JSON.parse(JSON.stringify(DEFAULT_SAVE));
     const s = JSON.parse(raw);
-    const out = Object.assign({}, DEFAULT_SAVE, s, {best:s.best||{}, bestScore:s.bestScore||{}});
+    const out = Object.assign({}, DEFAULT_SAVE, s, {best:s.best||{}, bestScore:s.bestScore||{}, ach:s.ach||{}});
     out.daily = Object.assign({last:'', streak:0, best:0}, s.daily || {});
     out.timedBest = s.timedBest || 0;
+    out.theme = THEMES[s.theme] ? s.theme : 'ocean';
+    out.themesUsed = s.themesUsed || 'ocean';
+    if(!s.stats){
+      // 旧存档：按已有进度估算统计，避免成就从零开始
+      const st = JSON.parse(JSON.stringify(DEFAULT_STATS));
+      st.wins = Math.max(0, (out.unlocked || 1) - 1);
+      st.classicWins = st.wins;
+      Object.keys(out.best).forEach(function(k){ if(out.best[k] && out.best[k].stars === 3) st.threeStarWins++; });
+      st.dailyMaxStreak = out.daily.streak || 0;
+      out.stats = st;
+    }else{
+      out.stats = Object.assign({}, DEFAULT_STATS, s.stats);
+    }
     return out;
   }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_SAVE)); }
 }
@@ -380,6 +513,9 @@ function persistSave(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){}
 }
 let save = loadSave();
+let currentTheme = THEMES[save.theme] || THEMES.ocean;
+let TYPES = currentTheme.types;
+let achQueue = [], achTimer = 0;
 
 /* ---------------- 工具 ---------------- */
 function mulberry32(a){
@@ -580,6 +716,8 @@ function makeState(opts){
     combo: 0,
     hintsLeft: opts.hintsLeft != null ? opts.hintsLeft : HINTS_PER_LEVEL,
     extraLeft: opts.extraLeft != null ? opts.extraLeft : EXTRA_COLS_PER_LEVEL,
+    magicLeft: opts.magicLeft != null ? opts.magicLeft : MAGIC_PER_LEVEL,
+    usedUndo: false,
     hint: null
   };
 }
@@ -621,7 +759,7 @@ function startDaily(){
   closeAllOverlays();
   afterNewState();
   if(save.daily && save.daily.last === key) toast('今日已完成 ✓ 可以继续刷新最佳步数');
-  else toast('今日挑战：7 种海洋生物 · 9 列');
+  else toast('今日挑战：7 种图标 · 9 列');
 }
 
 /* ---------------- 限时挑战 ---------------- */
@@ -646,7 +784,7 @@ function startTimedRound(){
   const cfg = timedCfgFor(timed.cleared);
   const seed = ((Date.now() & 0x7fffffff) ^ Math.imul(timed.cleared + 1, 2654435761)) >>> 0;
   const g = generateWith(mulberry32(seed), cfg);
-  state = makeState({mode:'timed', level:timed.cleared + 1, cfg:g.cfg, cols:g.cols, hintsLeft:0, extraLeft:0});
+  state = makeState({mode:'timed', level:timed.cleared + 1, cfg:g.cfg, cols:g.cols, hintsLeft:0, extraLeft:0, magicLeft:0});
   state.hint = null;
   clearTimeout(hintTimer);
   render();
@@ -690,6 +828,7 @@ function endTimed(){
   updateComboBadge();
   const score = timed.score, cleared = timed.cleared;
   if(score > (save.timedBest || 0)){ save.timedBest = score; persistSave(); }
+  checkAchievements();
   $('timedScore').textContent = score;
   $('timedCleared').textContent = cleared;
   $('timedBest').textContent = save.timedBest || 0;
@@ -794,9 +933,10 @@ function updateHud(){
   $('btnUndo').classList.toggle('off', state.undos.length === 0);
   $('hintCount').textContent = state.hintsLeft;
   $('extraCount').textContent = state.extraLeft;
+  $('magicCount').textContent = state.magicLeft;
   $('btnHint').classList.toggle('off', state.hintsLeft <= 0 || state.mode === 'timed');
   $('btnAddCol').classList.toggle('off', state.extraLeft <= 0 || state.mode === 'timed');
-  $('btnRestart').classList.toggle('off', state.mode === 'timed');
+  $('btnMagic').classList.toggle('off', state.magicLeft <= 0 || state.mode === 'timed');
   if(state.mode === 'timed'){ updateTimedUI(); return; }
   $('pillLevel').innerHTML = state.mode === 'daily' ? '📅 <b>每日挑战</b>' : '第 <b>' + state.level + '</b> 关';
   $('pillMoves').innerHTML = '步数 <b>' + state.moves + '</b>';
@@ -915,6 +1055,11 @@ function onColumn(ci){
   state.sel = null;
   state.combo++;
   state.score += 10 * Math.min(state.combo, 8);
+  if(state.combo > (save.stats.maxCombo || 0)){
+    save.stats.maxCombo = state.combo;
+    persistSave();
+    checkAchievements();
+  }
 
   let newDone = 0;
   state.cols.forEach(function(c, idx){
@@ -996,9 +1141,14 @@ function winGame(){
   if(!save.bestScore[level] || state.score > save.bestScore[level]) save.bestScore[level] = state.score;
   if(level + 1 > save.unlocked) save.unlocked = Math.min(level + 1, 999);
   save.level = level + 1;
+  save.stats.wins = (save.stats.wins || 0) + 1;
+  save.stats.classicWins = (save.stats.classicWins || 0) + 1;
+  if(!state.usedUndo) save.stats.noUndoWins = (save.stats.noUndoWins || 0) + 1;
+  if(stars === 3) save.stats.threeStarWins = (save.stats.threeStarWins || 0) + 1;
   persistSave();
+  checkAchievements();
 
-  $('winEmoji').textContent = ['🐬','🐙','🐳','🐠','🦀','🐢','🦑','⭐'][level % 8];
+  $('winEmoji').textContent = TYPES[(level - 1) % TYPES.length].e;
   $('winTitle').textContent = level >= MAX_LEVEL_SHOWN ? '太厉害了，全部通关！' : '第 ' + level + ' 关完成！';
   $('winSub').textContent = moves <= state.par ? '步数超省，海底整理大师！' : '海底恢复整洁啦';
   $('winStars').innerHTML = [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>'; }).join('');
@@ -1023,7 +1173,11 @@ function finishDailyWin(){
   const moves = state.moves;
   if(!d.best || moves < d.best) d.best = moves;
   save.daily = d;
+  save.stats.wins = (save.stats.wins || 0) + 1;
+  if(!state.usedUndo) save.stats.noUndoWins = (save.stats.noUndoWins || 0) + 1;
+  if(d.streak > (save.stats.dailyMaxStreak || 0)) save.stats.dailyMaxStreak = d.streak;
   persistSave();
+  checkAchievements();
 
   const stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
   $('winEmoji').textContent = '📅';
@@ -1066,6 +1220,7 @@ function undo(){
   const snap = state.undos.pop();
   clearHint();
   restoreSnap(snap);
+  state.usedUndo = true;
   sfx('drop');
   render();
   updateTray();
@@ -1116,17 +1271,41 @@ function heuristicMove(){
   return best;
 }
 
+function findBestMove(){
+  if(!state) return null;
+  const plain = state.cols.map(function(c){ return c.map(function(t){ return t.t; }); });
+  const path = solvePath(plain, state.cap, 30000);
+  if(path && path.length) return [path[0][0], path[0][1]];
+  return heuristicMove();
+}
+
+function useMagic(){
+  if(!state || state.win) return;
+  if(state.mode === 'timed'){ toast('限时挑战里不能用道具哦'); return; }
+  if(state.magicLeft <= 0){ toast('本关的魔法机会用完了'); return; }
+  const move = findBestMove();
+  if(!move){ toast('暂时没有可走的了，试试「加空列」吧'); return; }
+  state.magicLeft--;
+  state.sel = null;
+  clearHint();
+  clearTimeout(hintTimer);
+  save.stats.magicUsed = (save.stats.magicUsed || 0) + 1;
+  persistSave();
+  sfx('hint');
+  floatPop('✨ 魔法一步');
+  state.sel = move[0];
+  onColumn(move[1]);
+  updateHud();
+  checkAchievements();
+}
+
 function useHint(){
   if(!state || state.win) return;
   if(state.mode === 'timed'){ toast('限时挑战里不能用提示哦'); return; }
   if(state.hintsLeft <= 0){ toast('本关的提示次数用完了'); return; }
   if(state.sel !== null){ state.sel = null; updateTray(); }
 
-  let move = null;
-  const plain = state.cols.map(function(c){ return c.map(function(t){ return t.t; }); });
-  const path = solvePath(plain, state.cap, 30000);
-  if(path && path.length) move = [path[0][0], path[0][1]];
-  if(!move) move = heuristicMove();
+  const move = findBestMove();
   if(!move){ toast('暂时没有可走的了，试试「加空列」吧'); return; }
 
   const from = move[0], to = move[1];
@@ -1135,6 +1314,9 @@ function useHint(){
   const tk = srcCol[srcCol.length - 1];
   const ty = TYPES[tk.t % TYPES.length];
   state.hintsLeft--;
+  save.stats.hintsUsed = (save.stats.hintsUsed || 0) + 1;
+  persistSave();
+  checkAchievements();
   const destEmpty = state.cols[to].length === 0;
   const text = '💡 把第 ' + (from + 1) + ' 列的 ' + ty.e + ' ' + ty.name + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列');
   const id = Date.now();
@@ -1174,7 +1356,7 @@ function addColumn(){
 }
 
 /* ---------------- 弹窗 ---------------- */
-const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay'];
+const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay'];
 function openOverlay(id){
   const t = $('toast');
   if(t){ t.classList.remove('show'); }
@@ -1193,7 +1375,105 @@ function refreshModeCards(){
     ? '今日已完成 ✓ · 连续 ' + (d.streak || 1) + ' 天 · 最佳 ' + (d.best || '—') + ' 步'
     : '今日未完成' + (d.streak ? ' · 当前连续 ' + d.streak + ' 天' : ' · 每天一关，连续打卡');
   $('timedInfo').textContent = '60 秒起步 · 每过一关 +8 秒 · 最高 ' + (save.timedBest || 0) + ' 分';
+  refreshThemeButtons();
+  $('btnAch').textContent = '🏆 成就 ' + Object.keys(save.ach || {}).length + '/' + ACHIEVEMENTS.length;
   updateSoundBtn();
+}
+
+/* ---------------- 主题皮肤 & 成就 ---------------- */
+function applyTheme(){
+  const root = document.documentElement.style;
+  root.setProperty('--bg1', currentTheme.bg[0]);
+  root.setProperty('--bg2', currentTheme.bg[1]);
+  root.setProperty('--bg3', currentTheme.bg[2]);
+  root.setProperty('--bg4', currentTheme.bg[3]);
+  root.setProperty('--panel1', currentTheme.panel[0]);
+  root.setProperty('--panel2', currentTheme.panel[1]);
+  root.setProperty('--ov', currentTheme.ov);
+  root.setProperty('--chip', currentTheme.chip);
+  root.setProperty('--border', currentTheme.border);
+  root.setProperty('--line', currentTheme.line);
+  $('logoEmoji').textContent = currentTheme.logo;
+  refreshThemeButtons();
+}
+
+function refreshThemeButtons(){
+  Array.prototype.forEach.call(document.querySelectorAll('.theme-btn'), function(b){
+    b.classList.toggle('active', b.dataset.theme === save.theme);
+  });
+}
+
+function setTheme(key){
+  if(!THEMES[key]) return;
+  save.theme = key;
+  currentTheme = THEMES[key];
+  TYPES = currentTheme.types;
+  if((save.themesUsed || '').indexOf(key) === -1) save.themesUsed = (save.themesUsed || 'ocean') + ',' + key;
+  persistSave();
+  applyTheme();
+  refreshThemeButtons();
+  render();
+  updateTray();
+  updateHud();
+  updateTip();
+  checkAchievements();
+  toast('已切换主题：' + currentTheme.name);
+}
+
+function pumpAchQueue(){
+  if(achTimer || !achQueue.length) return;
+  const def = achQueue.shift();
+  toast('🏆 成就达成：' + def.name);
+  sfx('combo');
+  achTimer = setTimeout(function(){
+    achTimer = 0;
+    pumpAchQueue();
+  }, 1900);
+}
+
+function checkAchievements(){
+  if(!save.ach) save.ach = {};
+  let changed = false;
+  for(let i = 0; i < ACHIEVEMENTS.length; i++){
+    const def = ACHIEVEMENTS[i];
+    if(save.ach[def.id]) continue;
+    let ok = false;
+    try{ ok = def.cond(save.stats || {}, save); }catch(e){ ok = false; }
+    if(ok){
+      save.ach[def.id] = Date.now();
+      achQueue.push(def);
+      changed = true;
+    }
+  }
+  if(changed){
+    persistSave();
+    pumpAchQueue();
+    if($('achOverlay').classList.contains('show')) renderAchList();
+  }
+  return changed;
+}
+
+function renderAchList(){
+  const box = $('achList');
+  box.innerHTML = '';
+  let done = 0;
+  ACHIEVEMENTS.forEach(function(def){
+    const unlocked = !!(save.ach && save.ach[def.id]);
+    if(unlocked) done++;
+    const row = document.createElement('div');
+    row.className = 'ach ' + (unlocked ? 'done' : 'locked');
+    row.innerHTML = '<span class="ai">' + (unlocked ? def.icon : '🔒') + '</span>' +
+      '<span class="at"><b>' + def.name + '</b><small>' + def.desc + '</small></span>' +
+      '<span class="ast">' + (unlocked ? '已达成' : '未达成') + '</span>';
+    box.appendChild(row);
+  });
+  $('achCount').textContent = done;
+  $('achTotal').textContent = ACHIEVEMENTS.length;
+}
+
+function showAch(){
+  renderAchList();
+  openOverlay('achOverlay');
 }
 
 function showLevels(){
@@ -1356,10 +1636,16 @@ $('tray').addEventListener('click', function(){
   }
 });
 $('btnUndo').addEventListener('click', undo);
-$('btnRestart').addEventListener('click', function(){ if(state && !state.win) restart(); });
 $('btnHint').addEventListener('click', useHint);
 $('btnAddCol').addEventListener('click', addColumn);
+$('btnMagic').addEventListener('click', useMagic);
 $('btnLevels').addEventListener('click', showLevels);
+$('btnRestart2').addEventListener('click', function(){ if(state && !state.win) restart(); });
+$('btnAch').addEventListener('click', showAch);
+$('btnCloseAch').addEventListener('click', closeAllOverlays);
+Array.prototype.forEach.call(document.querySelectorAll('.theme-btn'), function(b){
+  b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+});
 $('btnDaily').addEventListener('click', startDaily);
 $('btnTimed').addEventListener('click', startTimed);
 $('btnTimedAgain').addEventListener('click', function(){ startTimed(); });
@@ -1389,7 +1675,7 @@ $('btnWinLevels').addEventListener('click', function(){
   closeAllOverlays();
   showLevels();
 });
-['winOverlay','levelsOverlay','helpOverlay'].forEach(function(id){
+['winOverlay','levelsOverlay','helpOverlay','achOverlay'].forEach(function(id){
   $(id).addEventListener('click', function(e){
     if(e.target === $(id)) closeAllOverlays();
   });
@@ -1419,6 +1705,7 @@ document.addEventListener('touchstart', function(){ if(actx && actx.state === 's
 
 /* ---------------- 启动 ---------------- */
 resizeFx();
+applyTheme();
 updateSoundBtn();
 startLevel(save.level || 1);
 setTimeout(layout, 60);
@@ -1428,7 +1715,10 @@ window.OceanGame = {
   get state(){ return state; },
   get timed(){ return timed; },
   startLevel, startDaily, startTimed, generate, generateWith, levelConfig, solvePath,
-  checkWin, onColumn, useHint, addColumn, endTimed, timedRoundCleared,
+  checkWin, onColumn, useHint, useMagic, addColumn, endTimed, timedRoundCleared,
+  setTheme, showAch, checkAchievements,
+  get themes(){ return THEMES; },
+  get achievements(){ return ACHIEVEMENTS; },
   _save: function(){ return save; }
 };
 })();
