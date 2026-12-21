@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+
+# XcodeGen / xcodebuild 产物（由 CI 生成）
+ios/OceanSort.xcodeproj
+ios/Sources/Info.plist
+ios/WebAssets
+ios/build
+ios/DerivedData
+ios/*.ipa
+ios/*.ipa.sha256
+ios/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+# 本地同步的试玩页（发布时由 CI 生成）
+docs/play.html

@@ -1,0 +1,129 @@
+name: 构建 IPA 并发布
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ocean-sort-release
+  cancel-in-progress: false
+
+jobs:
+  build-ipa:
+    name: 编译并打包 IPA
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen 与 librsvg
+        run: brew install xcodegen librsvg
+
+      - name: 准备图标与网页资源
+        run: |
+          set -euo pipefail
+          rsvg-convert -w 1024 -h 1024 docs/icon.svg -o ios/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          mkdir -p ios/WebAssets
+          cp web/index.html ios/WebAssets/index.html
+          ls -la ios/WebAssets ios/Resources/Assets.xcassets/AppIcon.appiconset
+
+      - name: 生成 Xcode 工程
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: 编译（未签名 Release）
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project OceanSort.xcodeproj \
+            -target OceanSort \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build/sym" \
+            OBJROOT="$PWD/build/obj" \
+            CONFIGURATION_BUILD_DIR="$PWD/build/app" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: 打包 IPA
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          APP="build/app/OceanSort.app"
+          test -d "$APP"
+          test -f "$APP/WebAssets/index.html"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleDisplayName|CFBundleIdentifier|CFBundleShortVersionString" || true
+          rm -rf build/Payload OceanSort-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/OceanSort.app
+          (cd build && zip -qry ../OceanSort-unsigned.ipa Payload)
+          shasum -a 256 OceanSort-unsigned.ipa | awk '{print $1 "  OceanSort-unsigned.ipa"}' > OceanSort-unsigned.ipa.sha256
+          ls -lh OceanSort-unsigned.ipa
+          cat OceanSort-unsigned.ipa.sha256
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: OceanSort-unsigned-ipa
+          path: |
+            ios/OceanSort-unsigned.ipa
+            ios/OceanSort-unsigned.ipa.sha256
+
+      - name: 发布到 GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 海洋消消乐 v1.0.0（未签名 IPA）
+          body_path: .github/RELEASE_NOTES.md
+          files: |
+            ios/OceanSort-unsigned.ipa
+            ios/OceanSort-unsigned.ipa.sha256
+          fail_on_unmatched_files: true
+
+  deploy-pages:
+    name: 发布下载页
+    needs: build-ipa
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 同步在线试玩页面
+        run: cp web/index.html docs/play.html
+
+      - name: 尝试启用 GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: 上传站点文件
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
