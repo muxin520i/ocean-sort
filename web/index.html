@@ -32,13 +32,25 @@
   .logo span{background:linear-gradient(90deg,#d6fbff,#7fe9cf 55%,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .spacer{flex:1}
   .iconbtn{
-    width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+    position:relative;width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
     background:rgba(255,255,255,.10);color:#eaf8ff;font-size:16px;display:grid;place-items:center;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;padding:0;line-height:1;
-    transition:transform .12s ease,background .12s ease;
+    transition:transform .12s ease,background .12s ease;flex:none;
   }
   .iconbtn:active{transform:scale(.92);background:rgba(255,255,255,.2)}
-  .iconbtn.off{opacity:.45}
+  .iconbtn.off{opacity:.38}
+  .iconbtn .badge{
+    position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:999px;padding:0 3px;
+    background:linear-gradient(180deg,#ffe08a,#ffc24a);color:#04243c;font-size:10px;font-weight:900;
+    display:grid;place-items:center;border:1.5px solid #0d4d78;line-height:1;pointer-events:none;
+  }
+  .iconbtn.off .badge{background:rgba(255,255,255,.4);color:#0d3552;border-color:rgba(13,77,120,.5)}
+  @media (max-width:360px){
+    .logo span{font-size:16px}
+    .logo em{font-size:17px}
+    .topbar{gap:5px}
+    .iconbtn{width:33px;height:33px;font-size:15px}
+  }
 
   .stats{display:flex;gap:6px;flex:none}
   .pill{
@@ -61,8 +73,18 @@
   }
   .tray-slot.filled{border-style:solid;border-color:rgba(255,255,255,.75);box-shadow:0 0 16px var(--glow,rgba(127,227,255,.55)),inset 0 1px 0 rgba(255,255,255,.6)}
   .tray-slot.filled.hidden{background:linear-gradient(160deg,#3fa3ff,#1d5fd6);color:#fff;font-weight:900;font-size:22px}
-  .tray-text{font-size:12px;color:rgba(226,246,255,.8);line-height:1.4;min-width:0}
+  .tray-text{font-size:12px;color:rgba(226,246,255,.8);line-height:1.4;min-width:0;padding-right:54px}
   .tray-text b{display:block;font-size:14px;color:#fff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .combo-badge{
+    position:absolute;right:10px;top:50%;z-index:2;padding:5px 9px;border-radius:999px;white-space:nowrap;
+    background:linear-gradient(180deg,#ffe08a,#ff9f1c);color:#3a2200;font-weight:900;font-size:13px;
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+    transform:translateY(-50%) scale(.6);opacity:0;pointer-events:none;
+    transition:opacity .15s ease,transform .15s ease;
+  }
+  .combo-badge.show{opacity:1;transform:translateY(-50%) scale(1)}
+  .combo-badge.pop{animation:comboPop .26s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes comboPop{0%{transform:translateY(-50%) scale(1.5) rotate(-7deg)}100%{transform:translateY(-50%) scale(1) rotate(0)}}
 
   .board-wrap{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
   #board{
@@ -80,6 +102,9 @@
     transition:border-color .15s ease,box-shadow .15s ease;
   }
   .col:active .col-body{border-color:rgba(210,245,255,.55)}
+  .col.hint-src .col-body{border-color:#ffd166;box-shadow:0 0 0 2px #ffd166,0 0 20px rgba(255,209,102,.75),inset 0 2px 10px rgba(0,8,20,.3);animation:hintPulse .8s ease-in-out infinite alternate}
+  .col.hint-dst .col-body{border-color:#5fe3c6;box-shadow:0 0 0 2px #5fe3c6,0 0 20px rgba(95,227,198,.7),inset 0 2px 10px rgba(0,8,20,.3);animation:hintPulse .8s ease-in-out infinite alternate}
+  @keyframes hintPulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
   .empty-hint{
     position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:rgba(200,235,255,.32);
     pointer-events:none;border-radius:11px;
@@ -106,11 +131,23 @@
 
   .tip{height:18px;flex:none;text-align:center;font-size:12px;color:rgba(214,244,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+  #timebar{position:absolute;top:0;left:0;right:0;height:4px;z-index:50;opacity:0;transition:opacity .2s ease;pointer-events:none;background:rgba(255,255,255,.12)}
+  #timebar.show{opacity:1}
+  #timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5fe3c6,#ffe08a);transition:width .1s linear}
+  #timebar.low i{background:linear-gradient(90deg,#ff8f6b,#ff4d4d)}
+
+  .float-pop{
+    position:absolute;left:50%;top:42%;z-index:45;padding:10px 18px;border-radius:999px;white-space:nowrap;pointer-events:none;
+    background:rgba(4,30,56,.92);border:1px solid rgba(255,224,138,.6);color:#ffe08a;font-weight:900;font-size:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);animation:floatPop 1.05s ease forwards;
+  }
+  @keyframes floatPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+
   .toast{
-    position:absolute;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:40;
+    position:absolute;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:60;
     background:rgba(3,25,48,.92);border:1px solid rgba(255,255,255,.22);color:#fff;
     padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;
-    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92%;overflow:hidden;text-overflow:ellipsis;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -133,9 +170,9 @@
   .stars{font-size:28px;letter-spacing:6px;margin:4px 0 10px}
   .stars .dim{opacity:.25;filter:grayscale(1)}
   .result-row{display:flex;gap:8px;margin-bottom:14px}
-  .result-box{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 4px}
-  .result-box span{display:block;font-size:11px;color:rgba(220,244,255,.7)}
-  .result-box b{font-size:19px;color:#fff}
+  .result-box{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 4px}
+  .result-box span{display:block;font-size:11px;color:rgba(220,244,255,.7);white-space:nowrap}
+  .result-box b{font-size:17px;color:#fff}
   .btn{
     appearance:none;border:0;cursor:pointer;width:100%;height:46px;border-radius:15px;font-size:16px;font-weight:800;letter-spacing:.5px;
     color:#04243c;background:linear-gradient(180deg,#ffe58a,#ffc24a);box-shadow:0 6px 0 #b97f12,0 10px 18px rgba(0,0,0,.3);
@@ -148,10 +185,25 @@
   .btn-row{display:flex;gap:8px}
   .btn-row .btn+.btn{margin-top:0}
 
-  .rules{text-align:left;font-size:13.5px;line-height:1.7;color:rgba(232,248,255,.92)}
-  .rules p{margin:0 0 8px;display:flex;gap:8px;align-items:flex-start}
+  .rules{text-align:left;font-size:13px;line-height:1.65;color:rgba(232,248,255,.92)}
+  .rules p{margin:0 0 7px;display:flex;gap:8px;align-items:flex-start}
   .rules p i{font-style:normal;flex:none}
   .rules b{color:#ffe08a}
+
+  .mode-list{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
+  .mode-card{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:16px;
+    border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+    color:#eaf8ff;cursor:pointer;font-family:inherit;transition:transform .1s ease,background .15s ease;
+  }
+  .mode-card:active{transform:scale(.98);background:rgba(255,255,255,.16)}
+  .mode-card .mc-ic{font-size:26px;line-height:1;flex:none}
+  .mode-card .mc-tx{min-width:0;flex:1}
+  .mode-card .mc-tx b{display:block;font-size:15px;font-weight:800;color:#fff}
+  .mode-card .mc-tx small{display:block;font-size:11.5px;color:rgba(220,244,255,.72);margin-top:1px;line-height:1.35}
+  .mode-card .mc-arrow{font-size:16px;color:#ffd166;flex:none}
+  .mode-card.daily{border-color:rgba(255,209,102,.42);background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(255,255,255,.05))}
+  .mode-card.timed{border-color:rgba(95,227,198,.42);background:linear-gradient(180deg,rgba(95,227,198,.14),rgba(255,255,255,.05))}
 
   .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}
   .lv{
@@ -171,25 +223,28 @@
 <div class="bg"></div>
 <div class="bubbles" id="bubbles"></div>
 <div id="app">
+  <div id="timebar"><i id="timeFill"></i></div>
+
   <header class="topbar">
     <div class="logo"><em>🌊</em><span>海洋消消乐</span></div>
     <div class="spacer"></div>
     <button class="iconbtn" id="btnUndo" title="撤销" aria-label="撤销">↩︎</button>
-    <button class="iconbtn" id="btnRestart" title="重玩" aria-label="重玩">⟳</button>
-    <button class="iconbtn" id="btnLevels" title="关卡" aria-label="关卡">▦</button>
-    <button class="iconbtn" id="btnSound" title="声音" aria-label="声音">🔊</button>
-    <button class="iconbtn" id="btnHelp" title="玩法" aria-label="玩法">?</button>
+    <button class="iconbtn" id="btnRestart" title="重玩本关" aria-label="重玩本关">⟳</button>
+    <button class="iconbtn" id="btnHint" title="提示（每关 3 次）" aria-label="提示">💡<span class="badge" id="hintCount">3</span></button>
+    <button class="iconbtn" id="btnAddCol" title="加一列空位（每关 1 次）" aria-label="加空列">➕<span class="badge" id="extraCount">1</span></button>
+    <button class="iconbtn" id="btnLevels" title="模式与关卡" aria-label="模式与关卡">☰</button>
   </header>
 
   <div class="stats">
-    <div class="pill">第 <b id="stLevel">1</b> 关</div>
-    <div class="pill">步数 <b id="stMoves">0</b></div>
-    <div class="pill gold">最佳 <b id="stBest">—</b></div>
+    <div class="pill" id="pillLevel">第 <b id="stLevel">1</b> 关</div>
+    <div class="pill" id="pillMoves">步数 <b id="stMoves">0</b></div>
+    <div class="pill gold" id="pillScore">得分 <b id="stScore">0</b></div>
   </div>
 
   <div class="tray" id="tray" title="点这里放下手中图标">
     <div class="tray-slot" id="traySlot">👆</div>
     <div class="tray-text" id="trayText"><b>点击一列顶部的图标</b>把它拿起来，再放到空列或相同图案上</div>
+    <div class="combo-badge" id="comboBadge">🔥 ×<span id="comboNum">2</span></div>
   </div>
 
   <div class="board-wrap" id="boardWrap">
@@ -206,24 +261,57 @@
       <div class="sub" id="winSub">海底恢复整洁啦</div>
       <div class="stars" id="winStars">★★★</div>
       <div class="result-row">
-        <div class="result-box"><span>本关步数</span><b id="winMoves">0</b></div>
+        <div class="result-box"><span>步数</span><b id="winMoves">0</b></div>
+        <div class="result-box"><span>得分</span><b id="winScore">0</b></div>
         <div class="result-box"><span>历史最佳</span><b id="winBest">0</b></div>
       </div>
       <button class="btn" id="btnNext">下一关 →</button>
       <div class="btn-row" style="margin-top:9px">
         <button class="btn ghost" id="btnReplay">重玩本关</button>
-        <button class="btn ghost" id="btnWinLevels">关卡列表</button>
+        <button class="btn ghost" id="btnWinLevels">模式/关卡</button>
       </div>
     </div>
   </div>
 
-  <!-- 关卡列表 -->
+  <!-- 限时挑战结算 -->
+  <div class="overlay" id="timedOverlay">
+    <div class="card">
+      <div class="big-emoji">⏱️</div>
+      <h2>时间到！</h2>
+      <div class="sub" id="timedSub">本局挑战结束</div>
+      <div class="result-row">
+        <div class="result-box"><span>本局得分</span><b id="timedScore">0</b></div>
+        <div class="result-box"><span>通过关卡</span><b id="timedCleared">0</b></div>
+        <div class="result-box"><span>最高分</span><b id="timedBest">0</b></div>
+      </div>
+      <button class="btn" id="btnTimedAgain">再来一局</button>
+      <button class="btn ghost" id="btnTimedExit" style="margin-top:9px">返回经典关卡</button>
+    </div>
+  </div>
+
+  <!-- 模式与关卡 -->
   <div class="overlay" id="levelsOverlay">
     <div class="card">
-      <h2>选择关卡</h2>
-      <div class="sub">已解锁 <b id="lvUnlocked">1</b> 关 · 通关越多，海洋生物越多</div>
+      <h2>模式与关卡</h2>
+      <div class="mode-list">
+        <button class="mode-card daily" id="btnDaily">
+          <span class="mc-ic">📅</span>
+          <span class="mc-tx"><b>每日挑战</b><small id="dailyInfo">今日未完成</small></span>
+          <span class="mc-arrow">→</span>
+        </button>
+        <button class="mode-card timed" id="btnTimed">
+          <span class="mc-ic">⏱️</span>
+          <span class="mc-tx"><b>限时挑战</b><small id="timedInfo">60 秒起步 · 每过一关 +8 秒</small></span>
+          <span class="mc-arrow">→</span>
+        </button>
+      </div>
+      <div class="sub" style="margin:14px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
       <div class="levels-grid" id="levelsGrid"></div>
-      <button class="btn ghost" id="btnCloseLevels">返回游戏</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="btnHelp2">玩法说明</button>
+        <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
+      </div>
+      <button class="btn ghost" id="btnCloseLevels" style="margin-top:9px">返回游戏</button>
     </div>
   </div>
 
@@ -237,7 +325,9 @@
         <p><i>②</i><span>图标只能放到<b>空列</b>，或顶上是<b>相同图案</b>的列里。</span></p>
         <p><i>③</i><span>带 <b>?</b> 的蓝色格子是被遮住的图标，等它露到最上面就会翻开。</span></p>
         <p><i>④</i><span>把<b>每一列都整理成相同图案</b>（空列也可以），就通关啦！</span></p>
-        <p><i>⑤</i><span>走错了可以点右上角 <b>↩︎</b> 撤销一步。</span></p>
+        <p><i>⑤</i><span>道具：<b>💡 提示</b> 每关 3 次，会标出该走的列；<b>➕ 加空列</b> 每关 1 次，卡住时多一格空位。</span></p>
+        <p><i>⑥</i><span>连续成功移动会累计 <b>🔥 连击</b>，连击越高每步得分越多；整理满一列还有 <b>+30 分</b>。</span></p>
+        <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
       </div>
       <button class="btn" id="btnCloseHelp" style="margin-top:8px">开始整理</button>
     </div>
@@ -267,16 +357,24 @@ const TYPES = [
   {e:'🦐', name:'小虾',   c1:'#ffdcb5', c2:'#f97316', glow:'rgba(255,160,90,.7)'}
 ];
 const SAVE_KEY = 'ocean-sort-save-v1';
-const DEFAULT_SAVE = {unlocked:1, level:1, best:{}, sound:true, seenHelp:false};
+const DEFAULT_SAVE = {
+  unlocked:1, level:1, best:{}, bestScore:{}, sound:true, seenHelp:false,
+  daily:{last:'', streak:0, best:0}, timedBest:0
+};
 const MAX_LEVEL_SHOWN = 30;
+const HINTS_PER_LEVEL = 3;
+const EXTRA_COLS_PER_LEVEL = 1;
 
 function loadSave(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
-    if(!raw) return Object.assign({}, DEFAULT_SAVE);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_SAVE));
     const s = JSON.parse(raw);
-    return Object.assign({}, DEFAULT_SAVE, s, {best:s.best||{}});
-  }catch(e){ return Object.assign({}, DEFAULT_SAVE); }
+    const out = Object.assign({}, DEFAULT_SAVE, s, {best:s.best||{}, bestScore:s.bestScore||{}});
+    out.daily = Object.assign({last:'', streak:0, best:0}, s.daily || {});
+    out.timedBest = s.timedBest || 0;
+    return out;
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_SAVE)); }
 }
 function persistSave(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){}
@@ -292,6 +390,18 @@ function mulberry32(a){
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
+function hashStr(s){
+  let h = 2166136261;
+  for(let i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function dateKey(d){
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 const $ = id => document.getElementById(id);
 
@@ -304,8 +414,8 @@ function levelConfig(level){
   return {colors, cap, cols, hiddenRate};
 }
 
-// 随机发牌后用 DFS 求解器验证有解（规则与游戏完全一致）
-function solvePuzzle(initial, cap, limit){
+// 通用求解器：返回单步移动序列 [[from, to], ...]，无解或超出节点预算返回 null
+function solvePath(initial, cap, limit){
   limit = limit || 30000;
   const n = initial.length;
   const numColors = initial.filter(function(c){ return c.length > 0; }).length;
@@ -325,15 +435,15 @@ function solvePuzzle(initial, cap, limit){
     }
     return ne === numColors;
   }
-  if(done(initial)) return true;
+  if(done(initial)) return [];
   const seen = new Set();
   let nodes = 0;
 
-  function dfs(st){
-    if(++nodes > limit) return false;
-    if(done(st)) return true;
+  function dfs(st, path){
+    if(++nodes > limit) return null;
+    if(done(st)) return path;
     const key = keyOf(st);
-    if(seen.has(key)) return false;
+    if(seen.has(key)) return null;
     seen.add(key);
 
     const moves = [];
@@ -356,7 +466,7 @@ function solvePuzzle(initial, cap, limit){
             let score = 1 + (take === run ? 2 : 0);
             if(!ns[i].length) score += 40;
             else if(ns[i][ns[i].length - 1] !== color) score += 12;
-            moves.push([score, ns]);
+            moves.push([score, ns, i, j]);
           }
           break; // 所有空列等价，只试第一个
         }else{
@@ -370,7 +480,7 @@ function solvePuzzle(initial, cap, limit){
             if(ns[j].length === cap && ns[j].every(function(x){ return x === ns[j][0]; })) score += 60;
             if(!ns[i].length) score += 40;
             else if(ns[i][ns[i].length - 1] !== color) score += 12;
-            moves.push([score, ns]);
+            moves.push([score, ns, i, j]);
           }
         }
       }
@@ -379,17 +489,15 @@ function solvePuzzle(initial, cap, limit){
     for(let m = 0; m < moves.length; m++){
       const ns = moves[m][1];
       if(keyOf(ns) === key) continue;
-      if(dfs(ns)) return true;
+      const r = dfs(ns, path.concat([[moves[m][2], moves[m][3]]]));
+      if(r) return r;
     }
-    return false;
+    return null;
   }
-  return dfs(initial.map(function(c){ return c.slice(); }));
+  return dfs(initial.map(function(c){ return c.slice(); }), []);
 }
 
-function generate(level){
-  const cfg = levelConfig(level);
-  const rng = mulberry32(level * 7919 + 1337);
-
+function generateWith(rng, cfg){
   function deal(){
     const pool = [];
     for(let t = 0; t < cfg.colors; t++) for(let j = 0; j < cfg.cap; j++) pool.push(t);
@@ -420,7 +528,7 @@ function generate(level){
     const q = quality(cols);
     if(!fallback) fallback = cols;
     if(q.complete > 0 || q.mixed < cfg.colors * 2) continue;
-    if(solvePuzzle(cols, cfg.cap, 25000)){ chosen = cols; break; }
+    if(solvePath(cols, cfg.cap, 25000)){ chosen = cols; break; }
   }
   if(!chosen) chosen = fallback || deal();
 
@@ -433,56 +541,167 @@ function generate(level){
   }
   let hiddenCount = 0, innerCount = 0;
   for(const c of cols) for(let i = 0; i < c.length - 1; i++){ innerCount++; if(c[i].hidden) hiddenCount++; }
-  if(level >= 2 && hiddenCount === 0 && innerCount > 0){
+  if(hiddenCount === 0 && innerCount > 0){
     const candidates = [];
     cols.forEach(function(c, ci){ for(let i = 0; i < c.length - 1; i++) candidates.push([ci, i]); });
     const pick = candidates[Math.floor(rng() * candidates.length)];
     if(pick) cols[pick[0]][pick[1]].hidden = true;
   }
   for(const c of cols) if(c.length) c[c.length - 1].hidden = false;
-
   return {cols, cfg};
+}
+
+function generate(level){
+  return generateWith(mulberry32(level * 7919 + 1337), levelConfig(level));
 }
 
 /* ---------------- 游戏状态 ---------------- */
 let state = null;
-let sealedState = null;
+let timed = null;
+let hintTimer = 0;
 
-function newState(level){
-  const g = generate(level);
-  const initial = g.cols;
-  const tokens = initial.reduce((n, c) => n + c.length, 0);
+function makeState(opts){
+  const initial = opts.cols;
+  const tokens = initial.reduce(function(n, c){ return n + c.length; }, 0);
   return {
-    level,
-    cfg: g.cfg,
-    cap: g.cfg.cap,
+    mode: opts.mode || 'classic',
+    level: opts.level || 1,
+    cfg: opts.cfg,
+    cap: opts.cfg.cap,
     cols: clone(initial),
     initial: clone(initial),
     moves: 0,
     sel: null,
     undos: [],
     win: false,
-    tokens,
-    par: Math.ceil(tokens * 2.0)
+    tokens: tokens,
+    par: Math.ceil(tokens * 2.0),
+    score: 0,
+    combo: 0,
+    hintsLeft: opts.hintsLeft != null ? opts.hintsLeft : HINTS_PER_LEVEL,
+    extraLeft: opts.extraLeft != null ? opts.extraLeft : EXTRA_COLS_PER_LEVEL,
+    hint: null
   };
 }
-
-function startLevel(level){
-  level = Math.max(1, level | 0);
-  state = newState(level);
-  sealedState = null;
-  save.level = level;
-  if(level > save.unlocked) save.unlocked = level;
-  persistSave();
-  closeAllOverlays();
+function newClassicState(level){
+  const g = generate(level);
+  return makeState({mode:'classic', level:level, cfg:g.cfg, cols:g.cols});
+}
+function afterNewState(){
+  state.hint = null;
+  clearTimeout(hintTimer);
   render();
   updateTray();
   updateHud();
   updateTip();
+  updateComboBadge();
+}
+
+function startLevel(level){
+  level = Math.max(1, level | 0);
+  stopTimed();
+  state = newClassicState(level);
+  save.level = level;
+  if(level > save.unlocked) save.unlocked = level;
+  persistSave();
+  closeAllOverlays();
+  afterNewState();
   if(level === 1 && !save.seenHelp){
     save.seenHelp = true; persistSave();
     showHelp();
   }
+}
+
+function startDaily(){
+  stopTimed();
+  const key = dateKey();
+  const cfg = {colors:7, cap:5, cols:9, hiddenRate:0.34};
+  const g = generateWith(mulberry32(hashStr('ocean-daily-' + key)), cfg);
+  state = makeState({mode:'daily', level:0, cfg:g.cfg, cols:g.cols});
+  closeAllOverlays();
+  afterNewState();
+  if(save.daily && save.daily.last === key) toast('今日已完成 ✓ 可以继续刷新最佳步数');
+  else toast('今日挑战：7 种海洋生物 · 9 列');
+}
+
+/* ---------------- 限时挑战 ---------------- */
+function timedCfgFor(cleared){
+  if(cleared < 2) return {colors:5, cap:4, cols:7, hiddenRate:0.22};
+  if(cleared < 4) return {colors:6, cap:4, cols:8, hiddenRate:0.28};
+  if(cleared < 6) return {colors:6, cap:5, cols:8, hiddenRate:0.32};
+  if(cleared < 9) return {colors:7, cap:5, cols:9, hiddenRate:0.36};
+  return {colors:8, cap:5, cols:10, hiddenRate:0.4};
+}
+function startTimed(){
+  stopTimed();
+  timed = {timeLeft:60, score:0, cleared:0, lastTick:0, timer:0};
+  closeAllOverlays();
+  $('timebar').classList.add('show');
+  $('timebar').classList.remove('low');
+  startTimedRound();
+  timed.lastTick = performance.now();
+  timed.timer = setInterval(timedTick, 100);
+}
+function startTimedRound(){
+  const cfg = timedCfgFor(timed.cleared);
+  const seed = ((Date.now() & 0x7fffffff) ^ Math.imul(timed.cleared + 1, 2654435761)) >>> 0;
+  const g = generateWith(mulberry32(seed), cfg);
+  state = makeState({mode:'timed', level:timed.cleared + 1, cfg:g.cfg, cols:g.cols, hintsLeft:0, extraLeft:0});
+  state.hint = null;
+  clearTimeout(hintTimer);
+  render();
+  updateTray();
+  updateHud();
+  updateTip();
+  updateComboBadge();
+  updateTimedUI();
+}
+function timedTick(){
+  if(!timed) return;
+  const now = performance.now();
+  const dt = Math.min(0.4, (now - timed.lastTick) / 1000);
+  timed.lastTick = now;
+  if(state && state.mode === 'timed' && !state.win){
+    timed.timeLeft -= dt;
+    if(timed.timeLeft <= 0){
+      timed.timeLeft = 0;
+      updateTimedUI();
+      endTimed();
+      return;
+    }
+    updateTimedUI();
+  }
+}
+function updateTimedUI(){
+  if(!timed) return;
+  $('timeFill').style.width = Math.max(0, Math.min(100, timed.timeLeft / 60 * 100)) + '%';
+  $('timebar').classList.toggle('low', timed.timeLeft <= 10);
+  if(state && state.mode === 'timed'){
+    $('pillLevel').innerHTML = '第 <b>' + (timed.cleared + 1) + '</b> 关';
+    $('pillMoves').innerHTML = '⏱ <b>' + timed.timeLeft.toFixed(1) + 's</b>';
+    $('pillScore').innerHTML = '得分 <b>' + (timed.score + state.score) + '</b>';
+  }
+}
+function endTimed(){
+  if(!timed) return;
+  clearInterval(timed.timer);
+  timed.timer = 0;
+  if(state) state.win = true;
+  updateComboBadge();
+  const score = timed.score, cleared = timed.cleared;
+  if(score > (save.timedBest || 0)){ save.timedBest = score; persistSave(); }
+  $('timedScore').textContent = score;
+  $('timedCleared').textContent = cleared;
+  $('timedBest').textContent = save.timedBest || 0;
+  $('timedSub').textContent = cleared >= 8 ? '海底快被你整理空了，太强了！' : (cleared >= 4 ? '手速不错，再来一局冲更高分？' : '稳住节奏，下一局会更快！');
+  $('timebar').classList.remove('show', 'low');
+  openOverlay('timedOverlay');
+  updateHud();
+}
+function stopTimed(){
+  if(timed){ clearInterval(timed.timer); timed.timer = 0; }
+  timed = null;
+  $('timebar').classList.remove('show', 'low');
 }
 
 /* ---------------- 渲染 ---------------- */
@@ -493,7 +712,7 @@ function layout(){
   const wrap = $('boardWrap');
   const W = wrap.clientWidth, H = wrap.clientHeight;
   if(!W || !H) return;
-  const cols = state.cfg.cols, cap = state.cap;
+  const cols = state.cols.length, cap = state.cap;
   const cgap = Math.max(3, Math.min(7, Math.round(W * 0.011)));
   const colWByW = (W - cgap * (cols - 1)) / cols;
   const TbyW = colWByW - 6;
@@ -515,10 +734,15 @@ function render(opts){
   opts = opts || {};
   if(!state) return;
   const sel = state.sel;
+  const hint = state.hint;
   board.innerHTML = '';
   state.cols.forEach((c, ci) => {
     const col = document.createElement('div');
-    col.className = 'col' + (opts.shake === ci ? ' shake' : '');
+    let colCls = 'col';
+    if(opts.shake === ci) colCls += ' shake';
+    if(hint && hint.from === ci) colCls += ' hint-src';
+    if(hint && hint.to === ci) colCls += ' hint-dst';
+    col.className = colCls;
     col.dataset.col = ci;
 
     const head = document.createElement('div');
@@ -530,10 +754,10 @@ function render(opts){
     body.className = 'col-body';
 
     if(!c.length){
-      const hint = document.createElement('div');
-      hint.className = 'empty-hint';
-      hint.textContent = '空';
-      body.appendChild(hint);
+      const hintEl = document.createElement('div');
+      hintEl.className = 'empty-hint';
+      hintEl.textContent = '空';
+      body.appendChild(hintEl);
     }
 
     c.forEach((tk, ti) => {
@@ -567,19 +791,27 @@ function render(opts){
 
 function updateHud(){
   if(!state) return;
-  $('stLevel').textContent = state.level;
-  $('stMoves').textContent = state.moves;
-  const best = save.best[state.level];
-  $('stBest').textContent = best ? best.moves + ' 步' : '—';
   $('btnUndo').classList.toggle('off', state.undos.length === 0);
+  $('hintCount').textContent = state.hintsLeft;
+  $('extraCount').textContent = state.extraLeft;
+  $('btnHint').classList.toggle('off', state.hintsLeft <= 0 || state.mode === 'timed');
+  $('btnAddCol').classList.toggle('off', state.extraLeft <= 0 || state.mode === 'timed');
+  $('btnRestart').classList.toggle('off', state.mode === 'timed');
+  if(state.mode === 'timed'){ updateTimedUI(); return; }
+  $('pillLevel').innerHTML = state.mode === 'daily' ? '📅 <b>每日挑战</b>' : '第 <b>' + state.level + '</b> 关';
+  $('pillMoves').innerHTML = '步数 <b>' + state.moves + '</b>';
+  $('pillScore').innerHTML = '得分 <b>' + state.score + '</b>';
 }
 
 function updateTip(){
   if(!state) return;
-  const empty = state.cols.filter(c => c.length === 0).length;
   const tipEl = $('tip');
-  if(state.win) tipEl.textContent = '整理完成！';
-  else if(empty === 0) tipEl.textContent = '没有空列了，试试把相同图案叠在一起腾出空列';
+  if(state.hint){ tipEl.textContent = state.hint.text; return; }
+  const empty = state.cols.filter(function(c){ return c.length === 0; }).length;
+  if(state.win) tipEl.textContent = state.mode === 'timed' ? '本关通过！' : '整理完成！';
+  else if(state.mode === 'timed') tipEl.textContent = '限时挑战：每通过一关 +8 秒，冲更高分！';
+  else if(state.mode === 'daily') tipEl.textContent = '每日挑战：每天一关，连续打卡不间断';
+  else if(empty === 0) tipEl.textContent = '没有空列了，试试把相同图案叠在一起，或点 ➕ 加一列';
   else tipEl.textContent = '同一列的图案全部相同就整理好了';
 }
 
@@ -589,6 +821,7 @@ function updateTray(){
     slot.className = 'tray-slot';
     slot.textContent = '👆';
     slot.style.removeProperty('--glow');
+    slot.style.background = '';
     text.innerHTML = '<b>点击一列顶部的图标</b>把它拿起来，再放到空列或相同图案上';
     return;
   }
@@ -603,22 +836,44 @@ function updateTray(){
   text.innerHTML = '<b>拿着 ' + ty.name + ' ' + ty.e + '</b>点另一列放下，再点这一列可以放回';
 }
 
+function updateComboBadge(){
+  const b = $('comboBadge');
+  if(!state || state.combo < 2 || state.win){ b.classList.remove('show'); return; }
+  $('comboNum').textContent = state.combo;
+  b.classList.add('show');
+  b.classList.remove('pop');
+  void b.offsetWidth;
+  b.classList.add('pop');
+}
+
 /* ---------------- 交互 ---------------- */
 function snapshot(){
-  return JSON.stringify({cols:state.cols, moves:state.moves});
+  return JSON.stringify({cols:state.cols, moves:state.moves, score:state.score, combo:state.combo});
 }
 
 function restoreSnap(str){
   const s = JSON.parse(str);
   state.cols = s.cols;
   state.moves = s.moves;
+  state.score = s.score || 0;
+  state.combo = s.combo || 0;
   state.sel = null;
   state.win = false;
+}
+
+function clearHint(){
+  if(state && state.hint){
+    state.hint = null;
+    clearTimeout(hintTimer);
+    return true;
+  }
+  return false;
 }
 
 function onColumn(ci){
   if(!state || state.win) return;
   if(ci < 0 || ci >= state.cols.length) return;
+  if(clearHint()){ render(); updateTip(); }
 
   if(state.sel === null){
     if(!state.cols[ci].length){ toast('这一列是空的'); return; }
@@ -650,12 +905,22 @@ function onColumn(ci){
     return;
   }
 
+  const doneBefore = state.cols.map(function(c){ return isFullMono(c); });
+
   state.undos.push(snapshot());
   fc.pop();
   tk.hidden = false;
   tc.push(tk);
   state.moves++;
   state.sel = null;
+  state.combo++;
+  state.score += 10 * Math.min(state.combo, 8);
+
+  let newDone = 0;
+  state.cols.forEach(function(c, idx){
+    if(!doneBefore[idx] && isFullMono(c)) newDone++;
+  });
+  if(newDone > 0) state.score += 30 * newDone;
 
   const flipCols = [];
   if(fc.length && fc[fc.length - 1].hidden){
@@ -667,6 +932,15 @@ function onColumn(ci){
   render({popCol:ci, flipCols});
   updateTray();
   updateTip();
+  updateComboBadge();
+
+  if(state.combo >= 2 && state.combo % 5 === 0){
+    sfx('combo');
+    toast('🔥 连击 ×' + state.combo + '！得分加成中');
+  } else if(newDone > 0){
+    sfx('combo');
+    toast('✨ 整理好一列 +' + (30 * newDone) + ' 分');
+  }
 
   if(checkWin()) winGame();
 }
@@ -677,77 +951,251 @@ function shakeCol(ci){
   col.classList.remove('shake');
   void col.offsetWidth;
   col.classList.add('shake');
-  setTimeout(() => col.classList.remove('shake'), 340);
+  setTimeout(function(){ col.classList.remove('shake'); }, 340);
+}
+
+function isFullMono(c){
+  if(c.length !== state.cap || !c.length) return false;
+  for(let i = 1; i < c.length; i++) if(c[i].t !== c[0].t) return false;
+  return true;
 }
 
 function checkWin(){
-  return state.cols.every(c => c.length === 0 || c.every(t => t.t === c[0].t));
+  return state.cols.every(function(c){ return c.length === 0 || c.every(function(t){ return t.t === c[0].t; }); });
 }
 
 function winGame(){
   state.win = true;
+  state.hint = null;
+  clearTimeout(hintTimer);
   // 全部翻开，看着舒服
-  state.cols.forEach(c => c.forEach(t => { t.hidden = false; }));
+  state.cols.forEach(function(c){ c.forEach(function(t){ t.hidden = false; }); });
   render();
   updateTip();
+  updateComboBadge();
+
+  if(state.mode === 'timed'){ timedRoundCleared(); return; }
+
+  state.score += Math.max(0, 200 - state.moves * 2);
+  updateHud();
+  sfx('win');
+  confetti();
+
+  if(state.mode === 'daily'){ finishDailyWin(); return; }
 
   const level = state.level;
   const moves = state.moves;
-  let stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
+  const stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
   const prev = save.best[level];
   if(!prev || moves < prev.moves){
-    save.best[level] = {moves, stars: Math.max(stars, prev ? prev.stars : 0)};
-  }else if(stars > prev.stars){
+    save.best[level] = {moves:moves, stars: Math.max(stars, prev ? prev.stars : 0)};
+  } else if(stars > prev.stars){
     prev.stars = stars;
   }
   const bestEntry = save.best[level];
+  if(!save.bestScore[level] || state.score > save.bestScore[level]) save.bestScore[level] = state.score;
   if(level + 1 > save.unlocked) save.unlocked = Math.min(level + 1, 999);
   save.level = level + 1;
   persistSave();
 
-  sfx('win');
-  confetti();
-
   $('winEmoji').textContent = ['🐬','🐙','🐳','🐠','🦀','🐢','🦑','⭐'][level % 8];
   $('winTitle').textContent = level >= MAX_LEVEL_SHOWN ? '太厉害了，全部通关！' : '第 ' + level + ' 关完成！';
   $('winSub').textContent = moves <= state.par ? '步数超省，海底整理大师！' : '海底恢复整洁啦';
-  const starHtml = [1,2,3].map(i => '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>').join('');
-  $('winStars').innerHTML = starHtml;
+  $('winStars').innerHTML = [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>'; }).join('');
   $('winMoves').textContent = moves;
+  $('winScore').textContent = state.score;
   $('winBest').textContent = bestEntry.moves;
+  $('btnNext').textContent = '下一关 →';
 
-  setTimeout(() => { openOverlay('winOverlay'); updateHud(); }, 420);
+  setTimeout(function(){ openOverlay('winOverlay'); updateHud(); }, 420);
+}
+
+function finishDailyWin(){
+  const today = dateKey();
+  const yest = dateKey(new Date(Date.now() - 86400000));
+  const d = save.daily || {last:'', streak:0, best:0};
+  if(d.last !== today){
+    d.streak = (d.last === yest) ? (d.streak || 0) + 1 : 1;
+    d.last = today;
+  } else if(!d.streak){
+    d.streak = 1;
+  }
+  const moves = state.moves;
+  if(!d.best || moves < d.best) d.best = moves;
+  save.daily = d;
+  persistSave();
+
+  const stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
+  $('winEmoji').textContent = '📅';
+  $('winTitle').textContent = '今日挑战完成！';
+  $('winSub').textContent = '连续打卡 ' + d.streak + ' 天 · 今日最佳 ' + d.best + ' 步';
+  $('winStars').innerHTML = [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>'; }).join('');
+  $('winMoves').textContent = moves;
+  $('winScore').textContent = state.score;
+  $('winBest').textContent = d.best;
+  $('btnNext').textContent = '返回经典模式';
+  setTimeout(function(){ openOverlay('winOverlay'); updateHud(); }, 420);
+}
+
+function timedRoundCleared(){
+  if(!timed) return;
+  clearTimeout(hintTimer);
+  timed.cleared++;
+  state.score += 100 + Math.max(0, 200 - state.moves * 4);
+  timed.score += state.score;
+  timed.timeLeft = Math.min(99, timed.timeLeft + 8);
+  updateTimedUI();
+  sfx('win');
+  floatPop('第 ' + timed.cleared + ' 关通过 · +8 秒');
+  setTimeout(function(){
+    if(timed && timed.timer !== 0 && timed.timeLeft > 0 && state && state.mode === 'timed') startTimedRound();
+  }, 750);
+}
+
+function floatPop(text){
+  const d = document.createElement('div');
+  d.className = 'float-pop';
+  d.textContent = text;
+  $('app').appendChild(d);
+  setTimeout(function(){ d.remove(); }, 1050);
 }
 
 function undo(){
   if(!state || state.win) return;
   if(!state.undos.length){ toast('没有可以撤销的步骤'); return; }
   const snap = state.undos.pop();
+  clearHint();
   restoreSnap(snap);
   sfx('drop');
   render();
   updateTray();
   updateTip();
+  updateComboBadge();
 }
 
 function restart(){
-  if(!state) return;
+  if(!state || state.win) return;
+  if(state.mode === 'timed'){ toast('限时挑战不能重玩，冲就完了'); return; }
+  if(state.mode === 'daily'){ startDaily(); toast('已重新开始今日挑战'); return; }
   const level = state.level;
-  state = newState(level);
+  state = newClassicState(level);
   closeAllOverlays();
-  render();
-  updateTray();
-  updateTip();
+  afterNewState();
   toast('已重新开始第 ' + level + ' 关');
 }
 
+/* ---------------- 道具 ---------------- */
+function heuristicMove(){
+  if(!state) return null;
+  const cap = state.cap, cols = state.cols;
+  let best = null, bestScore = -1;
+  for(let i = 0; i < cols.length; i++){
+    const c = cols[i];
+    if(!c.length) continue;
+    const color = c[c.length - 1].t;
+    for(let j = 0; j < cols.length; j++){
+      if(i === j) continue;
+      const d = cols[j];
+      if(d.length >= cap) continue;
+      let score = 0;
+      if(!d.length){
+        if(c.length === 1) continue;
+        if(c.every(function(t){ return t.t === color; })) continue;
+        score = 1;
+        if(c[c.length - 2].t !== color) score += 3;
+        if(c[c.length - 2].hidden) score += 2;
+      }else if(d[d.length - 1].t === color){
+        score = 5 + Math.min(3, d.length);
+        if(d.length + 1 === cap) score += 8;
+      }else{
+        continue;
+      }
+      if(score > bestScore){ bestScore = score; best = [i, j]; }
+    }
+  }
+  return best;
+}
+
+function useHint(){
+  if(!state || state.win) return;
+  if(state.mode === 'timed'){ toast('限时挑战里不能用提示哦'); return; }
+  if(state.hintsLeft <= 0){ toast('本关的提示次数用完了'); return; }
+  if(state.sel !== null){ state.sel = null; updateTray(); }
+
+  let move = null;
+  const plain = state.cols.map(function(c){ return c.map(function(t){ return t.t; }); });
+  const path = solvePath(plain, state.cap, 30000);
+  if(path && path.length) move = [path[0][0], path[0][1]];
+  if(!move) move = heuristicMove();
+  if(!move){ toast('暂时没有可走的了，试试「加空列」吧'); return; }
+
+  const from = move[0], to = move[1];
+  const srcCol = state.cols[from];
+  if(!srcCol || !srcCol.length){ toast('暂时找不到合适的提示'); return; }
+  const tk = srcCol[srcCol.length - 1];
+  const ty = TYPES[tk.t % TYPES.length];
+  state.hintsLeft--;
+  const destEmpty = state.cols[to].length === 0;
+  const text = '💡 把第 ' + (from + 1) + ' 列的 ' + ty.e + ' ' + ty.name + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列');
+  const id = Date.now();
+  state.hint = {from:from, to:to, text:text, id:id};
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(function(){
+    if(state && state.hint && state.hint.id === id){
+      state.hint = null;
+      render();
+      updateTip();
+    }
+  }, 6000);
+  sfx('hint');
+  render();
+  updateTray();
+  updateTip();
+  updateHud();
+  toast('提示已标出：金色列拿起，青色列放下');
+}
+
+function addColumn(){
+  if(!state || state.win) return;
+  if(state.mode === 'timed'){ toast('限时挑战里不能用道具哦'); return; }
+  if(state.extraLeft <= 0){ toast('本关的加列机会用完了'); return; }
+  if(state.cols.length >= 13){ toast('已经放不下更多列啦'); return; }
+  state.extraLeft--;
+  state.sel = null;
+  state.hint = null;
+  clearTimeout(hintTimer);
+  state.cols.push([]);
+  sfx('hint');
+  render();
+  updateTray();
+  updateHud();
+  updateTip();
+  toast('已增加一列空位，现在共 ' + state.cols.length + ' 列');
+}
+
 /* ---------------- 弹窗 ---------------- */
+const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay'];
 function openOverlay(id){
-  ['winOverlay','levelsOverlay','helpOverlay'].forEach(x => $(x).classList.toggle('show', x === id));
+  const t = $('toast');
+  if(t){ t.classList.remove('show'); }
+  clearTimeout(toastTimer);
+  OVERLAYS.forEach(function(x){ $(x).classList.toggle('show', x === id); });
 }
 function closeAllOverlays(){
-  ['winOverlay','levelsOverlay','helpOverlay'].forEach(x => $(x).classList.remove('show'));
+  OVERLAYS.forEach(function(x){ $(x).classList.remove('show'); });
 }
+
+function refreshModeCards(){
+  const today = dateKey();
+  const d = save.daily || {last:'', streak:0, best:0};
+  const done = d.last === today;
+  $('dailyInfo').textContent = done
+    ? '今日已完成 ✓ · 连续 ' + (d.streak || 1) + ' 天 · 最佳 ' + (d.best || '—') + ' 步'
+    : '今日未完成' + (d.streak ? ' · 当前连续 ' + d.streak + ' 天' : ' · 每天一关，连续打卡');
+  $('timedInfo').textContent = '60 秒起步 · 每过一关 +8 秒 · 最高 ' + (save.timedBest || 0) + ' 分';
+  updateSoundBtn();
+}
+
 function showLevels(){
   const grid = $('levelsGrid');
   grid.innerHTML = '';
@@ -755,7 +1203,7 @@ function showLevels(){
   for(let i = 1; i <= maxShown; i++){
     const unlocked = i <= save.unlocked;
     const b = document.createElement('button');
-    b.className = 'lv' + (unlocked ? '' : ' locked') + (state && i === state.level ? ' current' : '');
+    b.className = 'lv' + (unlocked ? '' : ' locked') + (state && state.mode === 'classic' && i === state.level ? ' current' : '');
     const best = save.best[i];
     if(!unlocked){
       b.innerHTML = '🔒';
@@ -763,13 +1211,14 @@ function showLevels(){
       const stars = best ? '★'.repeat(best.stars) : '';
       b.innerHTML = i + (stars ? '<small>' + stars + '</small>' : '');
     }
-    b.addEventListener('click', () => {
+    b.addEventListener('click', function(){
       if(unlocked) startLevel(i);
       else toast('先通过前面的关卡才能解锁哦');
     });
     grid.appendChild(b);
   }
   $('lvUnlocked').textContent = Math.min(save.unlocked, maxShown);
+  refreshModeCards();
   openOverlay('levelsOverlay');
 }
 function showHelp(){ openOverlay('helpOverlay'); }
@@ -780,7 +1229,7 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
 }
 
 /* ---------------- 音效 ---------------- */
@@ -797,6 +1246,8 @@ function sfx(kind){
       drop:  [[420, .06, 'sine', .07]],
       place: [[520, .07, 'triangle', .13], [800, .09, 'triangle', .09]],
       bad:   [[170, .15, 'sawtooth', .08]],
+      hint:  [[880, .08, 'sine', .09], [1180, .12, 'sine', .08]],
+      combo: [[660, .08, 'triangle', .12], [880, .08, 'triangle', .12], [1320, .15, 'triangle', .1]],
       win:   [[523, .13, 'sine', .15], [659, .13, 'sine', .15], [784, .15, 'sine', .17], [1046, .32, 'sine', .16]]
     };
     const notes = table[kind] || [];
@@ -884,10 +1335,14 @@ board.addEventListener('click', function(e){
   if(!col) return;
   onColumn(parseInt(col.dataset.col, 10));
 });
-// 键盘：1-9/0 对应列（桌面调试方便）
 document.addEventListener('keydown', function(e){
   if(e.key === 'u' || e.key === 'U') undo();
-  if(e.key === 'Escape'){ closeAllOverlays(); if(state && state.sel !== null){ state.sel = null; render(); updateTray(); } }
+  if(e.key === 'h' || e.key === 'H') useHint();
+  if(e.key === 'a' || e.key === 'A') addColumn();
+  if(e.key === 'Escape'){
+    closeAllOverlays();
+    if(state && state.sel !== null){ state.sel = null; render(); updateTray(); }
+  }
   if(e.key === 'r' || e.key === 'R'){ if(state && !state.win) restart(); }
 });
 
@@ -902,9 +1357,15 @@ $('tray').addEventListener('click', function(){
 });
 $('btnUndo').addEventListener('click', undo);
 $('btnRestart').addEventListener('click', function(){ if(state && !state.win) restart(); });
+$('btnHint').addEventListener('click', useHint);
+$('btnAddCol').addEventListener('click', addColumn);
 $('btnLevels').addEventListener('click', showLevels);
-$('btnHelp').addEventListener('click', showHelp);
-$('btnSound').addEventListener('click', function(){
+$('btnDaily').addEventListener('click', startDaily);
+$('btnTimed').addEventListener('click', startTimed);
+$('btnTimedAgain').addEventListener('click', function(){ startTimed(); });
+$('btnTimedExit').addEventListener('click', function(){ startLevel(save.level || 1); });
+$('btnHelp2').addEventListener('click', showHelp);
+$('btnSound2').addEventListener('click', function(){
   save.sound = !save.sound;
   persistSave();
   updateSoundBtn();
@@ -914,21 +1375,20 @@ $('btnSound').addEventListener('click', function(){
 $('btnCloseHelp').addEventListener('click', closeAllOverlays);
 $('btnCloseLevels').addEventListener('click', closeAllOverlays);
 $('btnNext').addEventListener('click', function(){
+  if(state && state.mode === 'daily'){ startLevel(save.level || 1); return; }
   const next = (state ? state.level : save.level) + 1;
-  closedWinGo(next);
+  closeAllOverlays();
+  startLevel(next);
 });
 $('btnReplay').addEventListener('click', function(){
-  const lv = state ? state.level : save.level;
-  startLevel(lv);
+  if(!state || state.mode === 'timed') return;
+  if(state.mode === 'daily'){ startDaily(); return; }
+  startLevel(state.level);
 });
 $('btnWinLevels').addEventListener('click', function(){
   closeAllOverlays();
   showLevels();
 });
-function closedWinGo(level){
-  closeAllOverlays();
-  startLevel(level);
-}
 ['winOverlay','levelsOverlay','helpOverlay'].forEach(function(id){
   $(id).addEventListener('click', function(e){
     if(e.target === $(id)) closeAllOverlays();
@@ -936,9 +1396,9 @@ function closedWinGo(level){
 });
 
 function updateSoundBtn(){
-  const b = $('btnSound');
-  b.textContent = save.sound ? '🔊' : '🔈';
-  b.classList.toggle('off', !save.sound);
+  const b = $('btnSound2');
+  if(!b) return;
+  b.textContent = save.sound ? '🔊 音效：开' : '🔇 音效：关';
 }
 
 let resizeRaf = 0;
@@ -966,7 +1426,9 @@ setTimeout(layout, 60);
 // 调试 / 测试钩子
 window.OceanGame = {
   get state(){ return state; },
-  startLevel, generate, levelConfig, solvePuzzle, checkWin, onColumn,
+  get timed(){ return timed; },
+  startLevel, startDaily, startTimed, generate, generateWith, levelConfig, solvePath,
+  checkWin, onColumn, useHint, addColumn, endTimed, timedRoundCleared,
   _save: function(){ return save; }
 };
 })();
