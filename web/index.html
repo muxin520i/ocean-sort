@@ -181,7 +181,7 @@
     transition:transform .1s ease,box-shadow .1s ease;font-family:inherit;
   }
   .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b97f12,0 6px 12px rgba(0,0,0,.3)}
-  .btn.ghost{background:rgba(255,255,255,.1);color:#eaf8ff;border:1px solid rgba(255,255,255,.25);box-shadow:none;height:42px;font-size:14px}
+  .btn.ghost{background:rgba(255,255,255,.1);color:#eaf8ff;border:1px solid rgba(255,255,255,.25);box-shadow:none;height:40px;font-size:13.5px}
   .btn.ghost:active{transform:scale(.97);background:rgba(255,255,255,.18)}
   .btn+.btn{margin-top:9px}
   .btn-row{display:flex;gap:8px}
@@ -194,7 +194,7 @@
 
   .mode-list{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
   .mode-card{
-    display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:16px;
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:16px;
     border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
     color:#eaf8ff;cursor:pointer;font-family:inherit;transition:transform .1s ease,background .15s ease;
   }
@@ -202,7 +202,7 @@
   .mode-card .mc-ic{font-size:26px;line-height:1;flex:none}
   .mode-card .mc-tx{min-width:0;flex:1}
   .mode-card .mc-tx b{display:block;font-size:15px;font-weight:800;color:#fff}
-  .mode-card .mc-tx small{display:block;font-size:11.5px;color:rgba(220,244,255,.72);margin-top:1px;line-height:1.35}
+  .mode-card .mc-tx small{display:block;font-size:11px;color:rgba(220,244,255,.72);margin-top:1px;line-height:1.3}
   .mode-card .mc-arrow{font-size:16px;color:#ffd166;flex:none}
   .mode-card.daily{border-color:rgba(255,209,102,.42);background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(255,255,255,.05))}
   .mode-card.timed{border-color:rgba(95,227,198,.42);background:linear-gradient(180deg,rgba(95,227,198,.14),rgba(255,255,255,.05))}
@@ -222,7 +222,7 @@
   .shop-buy.owned{background:rgba(255,255,255,.12);color:#9fe8ff;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
   .shop-buy.lack{opacity:.55}
 
-  .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}
+  .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px;max-height:152px;overflow-y:auto;padding-right:2px}
   .lv{
     position:relative;aspect-ratio:1/1;border-radius:15px;border:1px solid rgba(255,255,255,.2);cursor:pointer;
     background:rgba(255,255,255,.09);color:#fff;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -235,11 +235,32 @@
 
   .theme-row{display:flex;align-items:center;gap:8px;margin:2px 0 2px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
   .theme-label{font-size:12px;color:rgba(220,244,255,.75);flex:none;white-space:nowrap}
-  .theme-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-width:0}
-  .theme-btn{height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 4px}
+  .theme-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:1;min-width:0}
+  .theme-btn{height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 2px;overflow:hidden}
   .theme-btn:active{transform:scale(.96)}
   .theme-btn.active{border-color:#ffe08a;background:rgba(255,224,138,.2);color:#ffe08a;box-shadow:0 0 0 1px rgba(255,224,138,.35)}
   .theme-btn.locked{opacity:.5;border-style:dashed}
+
+  .task-list,.shop-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;text-align:left}
+  .task-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:left}
+  .task-row .ti{font-size:22px;width:28px;text-align:center;flex:none;line-height:1}
+  .task-row .tt{flex:1;min-width:0}
+  .task-row .tt b{display:block;font-size:13px;color:#fff}
+  .task-row .tt small{display:block;font-size:11px;color:rgba(220,244,255,.7);margin-bottom:4px}
+  .tbar{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .tbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5fe3c6,#ffe08a);transition:width .25s ease}
+  .task-btn{flex:none;border:0;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffc24a);color:#04243c;box-shadow:0 3px 0 #b97f12}
+  .task-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b97f12}
+  .task-btn:disabled{background:rgba(255,255,255,.1);color:rgba(220,244,255,.55);box-shadow:none;border:1px solid rgba(255,255,255,.16);cursor:default}
+  .task-btn.done{background:rgba(95,227,198,.2);color:#9ff5e2;border:1px solid rgba(95,227,198,.45);box-shadow:none}
+  .task-row.finished{border-color:rgba(95,227,198,.42);background:rgba(95,227,198,.08)}
+
+  .codex-tabs{display:flex;gap:6px;margin:6px 0 12px;justify-content:center;flex-wrap:wrap}
+  .codex-tab{height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .codex-tab.active{border-color:#ffe08a;background:rgba(255,224,138,.2);color:#ffe08a}
+  .codex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+  .codex-cell{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;font-size:27px;position:relative;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:rgba(220,244,255,.35);font-weight:900;line-height:1}
+  .codex-cell.got{border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px rgba(0,10,25,.3)}
 
   .ach-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;text-align:left;max-height:52vh;overflow:auto}
   .ach{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
@@ -359,8 +380,12 @@
       <div class="sub" style="margin:12px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
       <div class="levels-grid" id="levelsGrid"></div>
       <div class="btn-row">
+        <button class="btn ghost" id="btnTasks">📋 任务</button>
         <button class="btn ghost" id="btnAch">🏆 成就</button>
+      </div>
+      <div class="btn-row" style="margin-top:9px">
         <button class="btn ghost" id="btnShop">🛒 补给站</button>
+        <button class="btn ghost" id="btnCodex">📖 图鉴</button>
       </div>
       <div class="btn-row" style="margin-top:9px">
         <button class="btn ghost" id="btnHelp2">玩法说明</button>
@@ -389,6 +414,30 @@
     </div>
   </div>
 
+  <!-- 每日任务 -->
+  <div class="overlay" id="tasksOverlay">
+    <div class="card">
+      <div class="big-emoji">📋</div>
+      <h2>每日任务</h2>
+      <div class="sub">每天 0 点刷新 3 个任务 · 完成领取贝壳 · <span id="taskDate"></span></div>
+      <div class="task-list" id="taskList"></div>
+      <button class="btn ghost" id="btnCloseTasks">返回</button>
+    </div>
+  </div>
+
+  <!-- 图标图鉴 -->
+  <div class="overlay" id="codexOverlay">
+    <div class="card">
+      <div class="big-emoji">📖</div>
+      <h2>图标图鉴</h2>
+      <div class="sub">整理满一列或通关时点亮图标 · 集齐一套奖励 🐚 +30</div>
+      <div class="codex-tabs" id="codexTabs"></div>
+      <div class="codex-grid" id="codexGrid"></div>
+      <div class="sub" id="codexSummary" style="margin:2px 0 12px"></div>
+      <button class="btn ghost" id="btnCloseCodex">返回</button>
+    </div>
+  </div>
+
   <!-- 贝壳补给站 -->
   <div class="overlay" id="shopOverlay">
     <div class="card">
@@ -405,7 +454,7 @@
     <div class="card">
       <div class="big-emoji">🏆</div>
       <h2>成就</h2>
-      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">15</b> · 慢慢收集吧</div>
+      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">18</b> · 慢慢收集吧</div>
       <div class="ach-list" id="achList"></div>
       <button class="btn ghost" id="btnCloseAch">返回</button>
     </div>
@@ -424,7 +473,7 @@
         <p><i>⑤</i><span>道具：<b>💡 提示</b>（每关 3 次）标出该走的列；<b>➕ 加空列</b>（每关 1 次）多一格空位；<b>✨ 魔法一步</b>（每关 1 次）自动替你走最优一步。</span></p>
         <p><i>⑥</i><span>连续成功移动会累计 <b>🔥 连击</b>，连击越高每步得分越多；整理满一列还有 <b>+30 分</b>。</span></p>
         <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、限步挑战和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
-        <p><i>⑧</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（第 4 套「星空」在 🛒 补给站解锁）、看 🏆 成就，用 🐚 <b>贝壳</b> 升级道具次数。</span></p>
+        <p><i>⑧</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（第 4 套「星空」在 🛒 补给站解锁）、做 📋 <b>每日任务</b> 领贝壳、翻 📖 <b>图鉴</b>、看 🏆 成就，用 🐚 <b>贝壳</b> 升级道具次数。</span></p>
       </div>
       <button class="btn" id="btnCloseHelp" style="margin-top:8px">开始整理</button>
     </div>
@@ -551,19 +600,36 @@ const ACHIEVEMENTS = [
   {id:'themes',       icon:'🎨', name:'换装达人',   desc:'体验全部 3 套主题皮肤', cond:function(st, sv){ return ['ocean','sweet','fruit'].every(function(k){ return (sv.themesUsed||'ocean').indexOf(k) !== -1; }); }},
   {id:'hints10',      icon:'💡', name:'善用提示',   desc:'累计使用提示 10 次', cond:function(st){ return (st.hintsUsed||0) >= 10; }},
   {id:'magic5',       icon:'✨', name:'魔法学徒',   desc:'累计使用魔法一步 5 次', cond:function(st){ return (st.magicUsed||0) >= 5; }},
-  {id:'precise5',     icon:'🎯', name:'精准规划',   desc:'限步挑战连续通过 5 关', cond:function(st, sv){ return (sv.preciseBest||0) >= 5; }}
+  {id:'precise5',     icon:'🎯', name:'精准规划',   desc:'限步挑战连续通过 5 关', cond:function(st, sv){ return (sv.preciseBest||0) >= 5; }},
+  {id:'tasks15',      icon:'📋', name:'任务达人',   desc:'累计领取 15 个每日任务奖励', cond:function(st){ return (st.tasksDone||0) >= 15; }},
+  {id:'codex_one',    icon:'📖', name:'图鉴收藏家', desc:'集齐任意一套主题的 12 个图标', cond:function(st, sv){ return ['ocean','sweet','fruit','star'].some(function(k){ return ((sv.codex||{})[k]||[]).length >= 12; }); }},
+  {id:'codex_all',    icon:'🌐', name:'万物图鉴',   desc:'集齐全部 4 套主题共 48 个图标', cond:function(st, sv){ return ['ocean','sweet','fruit','star'].every(function(k){ return ((sv.codex||{})[k]||[]).length >= 12; }); }}
+];
+
+// 每日任务池（每天按日期随机抽 3 个）
+const TASK_POOL = [
+  {id:'win_classic2', icon:'🏁', title:'通关 2 关经典关卡',      desc:'经典模式任意关卡',       event:'classicWin', target:2, reward:10},
+  {id:'daily_done',   icon:'📅', title:'完成今日每日挑战',      desc:'今日挑战打卡一次',       event:'dailyWin',   target:1, reward:12},
+  {id:'combo10',      icon:'🔥', title:'达成一次 10 连击',      desc:'连续 10 步有效移动',     event:'combo10',    target:1, reward:10},
+  {id:'no_undo_win',  icon:'⚡', title:'不撤销通关任意一关',    desc:'全程不用撤销道具',       event:'noUndo',     target:1, reward:12},
+  {id:'timed_1200',   icon:'⏱️', title:'限时挑战单局 1200 分',  desc:'一局限时挑战达到 1200 分', event:'timed1200',  target:1, reward:12},
+  {id:'precise_2',    icon:'🎯', title:'限步挑战连续通过 2 关',  desc:'一局限步挑战连过 2 关',   event:'precise2',   target:1, reward:12},
+  {id:'use_hint',     icon:'💡', title:'使用 1 次提示道具',      desc:'点 💡 标出下一步',        event:'hint',       target:1, reward:8},
+  {id:'use_magic',    icon:'✨', title:'使用 1 次魔法一步',      desc:'点 ✨ 自动走一步',        event:'magic',      target:1, reward:8},
+  {id:'full_cols_6',  icon:'📦', title:'累计整理满 6 列',        desc:'任意模式凑满一整列',     event:'fullCol',    target:6, reward:10}
 ];
 
 const SAVE_KEY = 'ocean-sort-save-v1';
 const DEFAULT_STATS = {
   wins:0, classicWins:0, threeStarWins:0, maxCombo:0, dailyMaxStreak:0,
-  noUndoWins:0, hintsUsed:0, magicUsed:0
+  noUndoWins:0, hintsUsed:0, magicUsed:0, tasksDone:0
 };
 const DEFAULT_SAVE = {
   unlocked:1, level:1, best:{}, bestScore:{}, sound:true, seenHelp:false,
   daily:{last:'', streak:0, best:0}, timedBest:0, preciseBest:0,
   shells:30, upgrades:{hint:0, extra:0, magic:0}, starUnlocked:false,
-  theme:'ocean', themesUsed:'ocean', stats:DEFAULT_STATS, ach:{}
+  theme:'ocean', themesUsed:'ocean', stats:DEFAULT_STATS, ach:{},
+  codex:{ocean:[], sweet:[], fruit:[], star:[]}, codexReward:{}, tasks:null
 };
 const MAX_LEVEL_SHOWN = 30;
 const HINTS_PER_LEVEL = 3;
@@ -582,6 +648,14 @@ function loadSave(){
     out.upgrades = Object.assign({hint:0, extra:0, magic:0}, s.upgrades || {});
     out.starUnlocked = !!s.starUnlocked;
     out.preciseBest = s.preciseBest || 0;
+    const codex = {ocean:[], sweet:[], fruit:[], star:[]};
+    ['ocean','sweet','fruit','star'].forEach(function(k){
+      const arr = (s.codex && Array.isArray(s.codex[k])) ? s.codex[k] : [];
+      codex[k] = arr.filter(function(x){ return typeof x === 'number' && x >= 0 && x < 12; });
+    });
+    out.codex = codex;
+    out.codexReward = Object.assign({}, s.codexReward || {});
+    out.tasks = (s.tasks && typeof s.tasks === 'object') ? {date:s.tasks.date || '', prog:s.tasks.prog || {}, claimed:s.tasks.claimed || {}, bonus:!!s.tasks.bonus} : null;
     out.theme = THEMES[s.theme] && (s.theme !== 'star' || out.starUnlocked) ? s.theme : 'ocean';
     out.themesUsed = s.themesUsed || 'ocean';
     if(!s.stats){
@@ -935,6 +1009,7 @@ function endTimed(){
   }
   if(score > (save.timedBest || 0)) save.timedBest = score;
   if(timedShells > 0) persistSave();
+  if(score >= 1200) recordTask('timed1200', 1);
   checkAchievements();
   $('timedScore').textContent = score;
   $('timedCleared').textContent = cleared;
@@ -978,6 +1053,7 @@ function preciseRoundCleared(){
   state.score += 100 + Math.max(0, (state.limit - state.moves) * 6);
   precise.score += state.score;
   if(precise.cleared > (save.preciseBest || 0)){ save.preciseBest = precise.cleared; persistSave(); }
+  if(precise.cleared >= 2) recordTask('precise2', 1);
   checkAchievements();
   updateHud();
   sfx('win');
@@ -1229,12 +1305,18 @@ function onColumn(ci){
     persistSave();
     checkAchievements();
   }
+  if(state.combo === 10) recordTask('combo10', 1);
 
   let newDone = 0;
+  const doneTypes = [];
   state.cols.forEach(function(c, idx){
-    if(!doneBefore[idx] && isFullMono(c)) newDone++;
+    if(!doneBefore[idx] && isFullMono(c)){ newDone++; doneTypes.push(c[0].t); }
   });
-  if(newDone > 0) state.score += 30 * newDone;
+  if(newDone > 0){
+    state.score += 30 * newDone;
+    doneTypes.forEach(function(t){ discoverType(t); });
+    recordTask('fullCol', newDone);
+  }
 
   const flipCols = [];
   if(fc.length && fc[fc.length - 1].hidden){
@@ -1285,6 +1367,10 @@ function winGame(){
   clearTimeout(hintTimer);
   // 全部翻开，看着舒服
   state.cols.forEach(function(c){ c.forEach(function(t){ t.hidden = false; }); });
+  // 通关时把本局出现的图标都点亮进图鉴
+  const seenTypes = {};
+  state.cols.forEach(function(c){ c.forEach(function(t){ seenTypes[t.t] = true; }); });
+  Object.keys(seenTypes).forEach(function(k){ discoverType(parseInt(k, 10)); });
   render();
   updateTip();
   updateComboBadge();
@@ -1319,6 +1405,8 @@ function winGame(){
   const shellGain = stars === 3 ? 15 : 10;
   save.shells = (save.shells || 0) + shellGain;
   persistSave();
+  recordTask('classicWin', 1);
+  if(!state.usedUndo) recordTask('noUndo', 1);
   checkAchievements();
 
   $('winEmoji').textContent = TYPES[(level - 1) % TYPES.length].e;
@@ -1353,6 +1441,8 @@ function finishDailyWin(){
   const shellGain = firstToday ? 15 : 3;
   save.shells = (save.shells || 0) + shellGain;
   persistSave();
+  recordTask('dailyWin', 1);
+  if(!state.usedUndo) recordTask('noUndo', 1);
   checkAchievements();
 
   const stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
@@ -1473,6 +1563,7 @@ function useMagic(){
   clearTimeout(hintTimer);
   save.stats.magicUsed = (save.stats.magicUsed || 0) + 1;
   persistSave();
+  recordTask('magic', 1);
   sfx('hint');
   floatPop('✨ 魔法一步');
   state.sel = move[0];
@@ -1498,6 +1589,7 @@ function useHint(){
   state.hintsLeft--;
   save.stats.hintsUsed = (save.stats.hintsUsed || 0) + 1;
   persistSave();
+  recordTask('hint', 1);
   checkAchievements();
   const destEmpty = state.cols[to].length === 0;
   const text = '💡 把第 ' + (from + 1) + ' 列的 ' + ty.e + ' ' + ty.name + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列');
@@ -1537,8 +1629,183 @@ function addColumn(){
   toast('已增加一列空位，现在共 ' + state.cols.length + ' 列');
 }
 
+/* ---------------- 每日任务 & 图鉴 ---------------- */
+function ensureTasks(){
+  const today = dateKey();
+  if(!save.tasks || save.tasks.date !== today){
+    save.tasks = {date:today, prog:{}, claimed:{}, bonus:false};
+    persistSave();
+  }
+}
+function todayTasks(){
+  ensureTasks();
+  const rng = mulberry32(hashStr('ocean-tasks-' + save.tasks.date));
+  const pool = TASK_POOL.slice();
+  for(let i = pool.length - 1; i > 0; i--){
+    const j = Math.floor(rng() * (i + 1));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  return pool.slice(0, 3);
+}
+function taskClaimableCount(){
+  const tasks = todayTasks();
+  let n = 0;
+  tasks.forEach(function(t){
+    if(!save.tasks.claimed[t.id] && (save.tasks.prog[t.id] || 0) >= t.target) n++;
+  });
+  return n;
+}
+function updateTaskBadge(){
+  const btn = $('btnTasks');
+  if(!btn) return;
+  const tasks = todayTasks();
+  let claimed = 0;
+  tasks.forEach(function(t){ if(save.tasks.claimed[t.id]) claimed++; });
+  const claimable = taskClaimableCount();
+  btn.textContent = claimable > 0 ? '📋 任务 可领 ' + claimable : '📋 任务 ' + claimed + '/3';
+}
+function recordTask(event, amount){
+  if(!save.tasks || !save.tasks.date) ensureTasks();
+  const items = todayTasks();
+  let changed = false;
+  items.forEach(function(task){
+    if(task.event !== event) return;
+    if(save.tasks.claimed[task.id]) return;
+    const cur = save.tasks.prog[task.id] || 0;
+    if(cur >= task.target) return;
+    const next = Math.min(task.target, cur + (amount || 1));
+    if(next !== cur){ save.tasks.prog[task.id] = next; changed = true; }
+  });
+  if(changed){
+    persistSave();
+    updateTaskBadge();
+    if($('tasksOverlay').classList.contains('show')) renderTasks();
+  }
+}
+function claimTask(id){
+  const tasks = todayTasks();
+  const task = tasks.filter(function(t){ return t.id === id; })[0];
+  if(!task) return;
+  if(save.tasks.claimed[id]) return;
+  if((save.tasks.prog[id] || 0) < task.target){ toast('任务还没完成哦'); return; }
+  save.tasks.claimed[id] = true;
+  save.shells = (save.shells || 0) + task.reward;
+  save.stats.tasksDone = (save.stats.tasksDone || 0) + 1;
+  let bonusMsg = '';
+  if(!save.tasks.bonus && tasks.every(function(t){ return save.tasks.claimed[t.id]; })){
+    save.tasks.bonus = true;
+    save.shells += 15;
+    bonusMsg = ' · 全部完成再 +15';
+  }
+  persistSave();
+  sfx('combo');
+  toast('已领取 🐚 +' + task.reward + bonusMsg);
+  renderTasks();
+  updateTaskBadge();
+  checkAchievements();
+}
+function renderTasks(){
+  ensureTasks();
+  const tasks = todayTasks();
+  const box = $('taskList');
+  box.innerHTML = '';
+  $('taskDate').textContent = save.tasks.date;
+  let claimed = 0;
+  tasks.forEach(function(task){
+    const prog = Math.min(task.target, save.tasks.prog[task.id] || 0);
+    const done = prog >= task.target;
+    const isClaimed = !!save.tasks.claimed[task.id];
+    if(isClaimed) claimed++;
+    const row = document.createElement('div');
+    row.className = 'task-row' + (done ? ' finished' : '');
+    const ic = document.createElement('span');
+    ic.className = 'ti';
+    ic.textContent = task.icon;
+    const body = document.createElement('div');
+    body.className = 'tt';
+    body.innerHTML = '<b>' + task.title + '</b><small>' + task.desc + ' · ' + prog + '/' + task.target + '</small>' +
+      '<div class="tbar"><i style="width:' + Math.round(prog / task.target * 100) + '%"></i></div>';
+    const btn = document.createElement('button');
+    btn.className = 'task-btn' + (isClaimed ? ' done' : '');
+    if(isClaimed){ btn.textContent = '已领取 ✓'; btn.disabled = true; }
+    else if(done){ btn.textContent = '领取 🐚' + task.reward; btn.addEventListener('click', function(){ claimTask(task.id); }); }
+    else { btn.textContent = '进行中'; btn.disabled = true; }
+    row.appendChild(ic); row.appendChild(body); row.appendChild(btn);
+    box.appendChild(row);
+  });
+  $('taskDate').textContent = save.tasks.date + (claimed === 3 ? ' · 今日全部完成 ✓' : ' · 已领 ' + claimed + '/3');
+}
+function showTasks(){
+  ensureTasks();
+  renderTasks();
+  openOverlay('tasksOverlay');
+}
+
+let codexViewTheme = null;
+function discoverType(idx){
+  if(idx == null || idx < 0) return;
+  const tk = currentTheme.key;
+  if(!save.codex[tk]) save.codex[tk] = [];
+  if(save.codex[tk].indexOf(idx) !== -1) return;
+  save.codex[tk].push(idx);
+  let reward = false;
+  if(save.codex[tk].length >= TYPES.length && !save.codexReward[tk]){
+    save.codexReward[tk] = true;
+    save.shells = (save.shells || 0) + 30;
+    reward = true;
+  }
+  persistSave();
+  if(reward){
+    sfx('combo');
+    toast('📖 「' + currentTheme.name + '」图鉴集齐！奖励 🐚 +30');
+  }
+  checkAchievements();
+  if($('codexOverlay').classList.contains('show')) renderCodex();
+}
+function renderCodex(){
+  if(!codexViewTheme) codexViewTheme = currentTheme.key;
+  const tabs = $('codexTabs');
+  tabs.innerHTML = '';
+  const order = ['ocean','sweet','fruit','star'];
+  order.forEach(function(k){
+    const th = THEMES[k];
+    const b = document.createElement('button');
+    const locked = k === 'star' && !save.starUnlocked;
+    const got = ((save.codex && save.codex[k]) || []).length;
+    b.className = 'codex-tab' + (codexViewTheme === k ? ' active' : '');
+    b.textContent = (locked ? '🔒 ' : th.logo + ' ') + th.name + ' ' + got + '/12';
+    b.addEventListener('click', function(){ codexViewTheme = k; renderCodex(); });
+    tabs.appendChild(b);
+  });
+  const th = THEMES[codexViewTheme];
+  const locked = codexViewTheme === 'star' && !save.starUnlocked;
+  const got = ((save.codex && save.codex[codexViewTheme]) || []);
+  const grid = $('codexGrid');
+  grid.innerHTML = '';
+  th.types.forEach(function(ty, i){
+    const cell = document.createElement('div');
+    const has = got.indexOf(i) !== -1;
+    cell.className = 'codex-cell' + (has && !locked ? ' got' : '');
+    if(has && !locked){
+      cell.textContent = ty.e;
+      cell.style.background = 'linear-gradient(160deg,' + ty.c1 + ',' + ty.c2 + ')';
+    }else{
+      cell.textContent = '?';
+    }
+    grid.appendChild(cell);
+  });
+  $('codexSummary').textContent = locked
+    ? '星空主题尚未解锁：去 🛒 补给站用 100 贝壳兑换'
+    : '「' + th.name + '」已点亮 ' + got.length + ' / 12' + (got.length >= 12 ? ' · 已集齐 ✓' : ' · 集齐奖励 🐚 +30');
+}
+function showCodex(){
+  codexViewTheme = currentTheme.key;
+  renderCodex();
+  openOverlay('codexOverlay');
+}
+
 /* ---------------- 弹窗 ---------------- */
-const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay','shopOverlay','preciseOverlay'];
+const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay','shopOverlay','preciseOverlay','tasksOverlay','codexOverlay'];
 function openOverlay(id){
   const t = $('toast');
   if(t){ t.classList.remove('show'); }
@@ -1562,6 +1829,7 @@ function refreshModeCards(){
   $('btnShop').textContent = '🛒 补给站';
   $('shellCount').textContent = save.shells || 0;
   $('preciseInfo').textContent = '限定步数内连闯 · 最高连过 ' + (save.preciseBest || 0) + ' 关';
+  updateTaskBadge();
   updateSoundBtn();
 }
 
@@ -1890,6 +2158,10 @@ $('btnAch').addEventListener('click', showAch);
 $('btnCloseAch').addEventListener('click', showLevels);
 $('btnShop').addEventListener('click', showShop);
 $('btnCloseShop').addEventListener('click', showLevels);
+$('btnTasks').addEventListener('click', showTasks);
+$('btnCloseTasks').addEventListener('click', showLevels);
+$('btnCodex').addEventListener('click', showCodex);
+$('btnCloseCodex').addEventListener('click', showLevels);
 $('btnPrecise').addEventListener('click', startPrecise);
 $('btnPreciseAgain').addEventListener('click', function(){ startPrecise(); });
 $('btnPreciseExit').addEventListener('click', function(){ startLevel(save.level || 1); });
@@ -1925,10 +2197,10 @@ $('btnWinLevels').addEventListener('click', function(){
   closeAllOverlays();
   showLevels();
 });
-['winOverlay','levelsOverlay','helpOverlay','achOverlay','shopOverlay'].forEach(function(id){
+['winOverlay','levelsOverlay','helpOverlay','achOverlay','shopOverlay','tasksOverlay','codexOverlay'].forEach(function(id){
   $(id).addEventListener('click', function(e){
     if(e.target !== $(id)) return;
-    if(id === 'achOverlay' || id === 'shopOverlay') showLevels();
+    if(id === 'achOverlay' || id === 'shopOverlay' || id === 'tasksOverlay' || id === 'codexOverlay') showLevels();
     else closeAllOverlays();
   });
 });
@@ -1957,8 +2229,10 @@ document.addEventListener('touchstart', function(){ if(actx && actx.state === 's
 
 /* ---------------- 启动 ---------------- */
 resizeFx();
+ensureTasks();
 applyTheme();
 updateSoundBtn();
+updateTaskBadge();
 startLevel(save.level || 1);
 setTimeout(layout, 60);
 
@@ -1969,9 +2243,11 @@ window.OceanGame = {
   startLevel, startDaily, startTimed, startPrecise, generate, generateWith, levelConfig, solvePath,
   checkWin, onColumn, useHint, useMagic, addColumn, endTimed, timedRoundCleared, failPrecise,
   setTheme, showAch, showShop, buyShopItem, checkAchievements,
+  showTasks, claimTask, recordTask, todayTasks, showCodex, discoverType,
   get themes(){ return THEMES; },
   get achievements(){ return ACHIEVEMENTS; },
   get shopItems(){ return SHOP_ITEMS; },
+  get taskPool(){ return TASK_POOL; },
   get precise(){ return precise; },
   _save: function(){ return save; }
 };
