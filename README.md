@@ -10,12 +10,13 @@
 
 ```
 web/index.html                 游戏本体（单文件 HTML + CSS + JS，零依赖、可离线）
-docs/index.html                GitHub Pages 下载页
-docs/play.html                 在线试玩页（由 CI 从 web/index.html 同步）
+docs/index.html                GitHub Pages 下载页（含安装教程与玩法说明）
+docs/icon.svg                  应用图标（SVG 矢量），下载页直接引用，CI 用 rsvg-convert 转 1024×1024 PNG 作 AppIcon
+docs/play.html                 在线试玩页（不入库，部署 Pages 时由 CI 从 web/index.html 同步）
 ios/project.yml                XcodeGen 工程描述（SwiftUI + WKWebView 壳）
 ios/Sources/*.swift            iOS 入口与 WebView 封装
-ios/Resources/*                图标、启动背景等资源
-ios/icon-1024.png.b64          1024 应用图标（base64，CI 构建时解码）
+ios/Resources/*                启动背景、AccentColor 等资源（AppIcon 的 PNG 由 CI 生成）
+.github/RELEASE_NOTES.md       Release 说明
 .github/workflows/ios.yml      macOS Runner 编译未签名 IPA、发布 Release、部署 Pages
 ```
 
@@ -32,7 +33,7 @@ ios/icon-1024.png.b64          1024 应用图标（base64，CI 构建时解码�
 
 推送到 `main` 分支会触发 [`.github/workflows/ios.yml`](.github/workflows/ios.yml)：
 
-1. 在 `macos-15` Runner 上安装 XcodeGen 并生成 Xcode 工程；
+1. 在 `macos-15` Runner 上安装 XcodeGen 与 librsvg，把 `docs/icon.svg` 转成 1024×1024 应用图标，并用 XcodeGen 生成 Xcode 工程；
 2. 用 `xcodebuild` 编译 Release 版 App（`CODE_SIGNING_ALLOWED=NO`，不签名）；
 3. 打包成 `Payload/OceanSort.app` 结构的 `OceanSort-unsigned.ipa` 并生成 SHA-256；
 4. 创建/更新 `v1.0.0` GitHub Release 并上传 IPA；
