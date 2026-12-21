@@ -60,6 +60,7 @@
   }
   .pill b{color:#fff;font-weight:800}
   .pill.gold b{color:#ffd66b}
+  .pill.danger b{color:#ff9b9b}
 
   .tray{
     height:58px;flex:none;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 12px;position:relative;overflow:hidden;
@@ -205,6 +206,21 @@
   .mode-card .mc-arrow{font-size:16px;color:#ffd166;flex:none}
   .mode-card.daily{border-color:rgba(255,209,102,.42);background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(255,255,255,.05))}
   .mode-card.timed{border-color:rgba(95,227,198,.42);background:linear-gradient(180deg,rgba(95,227,198,.14),rgba(255,255,255,.05))}
+  .mode-card.precise{border-color:rgba(255,150,130,.45);background:linear-gradient(180deg,rgba(255,150,130,.16),rgba(255,255,255,.05))}
+
+  .wallet{display:inline-flex;align-items:center;gap:5px;margin:2px 0 12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12px;color:rgba(226,246,255,.85)}
+  .wallet b{color:#ffe08a;font-size:13px}
+
+  .shop-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;text-align:left;max-height:52vh;overflow:auto}
+  .shop-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+  .shop-row .si{font-size:24px;width:32px;text-align:center;flex:none;line-height:1}
+  .shop-row .st{flex:1;min-width:0}
+  .shop-row .st b{display:block;font-size:14px;color:#fff}
+  .shop-row .st small{display:block;font-size:11.5px;color:rgba(220,244,255,.72);line-height:1.35}
+  .shop-buy{flex:none;border:0;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;background:linear-gradient(180deg,#ffe58a,#ffc24a);color:#04243c;box-shadow:0 3px 0 #b97f12;white-space:nowrap}
+  .shop-buy:active{transform:translateY(2px);box-shadow:0 1px 0 #b97f12}
+  .shop-buy.owned{background:rgba(255,255,255,.12);color:#9fe8ff;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+  .shop-buy.lack{opacity:.55}
 
   .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}
   .lv{
@@ -219,10 +235,11 @@
 
   .theme-row{display:flex;align-items:center;gap:8px;margin:2px 0 2px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
   .theme-label{font-size:12px;color:rgba(220,244,255,.75);flex:none;white-space:nowrap}
-  .theme-opts{display:flex;gap:6px;flex:1;justify-content:flex-end;min-width:0}
-  .theme-btn{flex:1;max-width:88px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 4px}
+  .theme-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-width:0}
+  .theme-btn{height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf8ff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 4px}
   .theme-btn:active{transform:scale(.96)}
   .theme-btn.active{border-color:#ffe08a;background:rgba(255,224,138,.2);color:#ffe08a;box-shadow:0 0 0 1px rgba(255,224,138,.35)}
+  .theme-btn.locked{opacity:.5;border-style:dashed}
 
   .ach-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;text-align:left;max-height:52vh;overflow:auto}
   .ach{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
@@ -312,6 +329,7 @@
   <div class="overlay" id="levelsOverlay">
     <div class="card">
       <h2>模式与关卡</h2>
+      <div class="wallet">🐚 贝壳 <b id="shellCount">30</b></div>
       <div class="mode-list">
         <button class="mode-card daily" id="btnDaily">
           <span class="mc-ic">📅</span>
@@ -323,6 +341,11 @@
           <span class="mc-tx"><b>限时挑战</b><small id="timedInfo">60 秒起步 · 每过一关 +8 秒</small></span>
           <span class="mc-arrow">→</span>
         </button>
+        <button class="mode-card precise" id="btnPrecise">
+          <span class="mc-ic">🎯</span>
+          <span class="mc-tx"><b>限步挑战</b><small id="preciseInfo">限定步数内连闯 · 最高连过 0 关</small></span>
+          <span class="mc-arrow">→</span>
+        </button>
       </div>
       <div class="theme-row">
         <span class="theme-label">🎨 主题</span>
@@ -330,19 +353,50 @@
           <button class="theme-btn" data-theme="ocean">🌊 海洋</button>
           <button class="theme-btn" data-theme="sweet">🍭 甜品</button>
           <button class="theme-btn" data-theme="fruit">🍉 水果</button>
+          <button class="theme-btn" data-theme="star" id="themeStarBtn">🔒 星空</button>
         </div>
       </div>
       <div class="sub" style="margin:12px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
       <div class="levels-grid" id="levelsGrid"></div>
       <div class="btn-row">
         <button class="btn ghost" id="btnAch">🏆 成就</button>
-        <button class="btn ghost" id="btnRestart2">⟳ 重玩本关</button>
+        <button class="btn ghost" id="btnShop">🛒 补给站</button>
       </div>
       <div class="btn-row" style="margin-top:9px">
         <button class="btn ghost" id="btnHelp2">玩法说明</button>
-        <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
+        <button class="btn ghost" id="btnRestart2">⟳ 重玩本关</button>
       </div>
-      <button class="btn ghost" id="btnCloseLevels" style="margin-top:9px">返回游戏</button>
+      <div class="btn-row" style="margin-top:9px">
+        <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
+        <button class="btn ghost" id="btnCloseLevels">返回游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 限步挑战结算 -->
+  <div class="overlay" id="preciseOverlay">
+    <div class="card">
+      <div class="big-emoji">🎯</div>
+      <h2>步数用完了！</h2>
+      <div class="sub" id="preciseSub">差一点就整理好了，再来一次？</div>
+      <div class="result-row">
+        <div class="result-box"><span>通过关卡</span><b id="preciseCleared">0</b></div>
+        <div class="result-box"><span>本局得分</span><b id="preciseScore">0</b></div>
+        <div class="result-box"><span>最高纪录</span><b id="preciseBest">0</b></div>
+      </div>
+      <button class="btn" id="btnPreciseAgain">再来一次</button>
+      <button class="btn ghost" id="btnPreciseExit" style="margin-top:9px">返回经典关卡</button>
+    </div>
+  </div>
+
+  <!-- 贝壳补给站 -->
+  <div class="overlay" id="shopOverlay">
+    <div class="card">
+      <div class="big-emoji">🛒</div>
+      <h2>贝壳补给站</h2>
+      <div class="sub">🐚 我的贝壳：<b id="shopShells">30</b> · 通关、每日挑战、限时挑战和成就都能赚贝壳</div>
+      <div class="shop-list" id="shopList"></div>
+      <button class="btn ghost" id="btnCloseShop">返回</button>
     </div>
   </div>
 
@@ -351,7 +405,7 @@
     <div class="card">
       <div class="big-emoji">🏆</div>
       <h2>成就</h2>
-      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">14</b> · 慢慢收集吧</div>
+      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">15</b> · 慢慢收集吧</div>
       <div class="ach-list" id="achList"></div>
       <button class="btn ghost" id="btnCloseAch">返回</button>
     </div>
@@ -369,8 +423,8 @@
         <p><i>④</i><span>把<b>每一列都整理成相同图案</b>（空列也可以），就通关啦！</span></p>
         <p><i>⑤</i><span>道具：<b>💡 提示</b>（每关 3 次）标出该走的列；<b>➕ 加空列</b>（每关 1 次）多一格空位；<b>✨ 魔法一步</b>（每关 1 次）自动替你走最优一步。</span></p>
         <p><i>⑥</i><span>连续成功移动会累计 <b>🔥 连击</b>，连击越高每步得分越多；整理满一列还有 <b>+30 分</b>。</span></p>
-        <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
-        <p><i>⑧</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（海洋 / 甜品 / 水果）、查看 🏆 成就、重玩本关和开关音效。</span></p>
+        <p><i>⑦</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、限步挑战和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
+        <p><i>⑧</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（第 4 套「星空」在 🛒 补给站解锁）、看 🏆 成就，用 🐚 <b>贝壳</b> 升级道具次数。</span></p>
       </div>
       <button class="btn" id="btnCloseHelp" style="margin-top:8px">开始整理</button>
     </div>
@@ -449,8 +503,37 @@ const THEMES = {
       {e:'🥥', name:'椰子',   c1:'#f0e2c8', c2:'#a16207', glow:'rgba(210,180,130,.7)'},
       {e:'🥭', name:'芒果',   c1:'#ffe08a', c2:'#f59e0b', glow:'rgba(255,200,90,.7)'}
     ]
+  },
+  star: {
+    key:'star', name:'星空', logo:'🌟',
+    bg:['#7b6cf6','#4b3bc4','#241a66','#0b0826'],
+    panel:['rgba(72,56,150,.97)','rgba(22,16,60,.99)'],
+    ov:'rgba(9,6,30,.74)', chip:'rgba(14,10,42,.93)',
+    border:'rgba(200,190,255,.38)', line:'rgba(205,195,255,.34)',
+    types:[
+      {e:'🌟', name:'闪耀星', c1:'#fff3b0', c2:'#f59e0b', glow:'rgba(255,220,110,.7)'},
+      {e:'🌙', name:'弯月',   c1:'#fff0c2', c2:'#eab308', glow:'rgba(255,225,140,.7)'},
+      {e:'🪐', name:'土星',   c1:'#c7d2fe', c2:'#6366f1', glow:'rgba(150,150,255,.7)'},
+      {e:'☄️', name:'彗星',   c1:'#ffd0a8', c2:'#f97316', glow:'rgba(255,170,100,.7)'},
+      {e:'🚀', name:'火箭',   c1:'#ffc2c2', c2:'#ef4444', glow:'rgba(255,120,120,.7)'},
+      {e:'🛸', name:'飞碟',   c1:'#b9f5e8', c2:'#14b8a6', glow:'rgba(90,220,200,.7)'},
+      {e:'👽', name:'外星人', c1:'#c8f5a8', c2:'#22c55e', glow:'rgba(140,225,120,.7)'},
+      {e:'🌌', name:'银河',   c1:'#d8c8ff', c2:'#8b5cf6', glow:'rgba(180,140,255,.7)'},
+      {e:'🔮', name:'水晶球', c1:'#e0c2ff', c2:'#a855f7', glow:'rgba(200,140,255,.7)'},
+      {e:'💫', name:'星芒',   c1:'#ffe0f0', c2:'#ec4899', glow:'rgba(255,150,210,.7)'},
+      {e:'🎆', name:'烟花',   c1:'#ffd6e8', c2:'#f43f5e', glow:'rgba(255,130,160,.7)'},
+      {e:'⭐', name:'小星',   c1:'#fff6a8', c2:'#facc15', glow:'rgba(255,235,110,.7)'}
+    ]
   }
 };
+
+// 贝壳补给站商品
+const SHOP_ITEMS = [
+  {id:'hint',  icon:'💡', name:'提示强化', desc:'每关提示次数 +2（3 → 5 次）', cost:30,  owned:function(){ return !!save.upgrades.hint; },  buy:function(){ save.upgrades.hint = 1; }},
+  {id:'extra', icon:'➕', name:'加列强化', desc:'每关加空列次数 +1（1 → 2 次）', cost:40,  owned:function(){ return !!save.upgrades.extra; }, buy:function(){ save.upgrades.extra = 1; }},
+  {id:'magic', icon:'✨', name:'魔法强化', desc:'每关魔法一步次数 +1（1 → 2 次）', cost:50,  owned:function(){ return !!save.upgrades.magic; }, buy:function(){ save.upgrades.magic = 1; }},
+  {id:'star',  icon:'🌟', name:'星空主题', desc:'解锁第 4 套皮肤「星空」：星月图标 + 深紫夜空背景', cost:100, owned:function(){ return !!save.starUnlocked; }, buy:function(){ save.starUnlocked = true; }}
+];
 
 // 成就定义：条件基于存档统计
 const ACHIEVEMENTS = [
@@ -467,7 +550,8 @@ const ACHIEVEMENTS = [
   {id:'timed3000',    icon:'🚀', name:'限时王者',   desc:'限时挑战单局达到 3000 分', cond:function(st, sv){ return (sv.timedBest||0) >= 3000; }},
   {id:'themes',       icon:'🎨', name:'换装达人',   desc:'体验全部 3 套主题皮肤', cond:function(st, sv){ return ['ocean','sweet','fruit'].every(function(k){ return (sv.themesUsed||'ocean').indexOf(k) !== -1; }); }},
   {id:'hints10',      icon:'💡', name:'善用提示',   desc:'累计使用提示 10 次', cond:function(st){ return (st.hintsUsed||0) >= 10; }},
-  {id:'magic5',       icon:'✨', name:'魔法学徒',   desc:'累计使用魔法一步 5 次', cond:function(st){ return (st.magicUsed||0) >= 5; }}
+  {id:'magic5',       icon:'✨', name:'魔法学徒',   desc:'累计使用魔法一步 5 次', cond:function(st){ return (st.magicUsed||0) >= 5; }},
+  {id:'precise5',     icon:'🎯', name:'精准规划',   desc:'限步挑战连续通过 5 关', cond:function(st, sv){ return (sv.preciseBest||0) >= 5; }}
 ];
 
 const SAVE_KEY = 'ocean-sort-save-v1';
@@ -477,7 +561,8 @@ const DEFAULT_STATS = {
 };
 const DEFAULT_SAVE = {
   unlocked:1, level:1, best:{}, bestScore:{}, sound:true, seenHelp:false,
-  daily:{last:'', streak:0, best:0}, timedBest:0,
+  daily:{last:'', streak:0, best:0}, timedBest:0, preciseBest:0,
+  shells:30, upgrades:{hint:0, extra:0, magic:0}, starUnlocked:false,
   theme:'ocean', themesUsed:'ocean', stats:DEFAULT_STATS, ach:{}
 };
 const MAX_LEVEL_SHOWN = 30;
@@ -493,7 +578,11 @@ function loadSave(){
     const out = Object.assign({}, DEFAULT_SAVE, s, {best:s.best||{}, bestScore:s.bestScore||{}, ach:s.ach||{}});
     out.daily = Object.assign({last:'', streak:0, best:0}, s.daily || {});
     out.timedBest = s.timedBest || 0;
-    out.theme = THEMES[s.theme] ? s.theme : 'ocean';
+    out.shells = typeof s.shells === 'number' ? s.shells : 30;
+    out.upgrades = Object.assign({hint:0, extra:0, magic:0}, s.upgrades || {});
+    out.starUnlocked = !!s.starUnlocked;
+    out.preciseBest = s.preciseBest || 0;
+    out.theme = THEMES[s.theme] && (s.theme !== 'star' || out.starUnlocked) ? s.theme : 'ocean';
     out.themesUsed = s.themesUsed || 'ocean';
     if(!s.stats){
       // 旧存档：按已有进度估算统计，避免成就从零开始
@@ -602,7 +691,7 @@ function solvePath(initial, cap, limit){
             let score = 1 + (take === run ? 2 : 0);
             if(!ns[i].length) score += 40;
             else if(ns[i][ns[i].length - 1] !== color) score += 12;
-            moves.push([score, ns, i, j]);
+            moves.push([score, ns, i, j, take]);
           }
           break; // 所有空列等价，只试第一个
         }else{
@@ -616,7 +705,7 @@ function solvePath(initial, cap, limit){
             if(ns[j].length === cap && ns[j].every(function(x){ return x === ns[j][0]; })) score += 60;
             if(!ns[i].length) score += 40;
             else if(ns[i][ns[i].length - 1] !== color) score += 12;
-            moves.push([score, ns, i, j]);
+            moves.push([score, ns, i, j, take]);
           }
         }
       }
@@ -625,7 +714,7 @@ function solvePath(initial, cap, limit){
     for(let m = 0; m < moves.length; m++){
       const ns = moves[m][1];
       if(keyOf(ns) === key) continue;
-      const r = dfs(ns, path.concat([[moves[m][2], moves[m][3]]]));
+      const r = dfs(ns, path.concat([[moves[m][2], moves[m][3], moves[m][4]]]));
       if(r) return r;
     }
     return null;
@@ -658,15 +747,21 @@ function generateWith(rng, cfg){
     return {mixed, complete};
   }
 
-  let chosen = null, fallback = null;
+  let chosen = null, fallback = null, solLen = 0;
   for(let attempt = 0; attempt < 60; attempt++){
     const cols = deal();
     const q = quality(cols);
     if(!fallback) fallback = cols;
     if(q.complete > 0 || q.mixed < cfg.colors * 2) continue;
-    if(solvePath(cols, cfg.cap, 25000)){ chosen = cols; break; }
+    const sol = solvePath(cols, cfg.cap, 25000);
+    if(sol){
+      chosen = cols;
+      solLen = sol.reduce(function(n, m){ return n + (m[2] || 1); }, 0);
+      break;
+    }
   }
   if(!chosen) chosen = fallback || deal();
+  if(!solLen) solLen = Math.ceil(cfg.colors * cfg.cap * 2);
 
   // 把部分非顶层图标盖成问号，等它露到最上面再翻开
   const cols = chosen.map(function(c){ return c.map(function(t){ return {t:t, hidden:false}; }); });
@@ -684,7 +779,7 @@ function generateWith(rng, cfg){
     if(pick) cols[pick[0]][pick[1]].hidden = true;
   }
   for(const c of cols) if(c.length) c[c.length - 1].hidden = false;
-  return {cols, cfg};
+  return {cols, cfg, solLen: solLen};
 }
 
 function generate(level){
@@ -694,6 +789,7 @@ function generate(level){
 /* ---------------- 游戏状态 ---------------- */
 let state = null;
 let timed = null;
+let precise = null;
 let hintTimer = 0;
 
 function makeState(opts){
@@ -714,9 +810,10 @@ function makeState(opts){
     par: Math.ceil(tokens * 2.0),
     score: 0,
     combo: 0,
-    hintsLeft: opts.hintsLeft != null ? opts.hintsLeft : HINTS_PER_LEVEL,
-    extraLeft: opts.extraLeft != null ? opts.extraLeft : EXTRA_COLS_PER_LEVEL,
-    magicLeft: opts.magicLeft != null ? opts.magicLeft : MAGIC_PER_LEVEL,
+    hintsLeft: opts.hintsLeft != null ? opts.hintsLeft : (HINTS_PER_LEVEL + (save.upgrades && save.upgrades.hint ? 2 : 0)),
+    extraLeft: opts.extraLeft != null ? opts.extraLeft : (EXTRA_COLS_PER_LEVEL + (save.upgrades && save.upgrades.extra ? 1 : 0)),
+    magicLeft: opts.magicLeft != null ? opts.magicLeft : (MAGIC_PER_LEVEL + (save.upgrades && save.upgrades.magic ? 1 : 0)),
+    limit: opts.limit != null ? opts.limit : 0,
     usedUndo: false,
     hint: null
   };
@@ -738,6 +835,7 @@ function afterNewState(){
 function startLevel(level){
   level = Math.max(1, level | 0);
   stopTimed();
+  precise = null;
   state = newClassicState(level);
   save.level = level;
   if(level > save.unlocked) save.unlocked = level;
@@ -752,6 +850,7 @@ function startLevel(level){
 
 function startDaily(){
   stopTimed();
+  precise = null;
   const key = dateKey();
   const cfg = {colors:7, cap:5, cols:9, hiddenRate:0.34};
   const g = generateWith(mulberry32(hashStr('ocean-daily-' + key)), cfg);
@@ -772,7 +871,8 @@ function timedCfgFor(cleared){
 }
 function startTimed(){
   stopTimed();
-  timed = {timeLeft:60, score:0, cleared:0, lastTick:0, timer:0};
+  precise = null;
+  timed = {timeLeft:60, score:0, cleared:0, lastTick:0, timer:0, awarded:false};
   closeAllOverlays();
   $('timebar').classList.add('show');
   $('timebar').classList.remove('low');
@@ -827,12 +927,19 @@ function endTimed(){
   if(state) state.win = true;
   updateComboBadge();
   const score = timed.score, cleared = timed.cleared;
-  if(score > (save.timedBest || 0)){ save.timedBest = score; persistSave(); }
+  let timedShells = 0;
+  if(!timed.awarded){
+    timed.awarded = true;
+    timedShells = cleared * 4;
+    if(timedShells > 0) save.shells = (save.shells || 0) + timedShells;
+  }
+  if(score > (save.timedBest || 0)) save.timedBest = score;
+  if(timedShells > 0) persistSave();
   checkAchievements();
   $('timedScore').textContent = score;
   $('timedCleared').textContent = cleared;
   $('timedBest').textContent = save.timedBest || 0;
-  $('timedSub').textContent = cleared >= 8 ? '海底快被你整理空了，太强了！' : (cleared >= 4 ? '手速不错，再来一局冲更高分？' : '稳住节奏，下一局会更快！');
+  $('timedSub').textContent = (cleared >= 8 ? '海底快被你整理空了，太强了！' : (cleared >= 4 ? '手速不错，再来一局冲更高分？' : '稳住节奏，下一局会更快！')) + (timedShells > 0 ? ' · 🐚 +' + timedShells : '');
   $('timebar').classList.remove('show', 'low');
   openOverlay('timedOverlay');
   updateHud();
@@ -841,6 +948,58 @@ function stopTimed(){
   if(timed){ clearInterval(timed.timer); timed.timer = 0; }
   timed = null;
   $('timebar').classList.remove('show', 'low');
+}
+
+/* ---------------- 限步挑战 ---------------- */
+function startPrecise(){
+  stopTimed();
+  closeAllOverlays();
+  precise = {cleared:0, score:0};
+  startPreciseRound();
+}
+function startPreciseRound(){
+  const lv = precise.cleared + 1;
+  const g = generate(lv);
+  const limit = g.solLen + Math.max(3, Math.ceil(g.solLen * 0.25));
+  state = makeState({mode:'precise', level:lv, cfg:g.cfg, cols:g.cols, limit:limit});
+  state.hint = null;
+  clearTimeout(hintTimer);
+  render();
+  updateTray();
+  updateHud();
+  updateTip();
+  updateComboBadge();
+  if(precise.cleared === 0) toast('限步挑战：' + limit + ' 步内整理好第 1 关！');
+}
+function preciseRoundCleared(){
+  if(!precise) return;
+  clearTimeout(hintTimer);
+  precise.cleared++;
+  state.score += 100 + Math.max(0, (state.limit - state.moves) * 6);
+  precise.score += state.score;
+  if(precise.cleared > (save.preciseBest || 0)){ save.preciseBest = precise.cleared; persistSave(); }
+  checkAchievements();
+  updateHud();
+  sfx('win');
+  floatPop('第 ' + precise.cleared + ' 关通过！');
+  setTimeout(function(){
+    if(precise && state && state.mode === 'precise') startPreciseRound();
+  }, 750);
+}
+function failPrecise(){
+  if(!precise) return;
+  state.win = true;
+  state.hint = null;
+  clearTimeout(hintTimer);
+  updateComboBadge();
+  if(precise.cleared > (save.preciseBest || 0)){ save.preciseBest = precise.cleared; persistSave(); }
+  checkAchievements();
+  $('preciseCleared').textContent = precise.cleared;
+  $('preciseScore').textContent = precise.score;
+  $('preciseBest').textContent = save.preciseBest || 0;
+  $('preciseSub').textContent = precise.cleared > 0 ? '连续通过 ' + precise.cleared + ' 关，差一点就更多！' : '用完步数前没整理完，试试先合并同色再腾空列';
+  openOverlay('preciseOverlay');
+  updateHud();
 }
 
 /* ---------------- 渲染 ---------------- */
@@ -937,8 +1096,17 @@ function updateHud(){
   $('btnHint').classList.toggle('off', state.hintsLeft <= 0 || state.mode === 'timed');
   $('btnAddCol').classList.toggle('off', state.extraLeft <= 0 || state.mode === 'timed');
   $('btnMagic').classList.toggle('off', state.magicLeft <= 0 || state.mode === 'timed');
-  if(state.mode === 'timed'){ updateTimedUI(); return; }
+  if(state.mode === 'timed'){ $('pillMoves').classList.remove('danger'); updateTimedUI(); return; }
+  if(state.mode === 'precise'){
+    const left = Math.max(0, state.limit - state.moves);
+    $('pillLevel').innerHTML = '第 <b>' + state.level + '</b> 关';
+    $('pillMoves').innerHTML = '剩 <b>' + left + '</b> 步';
+    $('pillMoves').classList.toggle('danger', left <= 3);
+    $('pillScore').innerHTML = '得分 <b>' + state.score + '</b>';
+    return;
+  }
   $('pillLevel').innerHTML = state.mode === 'daily' ? '📅 <b>每日挑战</b>' : '第 <b>' + state.level + '</b> 关';
+  $('pillMoves').classList.remove('danger');
   $('pillMoves').innerHTML = '步数 <b>' + state.moves + '</b>';
   $('pillScore').innerHTML = '得分 <b>' + state.score + '</b>';
 }
@@ -950,6 +1118,7 @@ function updateTip(){
   const empty = state.cols.filter(function(c){ return c.length === 0; }).length;
   if(state.win) tipEl.textContent = state.mode === 'timed' ? '本关通过！' : '整理完成！';
   else if(state.mode === 'timed') tipEl.textContent = '限时挑战：每通过一关 +8 秒，冲更高分！';
+  else if(state.mode === 'precise') tipEl.textContent = '限步挑战：在步数用完前整理好，连续闯关！';
   else if(state.mode === 'daily') tipEl.textContent = '每日挑战：每天一关，连续打卡不间断';
   else if(empty === 0) tipEl.textContent = '没有空列了，试试把相同图案叠在一起，或点 ➕ 加一列';
   else tipEl.textContent = '同一列的图案全部相同就整理好了';
@@ -1088,6 +1257,7 @@ function onColumn(ci){
   }
 
   if(checkWin()) winGame();
+  else if(state.mode === 'precise' && state.moves >= state.limit) failPrecise();
 }
 
 function shakeCol(ci){
@@ -1120,6 +1290,7 @@ function winGame(){
   updateComboBadge();
 
   if(state.mode === 'timed'){ timedRoundCleared(); return; }
+  if(state.mode === 'precise'){ preciseRoundCleared(); return; }
 
   state.score += Math.max(0, 200 - state.moves * 2);
   updateHud();
@@ -1145,12 +1316,14 @@ function winGame(){
   save.stats.classicWins = (save.stats.classicWins || 0) + 1;
   if(!state.usedUndo) save.stats.noUndoWins = (save.stats.noUndoWins || 0) + 1;
   if(stars === 3) save.stats.threeStarWins = (save.stats.threeStarWins || 0) + 1;
+  const shellGain = stars === 3 ? 15 : 10;
+  save.shells = (save.shells || 0) + shellGain;
   persistSave();
   checkAchievements();
 
   $('winEmoji').textContent = TYPES[(level - 1) % TYPES.length].e;
   $('winTitle').textContent = level >= MAX_LEVEL_SHOWN ? '太厉害了，全部通关！' : '第 ' + level + ' 关完成！';
-  $('winSub').textContent = moves <= state.par ? '步数超省，海底整理大师！' : '海底恢复整洁啦';
+  $('winSub').textContent = (moves <= state.par ? '步数超省，海底整理大师！' : '海底恢复整洁啦') + ' · 🐚 +' + shellGain;
   $('winStars').innerHTML = [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>'; }).join('');
   $('winMoves').textContent = moves;
   $('winScore').textContent = state.score;
@@ -1164,7 +1337,8 @@ function finishDailyWin(){
   const today = dateKey();
   const yest = dateKey(new Date(Date.now() - 86400000));
   const d = save.daily || {last:'', streak:0, best:0};
-  if(d.last !== today){
+  const firstToday = d.last !== today;
+  if(firstToday){
     d.streak = (d.last === yest) ? (d.streak || 0) + 1 : 1;
     d.last = today;
   } else if(!d.streak){
@@ -1176,13 +1350,15 @@ function finishDailyWin(){
   save.stats.wins = (save.stats.wins || 0) + 1;
   if(!state.usedUndo) save.stats.noUndoWins = (save.stats.noUndoWins || 0) + 1;
   if(d.streak > (save.stats.dailyMaxStreak || 0)) save.stats.dailyMaxStreak = d.streak;
+  const shellGain = firstToday ? 15 : 3;
+  save.shells = (save.shells || 0) + shellGain;
   persistSave();
   checkAchievements();
 
   const stars = moves <= state.par ? 3 : (moves <= Math.ceil(state.par * 1.6) ? 2 : 1);
   $('winEmoji').textContent = '📅';
   $('winTitle').textContent = '今日挑战完成！';
-  $('winSub').textContent = '连续打卡 ' + d.streak + ' 天 · 今日最佳 ' + d.best + ' 步';
+  $('winSub').textContent = '连续打卡 ' + d.streak + ' 天 · 今日最佳 ' + d.best + ' 步 · 🐚 +' + shellGain;
   $('winStars').innerHTML = [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? '' : 'dim') + '">★</span>'; }).join('');
   $('winMoves').textContent = moves;
   $('winScore').textContent = state.score;
@@ -1231,6 +1407,12 @@ function undo(){
 function restart(){
   if(!state || state.win) return;
   if(state.mode === 'timed'){ toast('限时挑战不能重玩，冲就完了'); return; }
+  if(state.mode === 'precise'){
+    closeAllOverlays();
+    startPreciseRound();
+    toast('已重玩本关（限步挑战）');
+    return;
+  }
   if(state.mode === 'daily'){ startDaily(); toast('已重新开始今日挑战'); return; }
   const level = state.level;
   state = newClassicState(level);
@@ -1356,7 +1538,7 @@ function addColumn(){
 }
 
 /* ---------------- 弹窗 ---------------- */
-const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay'];
+const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay','shopOverlay','preciseOverlay'];
 function openOverlay(id){
   const t = $('toast');
   if(t){ t.classList.remove('show'); }
@@ -1377,7 +1559,61 @@ function refreshModeCards(){
   $('timedInfo').textContent = '60 秒起步 · 每过一关 +8 秒 · 最高 ' + (save.timedBest || 0) + ' 分';
   refreshThemeButtons();
   $('btnAch').textContent = '🏆 成就 ' + Object.keys(save.ach || {}).length + '/' + ACHIEVEMENTS.length;
+  $('btnShop').textContent = '🛒 补给站';
+  $('shellCount').textContent = save.shells || 0;
+  $('preciseInfo').textContent = '限定步数内连闯 · 最高连过 ' + (save.preciseBest || 0) + ' 关';
   updateSoundBtn();
+}
+
+/* ---------------- 贝壳补给站 ---------------- */
+function renderShopList(){
+  const box = $('shopList');
+  box.innerHTML = '';
+  SHOP_ITEMS.forEach(function(item){
+    const owned = item.owned();
+    const canAfford = (save.shells || 0) >= item.cost;
+    const row = document.createElement('div');
+    row.className = 'shop-row';
+    const info = document.createElement('div');
+    info.className = 'st';
+    info.innerHTML = '<b>' + item.icon + ' ' + item.name + '</b><small>' + item.desc + '</small>';
+    const btn = document.createElement('button');
+    btn.className = 'shop-buy' + (owned ? ' owned' : (canAfford ? '' : ' lack'));
+    btn.textContent = owned ? '已拥有 ✓' : ('🐚 ' + item.cost);
+    btn.addEventListener('click', function(){ buyShopItem(item.id); });
+    row.appendChild(Object.assign(document.createElement('span'), {className:'si', textContent:item.icon}));
+    row.appendChild(info);
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
+  $('shopShells').textContent = save.shells || 0;
+}
+
+function showShop(){
+  renderShopList();
+  openOverlay('shopOverlay');
+}
+
+function buyShopItem(id){
+  const item = SHOP_ITEMS.filter(function(x){ return x.id === id; })[0];
+  if(!item) return;
+  if(item.owned()){ toast('已经拥有啦'); return; }
+  if((save.shells || 0) < item.cost){
+    toast('贝壳不够，还差 ' + (item.cost - (save.shells || 0)) + ' 个 🐚');
+    return;
+  }
+  save.shells -= item.cost;
+  item.buy();
+  persistSave();
+  sfx('combo');
+  if(id === 'star'){
+    toast('已解锁星空主题！在「主题」里切换');
+  }else{
+    toast('已购买：' + item.name + '（下关生效）');
+  }
+  renderShopList();
+  refreshThemeButtons();
+  refreshModeCards();
 }
 
 /* ---------------- 主题皮肤 & 成就 ---------------- */
@@ -1399,12 +1635,20 @@ function applyTheme(){
 
 function refreshThemeButtons(){
   Array.prototype.forEach.call(document.querySelectorAll('.theme-btn'), function(b){
+    const isStar = b.dataset.theme === 'star';
+    const locked = isStar && !save.starUnlocked;
     b.classList.toggle('active', b.dataset.theme === save.theme);
+    b.classList.toggle('locked', locked);
+    if(isStar) b.textContent = locked ? '🔒 星空' : '🌟 星空';
   });
 }
 
 function setTheme(key){
   if(!THEMES[key]) return;
+  if(key === 'star' && !save.starUnlocked){
+    toast('星空主题还没解锁：去 🛒 补给站用 100 贝壳兑换');
+    return;
+  }
   save.theme = key;
   currentTheme = THEMES[key];
   TYPES = currentTheme.types;
@@ -1423,7 +1667,7 @@ function setTheme(key){
 function pumpAchQueue(){
   if(achTimer || !achQueue.length) return;
   const def = achQueue.shift();
-  toast('🏆 成就达成：' + def.name);
+  toast('🏆 成就达成：' + def.name + '（🐚 +10）');
   sfx('combo');
   achTimer = setTimeout(function(){
     achTimer = 0;
@@ -1441,6 +1685,7 @@ function checkAchievements(){
     try{ ok = def.cond(save.stats || {}, save); }catch(e){ ok = false; }
     if(ok){
       save.ach[def.id] = Date.now();
+      save.shells = (save.shells || 0) + 10;
       achQueue.push(def);
       changed = true;
     }
@@ -1642,7 +1887,12 @@ $('btnMagic').addEventListener('click', useMagic);
 $('btnLevels').addEventListener('click', showLevels);
 $('btnRestart2').addEventListener('click', function(){ if(state && !state.win) restart(); });
 $('btnAch').addEventListener('click', showAch);
-$('btnCloseAch').addEventListener('click', closeAllOverlays);
+$('btnCloseAch').addEventListener('click', showLevels);
+$('btnShop').addEventListener('click', showShop);
+$('btnCloseShop').addEventListener('click', showLevels);
+$('btnPrecise').addEventListener('click', startPrecise);
+$('btnPreciseAgain').addEventListener('click', function(){ startPrecise(); });
+$('btnPreciseExit').addEventListener('click', function(){ startLevel(save.level || 1); });
 Array.prototype.forEach.call(document.querySelectorAll('.theme-btn'), function(b){
   b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
 });
@@ -1675,9 +1925,11 @@ $('btnWinLevels').addEventListener('click', function(){
   closeAllOverlays();
   showLevels();
 });
-['winOverlay','levelsOverlay','helpOverlay','achOverlay'].forEach(function(id){
+['winOverlay','levelsOverlay','helpOverlay','achOverlay','shopOverlay'].forEach(function(id){
   $(id).addEventListener('click', function(e){
-    if(e.target === $(id)) closeAllOverlays();
+    if(e.target !== $(id)) return;
+    if(id === 'achOverlay' || id === 'shopOverlay') showLevels();
+    else closeAllOverlays();
   });
 });
 
@@ -1714,11 +1966,13 @@ setTimeout(layout, 60);
 window.OceanGame = {
   get state(){ return state; },
   get timed(){ return timed; },
-  startLevel, startDaily, startTimed, generate, generateWith, levelConfig, solvePath,
-  checkWin, onColumn, useHint, useMagic, addColumn, endTimed, timedRoundCleared,
-  setTheme, showAch, checkAchievements,
+  startLevel, startDaily, startTimed, startPrecise, generate, generateWith, levelConfig, solvePath,
+  checkWin, onColumn, useHint, useMagic, addColumn, endTimed, timedRoundCleared, failPrecise,
+  setTheme, showAch, showShop, buyShopItem, checkAchievements,
   get themes(){ return THEMES; },
   get achievements(){ return ACHIEVEMENTS; },
+  get shopItems(){ return SHOP_ITEMS; },
+  get precise(){ return precise; },
   _save: function(){ return save; }
 };
 })();
