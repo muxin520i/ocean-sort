@@ -124,6 +124,9 @@ jobs:
         with:
           path: docs
 
+      - name: 等待 Pages 产物同步
+        run: sleep 12
+
       - name: 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
