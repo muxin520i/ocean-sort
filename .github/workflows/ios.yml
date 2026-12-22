@@ -90,7 +90,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
-          name: 海洋消消乐 v${{ env.VERSION }}（未签名 IPA）
+          name: 消消乐 v${{ env.VERSION }}（未签名 IPA）
           body_path: .github/RELEASE_NOTES.md
           files: |
             ios/OceanSort-unsigned.ipa
