@@ -1,140 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#22a5d6"/>
-      <stop offset="0.55" stop-color="#0c6096"/>
-      <stop offset="1" stop-color="#052a4e"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9bb8"/>
+      <stop offset="0.45" stop-color="#f2619f"/>
+      <stop offset="1" stop-color="#6948e8"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="-12%" r="82%">
-      <stop offset="0" stop-color="#ffe9c4" stop-opacity="0.38"/>
-      <stop offset="0.55" stop-color="#a9e8ff" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#a9e8ff" stop-opacity="0"/>
+    <radialGradient id="glow" cx="50%" cy="0%" r="85%">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#ffd0e0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="bodyClip">
-      <ellipse cx="501" cy="553" rx="272" ry="180"/>
-    </clipPath>
-    <linearGradient id="stripeFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="0.62" stop-color="#fff" stop-opacity="0.95"/>
-      <stop offset="0.86" stop-color="#fff" stop-opacity="0"/>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffab2e"/>
     </linearGradient>
-    <mask id="stripeMask">
-      <rect x="180" y="330" width="660" height="320" fill="url(#stripeFade)"/>
-    </mask>
-    <linearGradient id="rayFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfeeff" stop-opacity="0.09"/>
-      <stop offset="1" stop-color="#bfeeff" stop-opacity="0.015"/>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#ef3f7c"/>
     </linearGradient>
-    <filter id="blur24" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
-    <filter id="blur14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="blur9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ff5dc"/><stop offset="1" stop-color="#0fb5a2"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc2ff"/><stop offset="1" stop-color="#6a49f2"/>
+    </linearGradient>
   </defs>
-
-  <!-- 背景 -->
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <rect width="1024" height="1024" fill="url(#glow)"/>
 
-  <!-- 光柱 -->
-  <g fill="url(#rayFade)">
-    <polygon points="-51,0 225,0 440,790 -153,790"/>
-    <polygon points="246,0 471,0 700,840 389,840"/>
-    <polygon points="573,0 758,0 1019,870 685,870"/>
-    <polygon points="819,0 1044,0 1210,950 878,950"/>
-  </g>
+  <!-- 装饰光斑与星点 -->
+  <circle cx="128" cy="118" r="120" fill="#ffffff" opacity="0.08"/>
+  <circle cx="930" cy="880" r="170" fill="#ffffff" opacity="0.07"/>
+  <circle cx="860" cy="120" r="70" fill="#ffe9a8" opacity="0.16"/>
+<path d="M 118 116 Q 118 150 152 150 Q 118 150 118 184 Q 118 150 84 150 Q 118 150 118 116 Z" fill="#ffffff" opacity="0.9"/>
+<path d="M 906 150 Q 906 176 932 176 Q 906 176 906 202 Q 906 176 880 176 Q 906 176 906 150 Z" fill="#ffffff" opacity="0.9"/>
+<path d="M 136 848 Q 136 872 160 872 Q 136 872 136 896 Q 136 872 112 872 Q 136 872 136 848 Z" fill="#ffffff" opacity="0.9"/>
+<path d="M 892 818 Q 892 850 924 850 Q 892 850 892 882 Q 892 850 860 850 Q 892 850 892 818 Z" fill="#ffffff" opacity="0.9"/>
+  <circle cx="200" cy="120" r="8" fill="#ffffff" opacity="0.7"/>
+  <circle cx="842" cy="320" r="7" fill="#ffffff" opacity="0.65"/>
+  <circle cx="96" cy="540" r="7" fill="#ffffff" opacity="0.55"/>
+  <circle cx="936" cy="600" r="8" fill="#ffffff" opacity="0.55"/>
 
-  <!-- 背景气泡 -->
-  <g><circle cx="150" cy="190" r="26" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.6"/><circle cx="139.1" cy="179.1" r="7.3" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="245" cy="118" r="14" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="239.1" cy="112.1" r="3.9" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="822" cy="170" r="34" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="3.4"/><circle cx="807.7" cy="155.7" r="9.5" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="902" cy="330" r="18" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="894.4" cy="322.4" r="5.0" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="120" cy="430" r="16" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="113.3" cy="423.3" r="4.5" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="880" cy="620" r="22" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="870.8" cy="610.8" r="6.2" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="190" cy="700" r="12" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="185.0" cy="695.0" r="3.4" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="760" cy="822" r="16" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="753.3" cy="815.3" r="4.5" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="330" cy="118" r="10" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="325.8" cy="113.8" r="2.8" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="640" cy="95" r="12" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.5)" stroke-width="2.5"/><circle cx="635.0" cy="90.0" r="3.4" fill="rgba(255,255,255,0.85)"/></g>
-
-  <!-- 海浪 -->
-  <path d="M 0 905 Q 128 885 256 905 T 512 905 T 768 905 T 1024 905 L 1024 1024 L 0 1024 Z" fill="#0a5684" opacity="0.95"/>
-  <path d="M 0 952 Q 128 936 256 952 T 512 952 T 768 952 T 1024 952 L 1024 1024 L 0 1024 Z" fill="#073e66"/>
-
-  <!-- 水草 -->
-  <path d="M 96 1024 C 78 919, 103.7 829, 70 724" fill="none" stroke="#1eb096" stroke-width="22" stroke-linecap="round" opacity="0.94"/><path d="M 132 1024 C 114 947, 166.1 881, 154 804" fill="none" stroke="#1eb096" stroke-width="22" stroke-linecap="round" opacity="0.94"/><path d="M 906 1024 C 888 926, 942.3 842, 932 744" fill="none" stroke="#1eb096" stroke-width="22" stroke-linecap="round" opacity="0.94"/><path d="M 938 1024 C 920 958, 950.1 900, 920 834" fill="none" stroke="#1eb096" stroke-width="22" stroke-linecap="round" opacity="0.94"/>
-
-  <!-- 海星 -->
+  <!-- 2×2 方块 -->
   <g>
-    <polygon points="219.8,779.3 227.2,837.7 281.9,859.1 228.8,884.1 225.4,942.8 185.1,900.0 128.2,914.9 156.5,863.4 124.7,813.9 182.5,824.8" fill="#ffa060" stroke="#06304f" stroke-width="10" stroke-linejoin="round"/>
-    <polygon points="208.7,817.8 212.7,849.0 242.0,860.4 213.5,873.8 211.7,905.2 190.2,882.3 159.7,890.3 174.9,862.7 157.9,836.2 188.8,842.1" fill="#ffc684"/>
-    <circle cx="176" cy="852" r="7" fill="#06304f"/>
-    <circle cx="216" cy="852" r="7" fill="#06304f"/>
-    <path d="M 184 866 Q 196 880 208 866" fill="none" stroke="#06304f" stroke-width="5" stroke-linecap="round"/>
+    <rect x="168" y="184" width="320" height="320" rx="86" fill="#2a0f3d" opacity="0.28"/>
+    <rect x="168" y="168" width="320" height="320" rx="86" fill="url(#g1)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6"/>
+    <rect x="182" y="182" width="292" height="146" rx="72" fill="#ffffff" opacity="0.18"/>
+        <polygon points="328.0,226.0 353.9,286.4 419.3,292.3 369.8,335.6 384.4,399.7 328.0,366.0 271.6,399.7 286.2,335.6 236.7,292.3 302.1,286.4" fill="#ffffff" stroke="#c97a00" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="328.0,268.0 342.7,301.8 379.4,305.3 351.8,329.7 359.7,365.7 328.0,347.0 296.3,365.7 304.2,329.7 276.6,305.3 313.3,301.8" fill="#ffe9a8" opacity="0.65"/>
   </g>
-
-  <!-- 两条小鱼 -->
-  <g transform="translate(772,248) scale(-0.84,0.84)">
   <g>
-    <polygon points="60,0 128,-52 128,52" fill="#ff825c" stroke="#06304f" stroke-width="7.6" stroke-linejoin="round"/>
-    <ellipse cx="-10" cy="0" rx="98" ry="62" fill="#ffc45c"/>
-    <ellipse cx="-2" cy="30" rx="68" ry="26" fill="#ffecb4"/>
-    <polygon points="-24,-56 28,-92 46,-48" fill="#ff825c" stroke="#06304f" stroke-width="7.6" stroke-linejoin="round"/>
-    <ellipse cx="-62" cy="-26" rx="15" ry="15" fill="#ffffff" stroke="#06304f" stroke-width="4.2"/>
-    <ellipse cx="-58" cy="-24" rx="7" ry="7" fill="#06304f"/>
-    <path d="M -40 -2 A 18 18 0 0 0 -4 18" fill="none" stroke="#06304f" stroke-width="4.2" stroke-linecap="round"/>
-  </g></g>
-  <g transform="translate(238,306) scale(0.62,0.62)">
+    <rect x="536" y="184" width="320" height="320" rx="86" fill="#2a0f3d" opacity="0.28"/>
+    <rect x="536" y="168" width="320" height="320" rx="86" fill="url(#g2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6"/>
+    <rect x="550" y="182" width="292" height="146" rx="72" fill="#ffffff" opacity="0.18"/>
+        <path d="M 786 322 C 786 276 730 254 696 292 C 662 254 606 276 606 322 C 606 374 696 430 696 430 C 696 430 786 374 786 322 Z" fill="#ffffff" stroke="#a81c4f" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="656" cy="306" rx="22" ry="14" fill="#ffd6e2" opacity="0.85" transform="rotate(-30 656 306)"/>
+  </g>
   <g>
-    <polygon points="60,0 128,-52 128,52" fill="#40bec4" stroke="#06304f" stroke-width="5.6" stroke-linejoin="round"/>
-    <ellipse cx="-10" cy="0" rx="98" ry="62" fill="#78e8d0"/>
-    <ellipse cx="-2" cy="30" rx="68" ry="26" fill="#defaf0"/>
-    <polygon points="-24,-56 28,-92 46,-48" fill="#40bec4" stroke="#06304f" stroke-width="5.6" stroke-linejoin="round"/>
-    <ellipse cx="-62" cy="-26" rx="15" ry="15" fill="#ffffff" stroke="#06304f" stroke-width="3.1"/>
-    <ellipse cx="-58" cy="-24" rx="7" ry="7" fill="#06304f"/>
-    <path d="M -40 -2 A 18 18 0 0 0 -4 18" fill="none" stroke="#06304f" stroke-width="3.1" stroke-linecap="round"/>
-  </g></g>
-
-  <!-- 大鱼投影 -->
-  <ellipse cx="536" cy="800" rx="250" ry="55" fill="#02162c" opacity="0.47" filter="url(#blur24)"/>
-
-  <!-- 尾巴 -->
-  <g stroke="#06304f" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
-    <polygon points="724,560 898,420 854,564 910,708 724,638" fill="#ff805a"/>
-    <path d="M 768 590 L 858 482" fill="none" stroke="#ffd09a" stroke-width="12"/>
-    <path d="M 772 606 L 870 662" fill="none" stroke="#ffd09a" stroke-width="12"/>
-    <!-- 背鳍、腹鳍 -->
-    <polygon points="404,390 510,250 634,390" fill="#ff805a"/>
-    <path d="M 488 376 L 510 298" fill="none" stroke="#ffd09a" stroke-width="11"/>
-    <path d="M 538 376 L 562 306" fill="none" stroke="#ffd09a" stroke-width="11"/>
-    <polygon points="572,704 626,822 672,682" fill="#ff9c42"/>
+    <rect x="168" y="552" width="320" height="320" rx="86" fill="#2a0f3d" opacity="0.28"/>
+    <rect x="168" y="536" width="320" height="320" rx="86" fill="url(#g3)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6"/>
+    <rect x="182" y="550" width="292" height="146" rx="72" fill="#ffffff" opacity="0.18"/>
+        <rect x="236" y="604" width="184" height="184" rx="34" fill="#ffffff" stroke="#0b7a6d" stroke-width="10" transform="rotate(45 328 696)"/>
+    <rect x="272" y="640" width="70" height="70" rx="18" fill="#c9fbf1" opacity="0.8" transform="rotate(45 307 675)"/>
   </g>
-
-  <!-- 身体 -->
-  <ellipse cx="501" cy="553" rx="287" ry="195" fill="#ffc14e"/>
-
-  <!-- 条纹 -->
-  <g clip-path="url(#bodyClip)" mask="url(#stripeMask)" opacity="0.98">
-    <ellipse cx="436.0" cy="488" rx="28.0" ry="138" fill="#ff9c3c"/><ellipse cx="528.0" cy="488" rx="30.0" ry="138" fill="#ff9c3c"/><ellipse cx="620.0" cy="488" rx="28.0" ry="138" fill="#ff9c3c"/><ellipse cx="705.0" cy="488" rx="23.0" ry="138" fill="#ff9c3c"/>
-  </g>
-  <!-- 肚子 -->
-  <g clip-path="url(#bodyClip)">
-    <ellipse cx="503" cy="666" rx="229" ry="87" fill="#fff2ce"/>
-  </g>
-  <!-- 身体描边 -->
-  <ellipse cx="501" cy="553" rx="287" ry="195" fill="none" stroke="#06304f" stroke-width="15"/>
-
-  <!-- 胸鳍 -->
-  <g stroke="#06304f" stroke-linejoin="round" stroke-linecap="round">
-    <polygon points="478,596 566,708 604,598" fill="#ff964a" stroke-width="13"/>
-    <path d="M 528 622 L 564 676" fill="none" stroke="#ffd6a4" stroke-width="9"/>
-  </g>
-
-  <!-- 眼睛 -->
   <g>
-    <circle cx="352" cy="494" r="80" fill="#ffffff" stroke="#06304f" stroke-width="14"/>
-    <ellipse cx="351" cy="493" rx="41" ry="41" fill="#06304f"/>
-    <ellipse cx="339" cy="479" rx="13" ry="13" fill="#ffffff"/>
-    <circle cx="367" cy="511" r="7" fill="#a0dcff"/>
+    <rect x="536" y="552" width="320" height="320" rx="86" fill="#2a0f3d" opacity="0.28"/>
+    <rect x="536" y="536" width="320" height="320" rx="86" fill="url(#g4)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6"/>
+    <rect x="550" y="550" width="292" height="146" rx="72" fill="#ffffff" opacity="0.18"/>
+        <circle cx="696" cy="696" r="92" fill="#ffffff" stroke="#3c22a3" stroke-width="10"/>
+    <circle cx="696" cy="696" r="44" fill="url(#g4)"/>
+    <circle cx="696" cy="696" r="44" fill="none" stroke="#3c22a3" stroke-width="8"/>
   </g>
-
-  <!-- 微笑 -->
-  <path d="M 334 572 Q 368 628 436 602" fill="none" stroke="#06304f" stroke-width="15" stroke-linecap="round"/>
-
-  <!-- 腮红 -->
-  <ellipse cx="365" cy="589" rx="43" ry="25" fill="#ff766e" opacity="0.45" filter="url(#blur9)"/>
-
-  <!-- 高光 -->
-  <ellipse cx="370" cy="430" rx="95" ry="29" fill="#ffffff" opacity="0.42" filter="url(#blur9)" transform="rotate(-7 370 430)"/>
-
-  <!-- 前景气泡 -->
-  <g><circle cx="330" cy="780" r="22" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="320.8" cy="770.8" r="6.2" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="396" cy="700" r="11" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="391.4" cy="695.4" r="3.1" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="846" cy="452" r="16" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="839.3" cy="445.3" r="4.5" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="796" cy="520" r="9" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="792.2" cy="516.2" r="2.5" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="610" cy="176" r="14" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="604.1" cy="170.1" r="3.9" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="316" cy="160" r="12" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="311.0" cy="155.0" r="3.4" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="716" cy="720" r="18" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="708.4" cy="712.4" r="5.0" fill="rgba(255,255,255,0.85)"/></g><g><circle cx="264" cy="600" r="8" fill="rgba(190,235,255,0.09)" stroke="rgba(215,246,255,0.72)" stroke-width="2.5"/><circle cx="260.6" cy="596.6" r="2.2" fill="rgba(255,255,255,0.85)"/></g>
 </svg>

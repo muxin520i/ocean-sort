@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERSION: "1.4.0"
-  BUILD_NUMBER: "5"
+  VERSION: "2.0.0"
+  BUILD_NUMBER: "6"
 
 jobs:
   build-ipa:

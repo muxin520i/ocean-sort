@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>海洋消消乐 · iOS 下载页</title>
-<meta name="description" content="海洋消消乐：把混在一起的小海洋生物一列一列整理干净。iPhone 可直接下载未签名 IPA，自签安装，也支持在线试玩。">
+<title>消消乐 · iOS 下载页</title>
+<meta name="description" content="消消乐：把混在一起的方块一列一列整理干净。iPhone 可直接下载未签名 IPA，自签安装，也支持在线试玩。">
 <meta name="theme-color" content="#062a4a">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
   :root{
-    --bg:#041c33; --bg2:#0a4d7c; --ink:#eaf8ff; --dim:rgba(220,244,255,.72);
-    --line:rgba(170,230,255,.2); --glass:rgba(255,255,255,.07);
+    --bg:#2a0e33; --bg2:#6a2670; --ink:#fff3fa; --dim:rgba(255,230,243,.78);
+    --line:rgba(255,190,225,.24); --glass:rgba(255,255,255,.08);
     --gold:#ffd166; --gold2:#ffb347; --teal:#5fe3c6; --coral:#ff8f6b;
     --radius:22px;
   }
@@ -20,7 +20,7 @@
     margin:0;color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     background:
-      radial-gradient(120% 80% at 50% -10%, #2aa0d2 0%, #0f6394 32%, #08375e 62%, #041b33 100%) fixed,
+      radial-gradient(120% 80% at 50% -10%, #ff9ec4 0%, #c4478f 28%, #6a2670 58%, #2a0e33 100%) fixed,
       var(--bg);
     min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;
   }
@@ -33,7 +33,7 @@
   @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.35}100%{transform:translate(var(--dx),-110vh);opacity:0}}
 
   /* 导航 */
-  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(4,26,48,.62);border-bottom:1px solid var(--line)}
+  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(38,11,46,.66);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;gap:14px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.5px}
   .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 14px rgba(0,10,25,.45)}
@@ -50,14 +50,14 @@
   .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line);font-size:13px;color:#d8f4ff}
   .pill b{color:var(--gold)}
   h1{font-size:clamp(38px,5.4vw,60px);line-height:1.08;margin:18px 0 14px;letter-spacing:1px}
-  h1 span{background:linear-gradient(90deg,#d6fbff,#7fe9cf 52%,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 span{background:linear-gradient(90deg,#fff7fb,#ffd166 50%,#ff8fb1);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{font-size:17px;color:var(--dim);margin:0 0 26px;max-width:30em}
   .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:16px;font-weight:800;font-size:16px;letter-spacing:.4px;transition:transform .12s,box-shadow .12s;cursor:pointer;border:0}
   .btn.primary{color:#04243c;background:linear-gradient(180deg,#ffe58a,#ffc24a);box-shadow:0 6px 0 #b97f12,0 16px 30px rgba(0,0,0,.32)}
   .btn.primary:hover{transform:translateY(-2px)}
   .btn.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #b97f12}
-  .btn.ghost{color:#eaf8ff;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+  .btn.ghost{color:#fff3fa;background:rgba(255,255,255,.1);border:1px solid var(--line)}
   .btn.ghost:hover{background:rgba(255,255,255,.17)}
   .mini-note{font-size:12.5px;color:rgba(214,244,255,.6)}
 
@@ -65,7 +65,7 @@
   .hero-art{display:flex;justify-content:center}
   .phone{
     width:300px;aspect-ratio:9/18.6;border-radius:44px;padding:10px;position:relative;
-    background:linear-gradient(145deg,#223f58,#0c1c2c 40%,#35566f);
+    background:linear-gradient(145deg,#5a2a52,#230f2a 40%,#7a3d70);
     box-shadow:0 40px 80px rgba(0,8,20,.6),inset 0 0 0 1.5px rgba(255,255,255,.16);
     transform:rotate(3deg);animation:float 6s ease-in-out infinite;
   }
@@ -73,21 +73,23 @@
   .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:999px;background:#05121f;z-index:3}
   .screen{
     position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;padding:44px 12px 14px;
-    background:radial-gradient(130% 100% at 50% -20%,#33a8d8 0%,#0f6394 34%,#08375e 64%,#041b33 100%);
+    background:radial-gradient(130% 100% at 50% -20%,#ff9ec4 0%,#d9559b 34%,#7a2d6b 64%,#34123c 100%);
     display:flex;flex-direction:column;gap:8px;
   }
   .s-title{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:15px;letter-spacing:.5px}
   .s-title span{background:linear-gradient(90deg,#d6fbff,#7fe9cf,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .s-stats{display:flex;gap:6px;font-size:10px}
   .s-stats div{flex:1;text-align:center;padding:4px 0;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
-  .s-tray{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);font-size:10px;color:var(--dim)}
+  .s-tray{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,220,240,.28);font-size:10px;color:var(--dim)}
   .s-tray .slot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:18px;background:linear-gradient(160deg,#b5e0ff,#2a8cf0);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 12px rgba(90,180,255,.7)}
   .s-tray b{display:block;color:#fff;font-size:11px}
   .s-board{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;align-items:end;padding:10px 0 4px}
-  .s-col{display:flex;flex-direction:column-reverse;gap:4px;border-radius:10px;padding:3px;min-height:120px;background:linear-gradient(180deg,rgba(165,228,255,.14),rgba(6,44,78,.4));border:1px solid rgba(170,230,255,.26)}
+  .s-col{display:flex;flex-direction:column-reverse;gap:4px;border-radius:10px;padding:3px;min-height:120px;background:linear-gradient(180deg,rgba(255,215,238,.16),rgba(40,12,48,.42));border:1px solid rgba(255,200,230,.3)}
   .tk{aspect-ratio:1/1;border-radius:26%;display:grid;place-items:center;font-size:17px;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 4px rgba(0,8,20,.3)}
   .tk.q{background:linear-gradient(160deg,#46a8ff,#1c5cd3);color:#fff;font-weight:900;font-size:15px}
   .s-tip{text-align:center;font-size:9.5px;color:rgba(214,244,255,.6)}
+
+  .tk.rb{background:linear-gradient(135deg,#ff8fab,#ffd166,#8ef5c9,#8ecbff,#c7a4ff);color:#fff;font-size:15px}
 
   /* 通用 section */
   section{padding:34px 0}
@@ -105,7 +107,7 @@
   /* 下载卡 */
   .dl-card{
     display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:28px;border-radius:28px;
-    background:linear-gradient(180deg,rgba(30,104,152,.72),rgba(6,36,64,.86));border:1px solid rgba(140,220,255,.32);
+    background:linear-gradient(180deg,rgba(150,56,112,.74),rgba(48,16,58,.9));border:1px solid rgba(255,190,225,.34);
     box-shadow:0 26px 60px rgba(0,10,25,.4),inset 0 1px 0 rgba(255,255,255,.18);
   }
   .app-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
@@ -120,8 +122,8 @@
   .dl-side .small{display:flex;gap:10px;justify-content:center;font-size:12.5px;color:var(--dim);margin-top:2px}
   .dl-side .small a{text-decoration:underline;text-underline-offset:3px}
   .dl-side .small a:hover{color:#fff}
-  .direct{margin-top:14px;font-size:12px;color:rgba(214,244,255,.58);word-break:break-all}
-  .direct a{color:#9fe8ff;text-decoration:underline;text-underline-offset:2px}
+  .direct{margin-top:14px;font-size:12px;color:rgba(255,230,243,.62);word-break:break-all}
+  .direct a{color:#ffd6ec;text-decoration:underline;text-underline-offset:2px}
 
   /* 安装步骤 */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
@@ -136,7 +138,7 @@
   details summary::after{content:"+";font-size:20px;font-weight:400;color:var(--gold);transition:transform .2s}
   details[open] summary::after{transform:rotate(45deg)}
   details p{margin:0 0 16px;font-size:14px;color:var(--dim)}
-  .warn{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.34);font-size:13px;color:#ffe9b5}
+  .warn{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.38);font-size:13px;color:#ffe9b5}
 
   /* 玩法 */
   .rule{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
@@ -145,7 +147,7 @@
   .rule p{margin:0;font-size:13.5px;color:var(--dim)}
   .rule b{color:#ffe08a}
 
-  footer{margin-top:30px;padding:28px 0 40px;border-top:1px solid var(--line);color:rgba(214,244,255,.6);font-size:13px}
+  footer{margin-top:30px;padding:28px 0 40px;border-top:1px solid var(--line);color:rgba(255,228,242,.62);font-size:13px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   .foot a{text-decoration:underline;text-underline-offset:3px}
   .foot a:hover{color:#fff}
@@ -173,8 +175,8 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top">
-      <img src="icon.svg" alt="海洋消消乐图标">
-      海洋消消乐
+      <img src="icon.svg" alt="消消乐图标">
+      消消乐
     </a>
     <nav class="nav-links">
       <a href="#features">亮点</a>
@@ -191,69 +193,69 @@
   <!-- Hero -->
   <section class="hero wrap" style="padding-bottom:26px">
     <div>
-      <div class="pill">🌊 iPhone 游戏 · <b id="heroVersion">v1.4.0</b> · 未签名 IPA</div>
-      <h1>海洋<span>消消乐</span></h1>
-      <p class="lead">把混在一起的小海洋生物，一列一列整理干净。卡住了用提示，手顺了连击加分，做每日任务领贝壳、翻图鉴点亮图标、换 4 套主题皮肤，每日 / 限时 / 限步三大挑战等着你。</p>
+      <div class="pill">🧩 iPhone 游戏 · <b id="heroVersion">v2.0.0</b> · 未签名 IPA</div>
+      <h1><span>消消乐</span></h1>
+      <p class="lead">把混在一起的方块，一列一列整理干净。卡住了用提示、魔法一步和小锤子，手顺了连击加分，还有 🌈 彩虹方块、每日任务、图鉴收集和三大挑战模式。</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/muxin520i/ocean-sort/releases/latest/download/OceanSort-unsigned.ipa">⬇ 下载 IPA</a>
         <a class="btn ghost" href="./play.html">▶ 先在线试玩</a>
       </div>
-      <div class="mini-note">未签名安装包，需用爱思助手 / AltStore / Sideloadly 自签安装 · 支持 iOS 15.0 及以上</div>
+      <div class="mini-note">未签名安装包，需用爱思助手 / AltStore / Sideloadly 自签安装 · 支持 iOS 15.0 及以上 · 完全离线可玩</div>
     </div>
     <div class="hero-art">
       <div class="phone">
         <div class="screen">
-          <div class="s-title"><span>🌊 海洋消消乐</span><span style="font-size:12px;color:rgba(234,248,255,.7)">☰</span></div>
-          <div class="s-stats"><div>第 7 关</div><div>步数 12</div><div>最佳 26</div></div>
+          <div class="s-title"><span>🍭 消消乐</span><span style="font-size:12px;color:rgba(234,248,255,.7)">☰</span></div>
+          <div class="s-stats"><div>第 7 关</div><div>步数 12</div><div>得分 860</div></div>
           <div class="s-tray">
-            <div class="slot">🐠</div>
-            <div><b>拿着 热带鱼 🐠</b>点另一列放下</div>
+            <div class="slot" style="background:linear-gradient(160deg,#ffc2dc,#ec4899)">🍩</div>
+            <div><b>拿着 甜甜圈 🍩</b>点另一列放下</div>
           </div>
           <div class="s-board">
             <div class="s-col">
-              <div class="tk" style="--c1:#9df3d8;--c2:#12b5a2">🐠</div>
+              <div class="tk" style="--c1:#ffc2dc;--c2:#ec4899">🍩</div>
               <div class="tk q">?</div>
-              <div class="tk" style="--c1:#fff0a0;--c2:#f0b400">🐡</div>
-              <div class="tk" style="--c1:#b5e0ff;--c2:#2a8cf0">🐬</div>
-              <div class="tk" style="--c1:#ffb5da;--c2:#e5489b">🐙</div>
+              <div class="tk" style="--c1:#ffe1b0;--c2:#f59e0b">🧁</div>
+              <div class="tk" style="--c1:#b9f0ff;--c2:#38bdf8">🍬</div>
+              <div class="tk" style="--c1:#ffb3c7;--c2:#f43f5e">🍭</div>
             </div>
             <div class="s-col">
               <div class="tk q">?</div>
-              <div class="tk" style="--c1:#ffc2a6;--c2:#ef5a2c">🦀</div>
-              <div class="tk" style="--c1:#fff0a8;--c2:#f59e0b">⭐</div>
-              <div class="tk" style="--c1:#c8f3ad;--c2:#38a169">🐢</div>
-              <div class="tk" style="--c1:#b5e0ff;--c2:#2a8cf0">🐬</div>
+              <div class="tk" style="--c1:#f1d3a8;--c2:#b9773a">🍪</div>
+              <div class="tk" style="--c1:#ffd0d8;--c2:#fb7185">🍰</div>
+              <div class="tk" style="--c1:#d8f5c8;--c2:#65a30d">🍡</div>
+              <div class="tk" style="--c1:#d9ecff;--c2:#60a5fa">🍦</div>
             </div>
             <div class="s-col">
-              <div class="tk" style="--c1:#fff0a0;--c2:#f0b400">🐡</div>
+              <div class="tk" style="--c1:#ffe1b0;--c2:#f59e0b">🧁</div>
               <div class="tk q">?</div>
-              <div class="tk" style="--c1:#9df3d8;--c2:#12b5a2">🐠</div>
-              <div class="tk" style="--c1:#ffc2a6;--c2:#ef5a2c">🦀</div>
-              <div class="tk" style="--c1:#fff0a0;--c2:#f0b400">🐡</div>
+              <div class="tk" style="--c1:#ffc2dc;--c2:#ec4899">🍩</div>
+              <div class="tk" style="--c1:#f1d3a8;--c2:#b9773a">🍪</div>
+              <div class="tk" style="--c1:#ffe9a6;--c2:#d99a1c">🍮</div>
             </div>
             <div class="s-col">
-              <div class="tk" style="--c1:#ffc2a6;--c2:#ef5a2c">🦀</div>
-              <div class="tk" style="--c1:#b5e0ff;--c2:#2a8cf0">🐬</div>
-              <div class="tk" style="--c1:#ffb5da;--c2:#e5489b">🐙</div>
-              <div class="tk" style="--c1:#ffb5da;--c2:#e5489b">🐙</div>
-              <div class="tk" style="--c1:#9df3d8;--c2:#12b5a2">🐠</div>
+              <div class="tk" style="--c1:#f1d3a8;--c2:#b9773a">🍪</div>
+              <div class="tk rb">🌈</div>
+              <div class="tk" style="--c1:#b9f0ff;--c2:#38bdf8">🍬</div>
+              <div class="tk" style="--c1:#ffb3c7;--c2:#f43f5e">🍭</div>
+              <div class="tk" style="--c1:#d9ecff;--c2:#60a5fa">🍦</div>
             </div>
             <div class="s-col">
-              <div class="tk" style="--c1:#c8f3ad;--c2:#38a169">🐢</div>
+              <div class="tk" style="--c1:#d8f5c8;--c2:#65a30d">🍡</div>
               <div class="tk q">?</div>
-              <div class="tk" style="--c1:#fff0a8;--c2:#f59e0b">⭐</div>
-              <div class="tk" style="--c1:#c8f3ad;--c2:#38a169">🐢</div>
-              <div class="tk" style="--c1:#fff0a8;--c2:#f59e0b">⭐</div>
+              <div class="tk" style="--c1:#ffe1b0;--c2:#f59e0b">🧁</div>
+              <div class="tk" style="--c1:#d8f5c8;--c2:#65a30d">🍡</div>
+              <div class="tk" style="--c1:#ffc2dc;--c2:#ec4899">🍩</div>
             </div>
             <div class="s-col">
-              <div class="tk" style="--c1:#ffc2a6;--c2:#ef5a2c">🦀</div>
-              <div class="tk" style="--c1:#c8f3ad;--c2:#38a169">🐢</div>
-              <div class="tk" style="--c1:#b5e0ff;--c2:#2a8cf0">🐬</div>
-              <div class="tk" style="--c1:#fff0a8;--c2:#f59e0b">⭐</div>
-              <div class="tk" style="--c1:#ffc2a6;--c2:#ef5a2c">🦀</div>
+              <div class="tk" style="--c1:#f1d3a8;--c2:#b9773a">🍪</div>
+              <div class="tk" style="--c1:#d8f5c8;--c2:#65a30d">🍡</div>
+              <div class="tk" style="--c1:#b9f0ff;--c2:#38bdf8">🍬</div>
+              <div class="tk" style="--c1:#ffd0d8;--c2:#fb7185">🍰</div>
+              <div class="tk" style="--c1:#f1d3a8;--c2:#b9773a">🍪</div>
             </div>
           </div>
-          <div class="s-tip">同一列的图案全部相同就整理好了</div>
+          <div class="s-tip">同一列的方块全部相同就整理好了</div>
         </div>
       </div>
     </div>
@@ -263,18 +265,22 @@
   <section id="features">
     <div class="wrap">
       <div class="sec-head">
-        <h2>海底小整理，越玩越上头</h2>
-        <p>规则一看就懂，想拿三星还得动点脑筋</p>
+        <h2>方块大整理，越玩越上头</h2>
+        <p>规则一看就懂，花活越玩越多</p>
       </div>
       <div class="grid-4">
-        <div class="feat"><div class="ic">🧩</div><h3>归类整理</h3><p>把同一种图标叠到同一列，经典 30 关从 6 列 16 个图标加到 12 列 60 个；问号格子露出才翻开。</p></div>
+        <div class="feat"><div class="ic">🧩</div><h3>归类整理</h3><p>把同一种方块叠到同一列，经典 30 关从 6 列 16 个方块加到 12 列 60 个；带问号的格子露出才翻开。</p></div>
+        <div class="feat"><div class="ic">🌈</div><h3>彩虹方块</h3><p>第 5 关起出现万能彩虹：能放到任意列，任何方块也能叠在它上面，整理时当任意颜色用（第 14 关起每关 2 个）。</p></div>
+        <div class="feat"><div class="ic">✨</div><h3>五大道具</h3><p>💡 提示标出该走的列、➕ 加空列腾位置、✨ 魔法一步自动走、🔨 小锤子敲掉顶部方块，配合补给站永久强化。</p></div>
+        <div class="feat"><div class="ic">🐚</div><h3>贝壳补给站</h3><p>通关、每日挑战、限时挑战、任务和成就都能赚 🐚 贝壳，用来升级提示/加列/魔法/锤子次数、解锁星空主题。</p></div>
+        <div class="feat"><div class="ic">🎨</div><h3>三套主题皮肤</h3><p>甜品 🍭 / 水果 🍉 / 星空 🌟 三套皮肤一键切换，图标、名字、配色和背景一起换。</p></div>
         <div class="feat"><div class="ic">🔥</div><h3>连击计分</h3><p>连续成功移动累计连击，每步得分 10～80 分，整理满一列再 +30 分。</p></div>
-        <div class="feat"><div class="ic">🎨</div><h3>四套主题皮肤</h3><p>海洋 / 甜品 / 水果 / 星空（补给站解锁）四套皮肤一键切换，图标、名字、配色和背景一起换。</p></div>
-        <div class="feat"><div class="ic">✨</div><h3>道具与贝壳商店</h3><p>💡 提示、➕ 加空列、✨ 魔法一步三大道具；赚 🐚 贝壳去补给站永久升级道具次数、兑换星空主题。</p></div>
         <div class="feat"><div class="ic">📋</div><h3>每日任务</h3><p>每天 0 点刷新 3 个随机任务，完成后领取贝壳，三个全完成再额外 +15。</p></div>
-        <div class="feat"><div class="ic">📖</div><h3>图标图鉴</h3><p>4 套主题共 48 个图标，整理满列或通关时点亮；集齐一套奖励 🐚 +30。</p></div>
-        <div class="feat"><div class="ic">🎯</div><h3>三大挑战模式</h3><p>每日挑战每天一关打卡；限时挑战 60 秒每关 +8 秒；限步挑战每关限步连闯。</p></div>
-        <div class="feat"><div class="ic">🏆</div><h3>成就收集</h3><p>18 个成就等你解锁：连击达人、图鉴收藏家、任务达人、精准规划……</p></div>
+        <div class="feat"><div class="ic">📖</div><h3>图标图鉴</h3><p>3 套主题共 36 个图标，整理满列或通关时点亮；集齐一套奖励 🐚 +30。</p></div>
+        <div class="feat"><div class="ic">🎯</div><h3>三大挑战模式</h3><p>每日挑战每天一关自动打卡；限时挑战 60 秒每关 +8 秒；限步挑战每关限步连闯。</p></div>
+        <div class="feat"><div class="ic">🏆</div><h3>成就收集</h3><p>20 个成就等你解锁：连击达人、彩虹达人、拆解专家、图鉴收藏家、精准规划……</p></div>
+        <div class="feat"><div class="ic">📴</div><h3>离线可玩</h3><p>整个游戏都在本机运行，不联网、不注册、没有广告。</p></div>
+        <div class="feat"><div class="ic">💾</div><h3>自动存档</h3><p>进度、最佳步数与分数、主题、任务、图鉴、成就全部本地自动保存，旧存档自动兼容。</p></div>
       </div>
     </div>
   </section>
@@ -289,14 +295,14 @@
       <div class="dl-card">
         <div>
           <div class="app-head">
-            <img src="icon.svg" alt="海洋消消乐图标">
+            <img src="icon.svg" alt="消消乐图标">
             <div>
-              <h3>海洋消消乐</h3>
-              <p>OceanSort · 单人休闲整理游戏</p>
+              <h3>消消乐</h3>
+              <p>方块整理 · 单人休闲益智游戏</p>
             </div>
           </div>
           <div class="meta">
-            <div><span>版本</span><b id="metaVersion">v1.4.0</b></div>
+            <div><span>版本</span><b id="metaVersion">v2.0.0</b></div>
             <div><span>大小</span><b id="metaSize">约 0.4 MB</b></div>
             <div><span>更新</span><b id="metaDate">—</b></div>
             <div><span>系统要求</span><b>iOS 15.0+</b></div>
@@ -361,7 +367,7 @@
       </details>
       <details>
         <summary>游戏会收集我的数据吗？</summary>
-        <p>不会。游戏是纯本地网页打包进 App 的，不需要网络权限，没有统计 SDK、没有广告，关卡进度和最佳步数只存在你手机的本地存储里。</p>
+        <p>不会。游戏是纯本地网页打包进 App 的，不需要网络权限，没有统计 SDK、没有广告，关卡进度、贝壳、任务、图鉴和成就只存在你手机的本地存储里。</p>
       </details>
     </div>
   </section>
@@ -374,20 +380,18 @@
         <p>四句话就能学会</p>
       </div>
       <div class="grid-2">
-        <div class="rule"><div class="n">1</div><div><h3>拿起来，放下去</h3><p>点击一列<b>最上面的图标</b>把它拿起来，再点另一列的列身放下。</p></div></div>
-        <div class="rule"><div class="n">2</div><div><h3>只能放空列或同款</h3><p>目标列要么是<b>空列</b>，要么顶上已经是<b>相同图案</b>，否则放不进去。</p></div></div>
-        <div class="rule"><div class="n">3</div><div><h3>问号会翻开</h3><p>带 <b>?</b> 的蓝色格子里藏着图标，被上面的图标挡住时看不到，露到最上面就翻开。</p></div></div>
-        <div class="rule"><div class="n">4</div><div><h3>整理完就通关</h3><p>当每一列都只装着<b>同一种海洋生物</b>（或为空），这一关就过了；步数越少星星越多。</p></div></div>
+        <div class="rule"><div class="n">1</div><div><h3>拿起来，放下去</h3><p>点击一列<b>最上面的方块</b>把它拿起来，再点另一列的列身放下。</p></div></div>
+        <div class="rule"><div class="n">2</div><div><h3>只能放空列或同款</h3><p>目标列要么是<b>空列</b>，要么顶上已经是<b>相同图案</b>（或 🌈 彩虹方块）。</p></div></div>
+        <div class="rule"><div class="n">3</div><div><h3>问号会翻开</h3><p>带 <b>?</b> 的蓝色格子里藏着方块，被上面的方块挡住时看不到，露到最上面就翻开。</p></div></div>
+        <div class="rule"><div class="n">4</div><div><h3>整理完就通关</h3><p>当每一列都只装着<b>同一种方块</b>（或为空），这一关就过了；步数越少星星越多。</p></div></div>
       </div>
       <div class="grid-2" style="margin-top:16px">
-        <div class="feat"><div class="ic">↩︎</div><h3>撤销与重玩</h3><p>走错了点右上角 ↩︎ 撤销一步；☰ 菜单里可以 ⟳ 重玩本关，或打开模式与关卡列表回去补星。</p></div>
-        <div class="feat"><div class="ic">✨</div><h3>道具与贝壳补给站</h3><p>💡 提示高亮走法、➕ 加空列腾空位、✨ 魔法一步自动走；通关 / 每日 / 限时 / 任务 / 成就都能赚 🐚 贝壳，补给站永久升级道具次数、解锁星空主题。</p></div>
-        <div class="feat"><div class="ic">🔥</div><h3>连击与得分</h3><p>连续成功移动累计连击，连击越高每步得分越多；整理满一列额外 +30 分，通关再按步数奖励，撤销会回退分数。</p></div>
-        <div class="feat"><div class="ic">🎯</div><h3>三大挑战模式</h3><p>每日挑战每天一关自动打卡；限时挑战 60 秒起步、过一关 +8 秒；限步挑战每关限定步数连续闯关。</p></div>
-        <div class="feat"><div class="ic">📋</div><h3>每日任务</h3><p>每天随机 3 个任务（通关、连击、限时得分、不撤销通关等），完成领 🐚 贝壳，全部完成再 +15，0 点刷新。</p></div>
-        <div class="feat"><div class="ic">📖</div><h3>图鉴收集</h3><p>按主题展示 12 个图标，整理满列或通关点亮；集齐一套奖励 🐚 +30 并解锁成就「图鉴收藏家」。</p></div>
-        <div class="feat"><div class="ic">🎨</div><h3>主题与成就</h3><p>☰ 菜单里切换 4 套主题实时换肤；🏆 成就墙展示 18 个成就的达成情况。</p></div>
-        <div class="feat"><div class="ic">💾</div><h3>自动存档</h3><p>通关进度、最佳步数和分数、每日打卡、任务与图鉴、主题与成就都会自动保存，升级覆盖安装也不丢。</p></div>
+        <div class="feat"><div class="ic">🌈</div><h3>彩虹方块 &amp; 小锤子</h3><p>🌈 彩虹方块可以放到任意列、任何方块也能放到它上面、整理时当任意颜色用；🔨 小锤子每关 1 把，敲掉一列最上面的方块（算 1 步），适合拆掉挡路的方块。</p></div>
+        <div class="feat"><div class="ic">✨</div><h3>道具与贝壳补给站</h3><p>💡 提示（每关 3 次）高亮源列与目标列；➕ 加空列（1 次）多一格空位；✨ 魔法一步（1 次）自动走最优解；🔨 小锤子（1 次）。赚 🐚 贝壳可在补给站永久升级道具次数、解锁星空主题。</p></div>
+        <div class="feat"><div class="ic">🎨</div><h3>三套主题皮肤</h3><p>甜品 / 水果 / 星空三套皮肤，☰ 菜单里一键切换，实时更换图标、名字、配色、背景和弹窗配色。</p></div>
+        <div class="feat"><div class="ic">📋</div><h3>每日任务 &amp; 图鉴</h3><p>每天 3 个随机任务（通关、连击、限时得分、不撤销、用道具等）领贝壳；图鉴按主题展示 12 个方块的点亮进度，集齐一套 +30 贝壳。</p></div>
+        <div class="feat"><div class="ic">🎯</div><h3>三大挑战模式</h3><p>每日挑战每天一关自动打卡；限时挑战 60 秒起步、过一关 +8 秒，后期也会出现彩虹方块；限步挑战每关限定步数连续闯关。</p></div>
+        <div class="feat"><div class="ic">🏆</div><h3>成就 &amp; 存档</h3><p>20 个成就等你解锁，成就墙展示达成进度；进度、分数、主题、任务、图鉴、成就全部本地自动保存，升级覆盖安装不丢存档。</p></div>
       </div>
     </div>
   </section>
@@ -395,7 +399,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div>© 海洋消消乐 · 用 SwiftUI + WKWebView 打包的离线小游戏</div>
+    <div>© 消消乐 · 用 SwiftUI + WKWebView 打包的离线小游戏</div>
     <div>
       <a href="https://github.com/muxin520i/ocean-sort" target="_blank" rel="noopener">GitHub 仓库</a>
       &nbsp;·&nbsp;
