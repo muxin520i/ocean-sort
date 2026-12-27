@@ -276,7 +276,104 @@
   .ach.done .ast{color:#ffd166}
   .ach.locked .ai{filter:grayscale(1);opacity:.45}
 
+  .menu-body{display:flex;flex-direction:column}
+  .menu-side{display:flex;flex-direction:column}
+  .mode-card.endless{border-color:rgba(165,150,255,.46);background:linear-gradient(180deg,rgba(165,150,255,.18),rgba(255,255,255,.05))}
+  .mode-card.endless .mc-ic{filter:drop-shadow(0 2px 6px rgba(140,120,255,.5))}
+
+  .switch-row{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:left}
+  .switch-row .sw-label{flex:1;min-width:0;font-size:11px;color:rgba(220,244,255,.75);line-height:1.3}
+  .switch-row .sw-label b{display:block;font-size:12.5px;color:#fff}
+  .switch-btn{flex:none;min-width:58px;height:29px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#eaf8ff;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;padding:0 10px;transition:transform .1s ease}
+  .switch-btn:active{transform:scale(.95)}
+  .switch-btn.on{background:linear-gradient(180deg,#ffe58a,#ffc24a);color:#04243c;border-color:transparent;box-shadow:0 3px 0 #b97f12}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px;text-align:left}
+  .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px;min-width:0}
+  .stat-box span{display:block;font-size:11px;color:rgba(220,244,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-box b{display:block;font-size:17px;color:#fff;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+  @media (orientation:landscape) and (max-height:600px){
+    #app{
+      max-width:none;
+      display:grid;
+      grid-template-columns:minmax(164px,22%) minmax(0,1fr);
+      grid-template-rows:auto auto minmax(0,1fr) auto;
+      grid-template-areas:
+        "top   top"
+        "stats stats"
+        "tray  board"
+        "tip   board";
+      gap:5px 8px;
+      padding:calc(env(safe-area-inset-top) + 5px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 4px) calc(env(safe-area-inset-left) + 12px);
+    }
+    .topbar{grid-area:top;height:36px}
+    .logo{font-size:17px}
+    .logo em{font-size:18px}
+    .iconbtn{width:34px;height:34px;font-size:15px}
+    .stats{grid-area:stats;flex-direction:row}
+    .pill{height:26px;font-size:11.5px}
+    .tray{grid-area:tray;height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:8px;padding:10px;align-self:start}
+    .tray-slot{width:42px;height:42px;font-size:23px}
+    .tray-text{font-size:11.5px;padding-right:0;line-height:1.45}
+    .tray-text b{font-size:13px}
+    .combo-badge{top:6px;right:8px;padding:4px 8px;font-size:12px;transform:scale(.6);transform-origin:top right}
+    .combo-badge.show{transform:scale(1)}
+    .combo-badge.pop{animation:comboPopSide .26s cubic-bezier(.2,1.5,.4,1)}
+    .board-wrap{grid-area:board}
+    .tip{grid-area:tip;height:auto;text-align:left;white-space:normal;font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);align-self:start;max-height:100%}
+    .toast{bottom:14px}
+    .float-pop{top:38%}
+
+    .overlay{padding:8px 12px}
+    .card{padding:12px 16px;max-width:560px;border-radius:20px}
+    .card h2{font-size:19px}
+    .card .sub{font-size:12px;margin-bottom:8px;line-height:1.4}
+    .big-emoji{font-size:34px;margin-bottom:2px}
+    .stars{font-size:22px;margin:0 0 6px}
+    .result-row{margin-bottom:10px}
+    .result-box{padding:6px 4px}
+    .result-box b{font-size:15px}
+    .btn{height:40px;font-size:14px;border-radius:13px}
+    .btn.ghost{height:36px;font-size:12.5px}
+    .btn-row .btn+.btn{margin-top:0}
+    .rules{font-size:11.5px;line-height:1.5}
+    .rules p{margin-bottom:5px}
+    .ach-list{max-height:60vh}
+    .shop-list,.task-list{max-height:58vh}
+    .codex-grid{grid-template-columns:repeat(6,1fr)}
+    .codex-cell{font-size:22px}
+    #statsOverlay .card{max-width:840px}
+    .stat-grid{grid-template-columns:repeat(6,1fr);max-height:62vh;overflow:auto;margin-bottom:10px;gap:7px}
+    .stat-box{padding:5px 8px}
+    .stat-box b{font-size:14.5px}
+
+    .menu-card{max-width:780px;text-align:left}
+    .menu-card h2{text-align:center}
+    .menu-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px 16px;align-items:start}
+    .menu-main{min-width:0}
+    .menu-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+    .menu-side .btn{height:40px;font-size:12.5px}
+    .menu-side .btn+.btn{margin-top:0}
+    .menu-side .btn.wide{grid-column:1/-1}
+    .mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .mode-card{padding:5px 8px;gap:7px;min-width:0}
+    .mode-card .mc-ic{font-size:20px}
+    .mode-card .mc-tx{min-width:0;overflow:hidden}
+    .mode-card .mc-tx b{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mode-card .mc-tx small{font-size:9px;line-height:1.25}
+    .wallet{margin:0 0 5px;padding:2px 10px}
+    .switch-row{padding:4px 9px;margin-bottom:6px}
+    .switch-row .sw-label b{font-size:12px}
+    .switch-row .sw-label{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .theme-row{padding:4px 8px;margin-bottom:0}
+    .levels-grid{grid-template-columns:repeat(10,1fr);max-height:64px;margin:5px 0 0}
+    .lv{font-size:13px;border-radius:11px}
+    #levelsOverlay .sub{margin-top:0 !important;font-size:11px}
+  }
+  @keyframes comboPopSide{0%{transform:scale(1.5) rotate(-7deg)}100%{transform:scale(1) rotate(0)}}
+
 </style>
 </head>
 <body>
@@ -352,51 +449,59 @@
 
   <!-- 模式与关卡 -->
   <div class="overlay" id="levelsOverlay">
-    <div class="card">
+    <div class="card menu-card">
       <h2>模式与关卡</h2>
-      <div class="wallet">🐚 贝壳 <b id="shellCount">30</b></div>
-      <div class="mode-list">
-        <button class="mode-card daily" id="btnDaily">
-          <span class="mc-ic">📅</span>
-          <span class="mc-tx"><b>每日挑战</b><small id="dailyInfo">今日未完成</small></span>
-          <span class="mc-arrow">→</span>
-        </button>
-        <button class="mode-card timed" id="btnTimed">
-          <span class="mc-ic">⏱️</span>
-          <span class="mc-tx"><b>限时挑战</b><small id="timedInfo">60 秒起步 · 每过一关 +8 秒</small></span>
-          <span class="mc-arrow">→</span>
-        </button>
-        <button class="mode-card precise" id="btnPrecise">
-          <span class="mc-ic">🎯</span>
-          <span class="mc-tx"><b>限步挑战</b><small id="preciseInfo">限定步数内连闯 · 最高连过 0 关</small></span>
-          <span class="mc-arrow">→</span>
-        </button>
-      </div>
-      <div class="theme-row">
-        <span class="theme-label">🎨 主题</span>
-        <div class="theme-opts" id="themeOpts">
-          <button class="theme-btn" data-theme="sweet">🍭 甜品</button>
-          <button class="theme-btn" data-theme="fruit">🍉 水果</button>
-          <button class="theme-btn" data-theme="star" id="themeStarBtn">🔒 星空</button>
+      <div class="menu-body">
+        <div class="menu-main">
+          <div class="wallet">🐚 贝壳 <b id="shellCount">30</b></div>
+          <div class="mode-list">
+            <button class="mode-card daily" id="btnDaily">
+              <span class="mc-ic">📅</span>
+              <span class="mc-tx"><b>每日挑战</b><small id="dailyInfo">今日未完成</small></span>
+              <span class="mc-arrow">→</span>
+            </button>
+            <button class="mode-card timed" id="btnTimed">
+              <span class="mc-ic">⏱️</span>
+              <span class="mc-tx"><b>限时挑战</b><small id="timedInfo">60 秒起步 · 每关 +8 秒</small></span>
+              <span class="mc-arrow">→</span>
+            </button>
+            <button class="mode-card precise" id="btnPrecise">
+              <span class="mc-ic">🎯</span>
+              <span class="mc-tx"><b>限步挑战</b><small id="preciseInfo">限定步数内连闯 · 最高连过 0 关</small></span>
+              <span class="mc-arrow">→</span>
+            </button>
+            <button class="mode-card endless" id="btnEndless">
+              <span class="mc-ic">🕹️</span>
+              <span class="mc-tx"><b>无尽模式</b><small id="endlessInfo">不限步数一直闯 · 最高第 0 关</small></span>
+              <span class="mc-arrow">→</span>
+            </button>
+          </div>
+          <div class="switch-row">
+            <span class="sw-label"><b>🙈 暗牌模式</b>除每列顶部外全部盖住，靠推理和记忆</span>
+            <button class="switch-btn" id="btnBlind">关</button>
+          </div>
+          <div class="theme-row">
+            <span class="theme-label">🎨 主题</span>
+            <div class="theme-opts" id="themeOpts">
+              <button class="theme-btn" data-theme="sweet">🍭 甜品</button>
+              <button class="theme-btn" data-theme="fruit">🍉 水果</button>
+              <button class="theme-btn" data-theme="star" id="themeStarBtn">🔒 星空</button>
+            </div>
+          </div>
+          <div class="sub" style="margin:12px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
+          <div class="levels-grid" id="levelsGrid"></div>
         </div>
-      </div>
-      <div class="sub" style="margin:12px 0 0">经典关卡 · 已解锁 <b id="lvUnlocked">1</b> 关</div>
-      <div class="levels-grid" id="levelsGrid"></div>
-      <div class="btn-row">
-        <button class="btn ghost" id="btnTasks">📋 任务</button>
-        <button class="btn ghost" id="btnAch">🏆 成就</button>
-      </div>
-      <div class="btn-row" style="margin-top:9px">
-        <button class="btn ghost" id="btnShop">🛒 补给站</button>
-        <button class="btn ghost" id="btnCodex">📖 图鉴</button>
-      </div>
-      <div class="btn-row" style="margin-top:9px">
-        <button class="btn ghost" id="btnHelp2">玩法说明</button>
-        <button class="btn ghost" id="btnRestart2">⟳ 重玩本关</button>
-      </div>
-      <div class="btn-row" style="margin-top:9px">
-        <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
-        <button class="btn ghost" id="btnCloseLevels">返回游戏</button>
+        <div class="menu-side">
+          <button class="btn ghost" id="btnTasks">📋 任务</button>
+          <button class="btn ghost" id="btnAch">🏆 成就</button>
+          <button class="btn ghost" id="btnShop">🛒 补给站</button>
+          <button class="btn ghost" id="btnCodex">📖 图鉴</button>
+          <button class="btn ghost" id="btnStats">📊 数据</button>
+          <button class="btn ghost" id="btnHelp2">玩法说明</button>
+          <button class="btn ghost" id="btnRestart2">⟳ 重玩本关</button>
+          <button class="btn ghost" id="btnSound2">🔊 音效：开</button>
+          <button class="btn ghost wide" id="btnCloseLevels">返回游戏</button>
+        </div>
       </div>
     </div>
   </div>
@@ -414,6 +519,33 @@
       </div>
       <button class="btn" id="btnPreciseAgain">再来一次</button>
       <button class="btn ghost" id="btnPreciseExit" style="margin-top:9px">返回经典关卡</button>
+    </div>
+  </div>
+
+  <!-- 无尽模式结算 -->
+  <div class="overlay" id="endlessOverlay">
+    <div class="card">
+      <div class="big-emoji">🕹️</div>
+      <h2>无尽挑战结束</h2>
+      <div class="sub" id="endlessSub">一路闯到了这里，不错！</div>
+      <div class="result-row">
+        <div class="result-box"><span>通过关卡</span><b id="endlessCleared">0</b></div>
+        <div class="result-box"><span>本局得分</span><b id="endlessScore">0</b></div>
+        <div class="result-box"><span>最高关卡</span><b id="endlessBest">0</b></div>
+      </div>
+      <button class="btn" id="btnEndlessAgain">再来一局</button>
+      <button class="btn ghost" id="btnEndlessExit" style="margin-top:9px">返回经典关卡</button>
+    </div>
+  </div>
+
+  <!-- 我的数据 -->
+  <div class="overlay" id="statsOverlay">
+    <div class="card">
+      <div class="big-emoji">📊</div>
+      <h2>我的数据</h2>
+      <div class="sub">所有模式累计 · 已通关 <b id="statWins">0</b> 次</div>
+      <div class="stat-grid" id="statGrid"></div>
+      <button class="btn ghost" id="btnCloseStats">返回</button>
     </div>
   </div>
 
@@ -457,7 +589,7 @@
     <div class="card">
       <div class="big-emoji">🏆</div>
       <h2>成就</h2>
-      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">20</b> · 慢慢收集吧</div>
+      <div class="sub">已达成 <b id="achCount">0</b> / <b id="achTotal">23</b> · 慢慢收集吧</div>
       <div class="ach-list" id="achList"></div>
       <button class="btn ghost" id="btnCloseAch">返回</button>
     </div>
@@ -476,8 +608,9 @@
         <p><i>⑤</i><span>道具：<b>💡 提示</b>（每关 3 次）标出该走的列；<b>➕ 加空列</b>（每关 1 次）多一格空位；<b>✨ 魔法一步</b>（每关 1 次）自动替你走最优一步。</span></p>
         <p><i>⑥</i><span>连续成功移动会累计 <b>🔥 连击</b>，连击越高每步得分越多；整理满一列还有 <b>+30 分</b>。</span></p>
         <p><i>⑦</i><span><b>🌈 彩虹方块</b>（第 5 关起出现）：可以放到任意列，任何方块也能放到它上面；整理时它能当任意颜色用。<b>🔨 小锤子</b>可以敲掉一列最上面的方块（算 1 步）。</span></p>
-        <p><i>⑧</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、限步挑战和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
-        <p><i>⑨</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（第 3 套「星空」在 🛒 补给站解锁）、做 📋 <b>每日任务</b> 领贝壳、翻 📖 <b>图鉴</b>、看 🏆 成就，用 🐚 <b>贝壳</b> 升级道具次数。</span></p>
+        <p><i>⑧</i><span><b>🕹️ 无尽模式</b>：不限步数一直闯，难度越来越高，分数累计，随时可以停下结算；<b>🙈 暗牌模式</b>：在 ☰ 里打开开关后，每列只露出最上面一块，其余都是 <b>?</b>。</span></p>
+        <p><i>⑨</i><span>右上角 <b>☰</b> 里有每日挑战、限时挑战、限步挑战、无尽模式、暗牌开关和经典关卡；走错可点 <b>↩︎</b> 撤销。</span></p>
+        <p><i>⑩</i><span>在 <b>☰</b> 里还能换 🎨 <b>主题皮肤</b>（第 3 套「星空」在 🛒 补给站解锁）、做 📋 <b>每日任务</b> 领贝壳、翻 📖 <b>图鉴</b>、看 🏆 <b>成就</b> 和 📊 <b>数据</b>，用 🐚 <b>贝壳</b> 升级道具次数。</span></p>
       </div>
       <button class="btn" id="btnCloseHelp" style="margin-top:8px">开始整理</button>
     </div>
@@ -589,7 +722,10 @@ const ACHIEVEMENTS = [
   {id:'codex_one',    icon:'📖', name:'图鉴收藏家', desc:'集齐任意一套主题的 12 个图标', cond:function(st, sv){ return ['sweet','fruit','star'].some(function(k){ return ((sv.codex||{})[k]||[]).length >= 12; }); }},
   {id:'codex_all',    icon:'🌐', name:'万物图鉴',   desc:'集齐全部 3 套主题共 36 个图标', cond:function(st, sv){ return ['sweet','fruit','star'].every(function(k){ return ((sv.codex||{})[k]||[]).length >= 12; }); }},
   {id:'rainbow_win',  icon:'🌈', name:'彩虹达人',   desc:'通关 10 个带彩虹方块的关卡', cond:function(st){ return (st.rainbowWins||0) >= 10; }},
-  {id:'hammer5',      icon:'🔨', name:'拆解专家',   desc:'累计使用小锤子 5 次', cond:function(st){ return (st.hammerUsed||0) >= 5; }}
+  {id:'hammer5',      icon:'🔨', name:'拆解专家',   desc:'累计使用小锤子 5 次', cond:function(st){ return (st.hammerUsed||0) >= 5; }},
+  {id:'endless10',    icon:'🕹️', name:'无尽旅人',   desc:'无尽模式单局通过 10 关', cond:function(st, sv){ return (sv.endlessBest||0) >= 10; }},
+  {id:'blind10',      icon:'🙈', name:'暗牌高手',   desc:'开启暗牌模式通关 10 关', cond:function(st){ return (st.blindWins||0) >= 10; }},
+  {id:'score10k',     icon:'💰', name:'积少成多',   desc:'各模式累计得分达到 10000', cond:function(st){ return (st.totalScore||0) >= 10000; }}
 ];
 
 // 每日任务池（每天按日期随机抽 3 个）
@@ -602,17 +738,21 @@ const TASK_POOL = [
   {id:'precise_2',    icon:'🎯', title:'限步挑战连续通过 2 关',  desc:'一局限步挑战连过 2 关',   event:'precise2',   target:1, reward:12},
   {id:'use_hint',     icon:'💡', title:'使用 1 次提示道具',      desc:'点 💡 标出下一步',        event:'hint',       target:1, reward:8},
   {id:'use_magic',    icon:'✨', title:'使用 1 次魔法一步',      desc:'点 ✨ 自动走一步',        event:'magic',      target:1, reward:8},
-  {id:'full_cols_6',  icon:'📦', title:'累计整理满 6 列',        desc:'任意模式凑满一整列',     event:'fullCol',    target:6, reward:10}
+  {id:'full_cols_6',  icon:'📦', title:'累计整理满 6 列',        desc:'任意模式凑满一整列',     event:'fullCol',    target:6, reward:10},
+  {id:'endless_3',    icon:'🕹️', title:'无尽模式通过 3 关',      desc:'单局无尽模式连过 3 关',   event:'endless3',   target:1, reward:12},
+  {id:'blind_win',    icon:'🙈', title:'开启暗牌模式通关 1 关',  desc:'打开暗牌开关后再通关一关', event:'blindWin',   target:1, reward:10}
 ];
 
 const SAVE_KEY = 'ocean-sort-save-v1';
 const DEFAULT_STATS = {
   wins:0, classicWins:0, threeStarWins:0, maxCombo:0, dailyMaxStreak:0,
-  noUndoWins:0, hintsUsed:0, magicUsed:0, tasksDone:0, hammerUsed:0, rainbowWins:0
+  noUndoWins:0, hintsUsed:0, magicUsed:0, tasksDone:0, hammerUsed:0, rainbowWins:0,
+  totalMoves:0, totalScore:0, blindWins:0
 };
 const DEFAULT_SAVE = {
   unlocked:1, level:1, best:{}, bestScore:{}, sound:true, seenHelp:false,
   daily:{last:'', streak:0, best:0}, timedBest:0, preciseBest:0,
+  endlessBest:0, endlessBestScore:0, blind:false,
   shells:30, upgrades:{hint:0, extra:0, magic:0, hammer:0}, starUnlocked:false,
   theme:'sweet', themesUsed:'sweet', stats:DEFAULT_STATS, ach:{},
   codex:{sweet:[], fruit:[], star:[]}, codexReward:{}, tasks:null
@@ -635,6 +775,9 @@ function loadSave(){
     out.upgrades = Object.assign({hint:0, extra:0, magic:0, hammer:0}, s.upgrades || {});
     out.starUnlocked = !!s.starUnlocked;
     out.preciseBest = s.preciseBest || 0;
+    out.endlessBest = s.endlessBest || 0;
+    out.endlessBestScore = s.endlessBestScore || 0;
+    out.blind = !!s.blind;
     const codex = {sweet:[], fruit:[], star:[]};
     ['sweet','fruit','star'].forEach(function(k){
       const arr = (s.codex && Array.isArray(s.codex[k])) ? s.codex[k] : [];
@@ -910,6 +1053,7 @@ function generate(level){
 let state = null;
 let timed = null;
 let precise = null;
+let endless = null;
 let hintTimer = 0;
 
 function makeState(opts){
@@ -957,6 +1101,7 @@ function afterNewState(){
 function startLevel(level){
   level = Math.max(1, level | 0);
   stopTimed();
+  leaveEndless();
   precise = null;
   state = newClassicState(level);
   save.level = level;
@@ -972,6 +1117,7 @@ function startLevel(level){
 
 function startDaily(){
   stopTimed();
+  leaveEndless();
   precise = null;
   const key = dateKey();
   const cfg = {colors:7, cap:5, cols:9, hiddenRate:0.34, rainbows:1};
@@ -993,6 +1139,7 @@ function timedCfgFor(cleared){
 }
 function startTimed(){
   stopTimed();
+  leaveEndless();
   precise = null;
   timed = {timeLeft:60, score:0, cleared:0, lastTick:0, timer:0, awarded:false};
   closeAllOverlays();
@@ -1055,8 +1202,9 @@ function endTimed(){
     timedShells = cleared * 4;
     if(timedShells > 0) save.shells = (save.shells || 0) + timedShells;
   }
+  save.stats.totalScore = (save.stats.totalScore || 0) + score;
   if(score > (save.timedBest || 0)) save.timedBest = score;
-  if(timedShells > 0) persistSave();
+  persistSave();
   if(score >= 1200) recordTask('timed1200', 1);
   checkAchievements();
   $('timedScore').textContent = score;
@@ -1076,6 +1224,7 @@ function stopTimed(){
 /* ---------------- 限步挑战 ---------------- */
 function startPrecise(){
   stopTimed();
+  leaveEndless();
   closeAllOverlays();
   precise = {cleared:0, score:0};
   startPreciseRound();
@@ -1116,13 +1265,82 @@ function failPrecise(){
   state.hint = null;
   clearTimeout(hintTimer);
   updateComboBadge();
+  save.stats.totalScore = (save.stats.totalScore || 0) + precise.score;
   if(precise.cleared > (save.preciseBest || 0)){ save.preciseBest = precise.cleared; persistSave(); }
+  persistSave();
   checkAchievements();
   $('preciseCleared').textContent = precise.cleared;
   $('preciseScore').textContent = precise.score;
   $('preciseBest').textContent = save.preciseBest || 0;
   $('preciseSub').textContent = precise.cleared > 0 ? '连续通过 ' + precise.cleared + ' 关，差一点就更多！' : '用完步数前没整理完，试试先合并同色再腾空列';
   openOverlay('preciseOverlay');
+  updateHud();
+}
+
+/* ---------------- 无尽模式 ---------------- */
+function leaveEndless(){
+  if(!endless) return;
+  const e = endless;
+  endless = null;
+  save.stats.totalScore = (save.stats.totalScore || 0) + e.score;
+  if(e.cleared > (save.endlessBest || 0)) save.endlessBest = e.cleared;
+  if(e.score > (save.endlessBestScore || 0)) save.endlessBestScore = e.score;
+  persistSave();
+}
+function startEndless(){
+  stopTimed();
+  leaveEndless();
+  precise = null;
+  closeAllOverlays();
+  endless = {cleared:0, score:0};
+  startEndlessRound();
+}
+function startEndlessRound(){
+  const lv = endless.cleared + 1;
+  const g = generate(lv);
+  state = makeState({mode:'endless', level:lv, cfg:g.cfg, cols:g.cols});
+  state.hint = null;
+  clearTimeout(hintTimer);
+  render();
+  updateTray();
+  updateHud();
+  updateTip();
+  updateComboBadge();
+  if(endless.cleared === 0) toast('无尽模式：不限步数，难度一路加码！');
+}
+function endlessRoundCleared(){
+  if(!endless) return;
+  clearTimeout(hintTimer);
+  endless.cleared++;
+  state.score += 100 + Math.max(0, 200 - state.moves * 2);
+  endless.score += state.score;
+  const shellGain = 4;
+  save.shells = (save.shells || 0) + shellGain;
+  if(endless.cleared > (save.endlessBest || 0)) save.endlessBest = endless.cleared;
+  if(endless.score > (save.endlessBestScore || 0)) save.endlessBestScore = endless.score;
+  persistSave();
+  if(endless.cleared >= 3) recordTask('endless3', 1);
+  checkAchievements();
+  updateHud();
+  sfx('win');
+  floatPop('第 ' + endless.cleared + ' 关通过 · 🐚 +' + shellGain);
+  setTimeout(function(){
+    if(endless && state && state.mode === 'endless') startEndlessRound();
+  }, 750);
+}
+function endEndless(showResult){
+  if(!endless) return;
+  const e = endless;
+  if(state && state.mode === 'endless') state.win = true;
+  leaveEndless();
+  checkAchievements();
+  if(showResult === false) return;
+  $('endlessCleared').textContent = e.cleared;
+  $('endlessScore').textContent = e.score;
+  $('endlessBest').textContent = save.endlessBest || 0;
+  $('endlessSub').textContent = e.cleared >= 10 ? '一路闯过 ' + e.cleared + ' 关，太强了！' : (e.cleared > 0 ? '通过 ' + e.cleared + ' 关，下一局走得更远！' : '还没通过第 1 关，再来一局试试');
+  openOverlay('endlessOverlay');
+  updateComboBadge();
   updateHud();
 }
 
@@ -1186,13 +1404,14 @@ function render(opts){
       const isTop = ti === c.length - 1;
       const el = document.createElement('div');
       let cls = 'token';
-      if(tk.hidden) cls += ' hidden';
+      const masked = tk.hidden || (save.blind && !state.win && !isTop);
+      if(masked) cls += ' hidden';
       if(isTop) cls += ' top';
       if(isTop && sel === ci) cls += ' lifted';
       if(opts.popCol === ci && isTop) cls += ' pop';
       if(opts.flipCols && opts.flipCols.indexOf(ci) !== -1 && isTop) cls += ' flip';
       el.className = cls;
-      if(tk.hidden){
+      if(masked){
         el.textContent = '?';
       }else if(tk.t === -1){
         cls += ' rainbow';
@@ -1229,6 +1448,13 @@ function updateHud(){
   $('btnHammer').classList.toggle('off', (state.hammers <= 0 || state.mode === 'timed') && !state.hammerMode);
   $('btnHammer').classList.toggle('active', !!state.hammerMode);
   if(state.mode === 'timed'){ $('pillMoves').classList.remove('danger'); updateTimedUI(); return; }
+  if(state.mode === 'endless'){
+    $('pillLevel').innerHTML = '🕹 第 <b>' + state.level + '</b> 关';
+    $('pillMoves').classList.remove('danger');
+    $('pillMoves').innerHTML = '步数 <b>' + state.moves + '</b>';
+    $('pillScore').innerHTML = '得分 <b>' + ((endless ? endless.score : 0) + state.score) + '</b>';
+    return;
+  }
   if(state.mode === 'precise'){
     const left = Math.max(0, state.limit - state.moves);
     $('pillLevel').innerHTML = '第 <b>' + state.level + '</b> 关';
@@ -1237,7 +1463,7 @@ function updateHud(){
     $('pillScore').innerHTML = '得分 <b>' + state.score + '</b>';
     return;
   }
-  $('pillLevel').innerHTML = state.mode === 'daily' ? '📅 <b>每日挑战</b>' : '第 <b>' + state.level + '</b> 关';
+  $('pillLevel').innerHTML = (save.blind ? '🙈 ' : '') + (state.mode === 'daily' ? '📅 <b>每日挑战</b>' : '第 <b>' + state.level + '</b> 关');
   $('pillMoves').classList.remove('danger');
   $('pillMoves').innerHTML = '步数 <b>' + state.moves + '</b>';
   $('pillScore').innerHTML = '得分 <b>' + state.score + '</b>';
@@ -1252,7 +1478,9 @@ function updateTip(){
   if(state.win) tipEl.textContent = state.mode === 'timed' ? '本关通过！' : '整理完成！';
   else if(state.mode === 'timed') tipEl.textContent = '限时挑战：每通过一关 +8 秒，冲更高分！';
   else if(state.mode === 'precise') tipEl.textContent = '限步挑战：在步数用完前整理好，连续闯关！';
-  else if(state.mode === 'daily') tipEl.textContent = '每日挑战：每天一关，连续打卡不间断';
+  else if(state.mode === 'endless') tipEl.textContent = '无尽模式：不限步数，难度一路加码，☰ 里可结束本局结算';
+  else if(state.mode === 'daily') tipEl.textContent = save.blind ? '暗牌每日挑战：只有列顶可见，点 💡 可以找提示' : '每日挑战：每天一关，连续打卡不间断';
+  else if(save.blind) tipEl.textContent = '🙈 暗牌模式：只有每列顶部的方块可见，其余都藏在 ? 下面';
   else if(empty === 0) tipEl.textContent = '没有空列了，试试把相同图案叠在一起，或点 ➕ 加一列';
   else tipEl.textContent = '同一列的图案全部相同就整理好了';
 }
@@ -1364,6 +1592,7 @@ function onColumn(ci){
   tk.hidden = false;
   tc.push(tk);
   state.moves++;
+  save.stats.totalMoves = (save.stats.totalMoves || 0) + 1;
   state.sel = null;
   state.combo++;
   state.score += 10 * Math.min(state.combo, 8);
@@ -1455,6 +1684,10 @@ function winGame(){
   state.win = true;
   state.hint = null;
   clearTimeout(hintTimer);
+  if(save.blind && state.mode !== 'daily'){
+    save.stats.blindWins = (save.stats.blindWins || 0) + 1;
+    recordTask('blindWin', 1);
+  }
   // 全部翻开，看着舒服
   state.cols.forEach(function(c){ c.forEach(function(t){ t.hidden = false; }); });
   // 通关时把本局出现的图标都点亮进图鉴
@@ -1479,7 +1712,11 @@ function winGame(){
   sfx('win');
   confetti();
 
-  if(state.mode === 'daily'){ finishDailyWin(); return; }
+  if(state.mode === 'daily'){
+    if(save.blind){ save.stats.blindWins = (save.stats.blindWins || 0) + 1; recordTask('blindWin', 1); }
+    finishDailyWin(); return;
+  }
+  if(state.mode === 'endless'){ endlessRoundCleared(); return; }
 
   const level = state.level;
   const moves = state.moves;
@@ -1500,6 +1737,7 @@ function winGame(){
   if(stars === 3) save.stats.threeStarWins = (save.stats.threeStarWins || 0) + 1;
   const shellGain = stars === 3 ? 15 : 10;
   save.shells = (save.shells || 0) + shellGain;
+  save.stats.totalScore = (save.stats.totalScore || 0) + state.score;
   persistSave();
   recordTask('classicWin', 1);
   if(!state.usedUndo) recordTask('noUndo', 1);
@@ -1536,6 +1774,7 @@ function finishDailyWin(){
   if(d.streak > (save.stats.dailyMaxStreak || 0)) save.stats.dailyMaxStreak = d.streak;
   const shellGain = firstToday ? 15 : 3;
   save.shells = (save.shells || 0) + shellGain;
+  save.stats.totalScore = (save.stats.totalScore || 0) + state.score;
   persistSave();
   recordTask('dailyWin', 1);
   if(!state.usedUndo) recordTask('noUndo', 1);
@@ -1594,6 +1833,7 @@ function undo(){
 function restart(){
   if(!state || state.win) return;
   if(state.mode === 'timed'){ toast('限时挑战不能重玩，冲就完了'); return; }
+  if(state.mode === 'endless'){ endEndless(true); return; }
   if(state.mode === 'precise'){
     closeAllOverlays();
     startPreciseRound();
@@ -1707,6 +1947,7 @@ function smashTop(ci){
   state.hint = null;
   clearTimeout(hintTimer);
   state.moves++;
+  save.stats.totalMoves = (save.stats.totalMoves || 0) + 1;
   state.combo = 0;
   if(c.length && c[c.length - 1].hidden) c[c.length - 1].hidden = false;
   save.stats.hammerUsed = (save.stats.hammerUsed || 0) + 1;
@@ -1743,7 +1984,9 @@ function useHint(){
   recordTask('hint', 1);
   checkAchievements();
   const destEmpty = state.cols[to].length === 0;
-  const text = '💡 把第 ' + (from + 1) + ' 列的 ' + ty.e + ' ' + ty.name + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列');
+  const text = save.blind
+    ? '💡 把第 ' + (from + 1) + ' 列顶部的方块' + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列')
+    : '💡 把第 ' + (from + 1) + ' 列的 ' + ty.e + ' ' + ty.name + (destEmpty ? ' 放到第 ' + (to + 1) + ' 列空位' : ' 叠到第 ' + (to + 1) + ' 列');
   const id = Date.now();
   state.hint = {from:from, to:to, text:text, id:id};
   clearTimeout(hintTimer);
@@ -1957,7 +2200,7 @@ function showCodex(){
 }
 
 /* ---------------- 弹窗 ---------------- */
-const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay','shopOverlay','preciseOverlay','tasksOverlay','codexOverlay'];
+const OVERLAYS = ['winOverlay','levelsOverlay','helpOverlay','timedOverlay','achOverlay','shopOverlay','preciseOverlay','tasksOverlay','codexOverlay','endlessOverlay','statsOverlay'];
 function openOverlay(id){
   const t = $('toast');
   if(t){ t.classList.remove('show'); }
@@ -1975,14 +2218,76 @@ function refreshModeCards(){
   $('dailyInfo').textContent = done
     ? '今日已完成 ✓ · 连续 ' + (d.streak || 1) + ' 天 · 最佳 ' + (d.best || '—') + ' 步'
     : '今日未完成' + (d.streak ? ' · 当前连续 ' + d.streak + ' 天' : ' · 每天一关，连续打卡');
-  $('timedInfo').textContent = '60 秒起步 · 每过一关 +8 秒 · 最高 ' + (save.timedBest || 0) + ' 分';
+  $('timedInfo').textContent = '60 秒起步 · 每关 +8 秒 · 最高 ' + (save.timedBest || 0) + '\u00A0分';
   refreshThemeButtons();
   $('btnAch').textContent = '🏆 成就 ' + Object.keys(save.ach || {}).length + '/' + ACHIEVEMENTS.length;
   $('btnShop').textContent = '🛒 补给站';
   $('shellCount').textContent = save.shells || 0;
   $('preciseInfo').textContent = '限定步数内连闯 · 最高连过 ' + (save.preciseBest || 0) + ' 关';
+  $('endlessInfo').textContent = '不限步数一直闯 · 最高第 ' + (save.endlessBest || 0) + ' 关 · ' + (save.endlessBestScore || 0) + ' 分';
+  $('btnRestart2').textContent = (state && state.mode === 'endless') ? '🏁 结束无尽' : '⟳ 重玩本关';
+  refreshBlindUI();
   updateTaskBadge();
   updateSoundBtn();
+}
+
+/* ---------------- 暗牌模式 & 数据面板 ---------------- */
+function refreshBlindUI(){
+  const b = $('btnBlind');
+  if(!b) return;
+  b.classList.toggle('on', !!save.blind);
+  b.textContent = save.blind ? '开' : '关';
+}
+
+function toggleBlind(){
+  save.blind = !save.blind;
+  persistSave();
+  refreshBlindUI();
+  if(state){ render(); updateTip(); }
+  if(save.blind) toast('🙈 暗牌模式已开启：每列只露出最顶部一块');
+  else toast('暗牌模式已关闭：全部方块重新可见');
+}
+
+function showStats(){
+  const st = save.stats || {};
+  const codexTotal = ['sweet','fruit','star'].reduce(function(n, k){
+    return n + (((save.codex || {})[k] || []).length);
+  }, 0);
+  const achCount = Object.keys(save.ach || {}).length;
+  const items = [
+    ['🗺️ 经典通关', (st.classicWins || 0) + ' 关'],
+    ['⭐ 三星关卡', (st.threeStarWins || 0) + ' 关'],
+    ['🔥 最高连击', (st.maxCombo || 0) + ' 连'],
+    ['👣 累计移动', (st.totalMoves || 0) + ' 步'],
+    ['💰 累计得分', st.totalScore || 0],
+    ['🌈 彩虹通关', (st.rainbowWins || 0) + ' 关'],
+    ['🕹️ 无尽最高', (save.endlessBest || 0) + ' 关'],
+    ['🏆 无尽得分', save.endlessBestScore || 0],
+    ['🙈 暗牌通关', (st.blindWins || 0) + ' 关'],
+    ['⏱️ 限时最高', (save.timedBest || 0) + ' 分'],
+    ['🎯 限步最高', (save.preciseBest || 0) + ' 关'],
+    ['📅 每日最长', (st.dailyMaxStreak || 0) + ' 天'],
+    ['📋 任务领取', (st.tasksDone || 0) + ' 个'],
+    ['💡 提示使用', (st.hintsUsed || 0) + ' 次'],
+    ['✨ 魔法使用', (st.magicUsed || 0) + ' 次'],
+    ['🔨 锤子使用', (st.hammerUsed || 0) + ' 次'],
+    ['📖 图鉴收集', codexTotal + ' / 36'],
+    ['🏆 成就达成', achCount + ' / ' + ACHIEVEMENTS.length]
+  ];
+  const grid = $('statGrid');
+  grid.innerHTML = '';
+  items.forEach(function(it){
+    const d = document.createElement('div');
+    d.className = 'stat-box';
+    const sp = document.createElement('span');
+    sp.textContent = it[0];
+    const b = document.createElement('b');
+    b.textContent = it[1];
+    d.appendChild(sp); d.appendChild(b);
+    grid.appendChild(d);
+  });
+  $('statWins').textContent = st.wins || 0;
+  openOverlay('statsOverlay');
 }
 
 /* ---------------- 贝壳补给站 ---------------- */
@@ -2323,6 +2628,12 @@ $('btnCloseCodex').addEventListener('click', showLevels);
 $('btnPrecise').addEventListener('click', startPrecise);
 $('btnPreciseAgain').addEventListener('click', function(){ startPrecise(); });
 $('btnPreciseExit').addEventListener('click', function(){ startLevel(save.level || 1); });
+$('btnEndless').addEventListener('click', startEndless);
+$('btnEndlessAgain').addEventListener('click', startEndless);
+$('btnEndlessExit').addEventListener('click', function(){ startLevel(save.level || 1); });
+$('btnBlind').addEventListener('click', toggleBlind);
+$('btnStats').addEventListener('click', showStats);
+$('btnCloseStats').addEventListener('click', showLevels);
 Array.prototype.forEach.call(document.querySelectorAll('.theme-btn'), function(b){
   b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
 });
@@ -2355,10 +2666,10 @@ $('btnWinLevels').addEventListener('click', function(){
   closeAllOverlays();
   showLevels();
 });
-['winOverlay','levelsOverlay','helpOverlay','achOverlay','shopOverlay','tasksOverlay','codexOverlay'].forEach(function(id){
+['winOverlay','levelsOverlay','helpOverlay','achOverlay','shopOverlay','tasksOverlay','codexOverlay','statsOverlay','endlessOverlay'].forEach(function(id){
   $(id).addEventListener('click', function(e){
     if(e.target !== $(id)) return;
-    if(id === 'achOverlay' || id === 'shopOverlay' || id === 'tasksOverlay' || id === 'codexOverlay') showLevels();
+    if(id === 'achOverlay' || id === 'shopOverlay' || id === 'tasksOverlay' || id === 'codexOverlay' || id === 'statsOverlay') showLevels();
     else closeAllOverlays();
   });
 });
@@ -2398,15 +2709,17 @@ setTimeout(layout, 60);
 window.OceanGame = {
   get state(){ return state; },
   get timed(){ return timed; },
-  startLevel, startDaily, startTimed, startPrecise, generate, generateWith, levelConfig, solvePath,
-  checkWin, onColumn, useHint, useMagic, addColumn, toggleHammer, smashTop, endTimed, timedRoundCleared, failPrecise,
+  startLevel, startDaily, startTimed, startPrecise, startEndless, endEndless, generate, generateWith, levelConfig, solvePath,
+  checkWin, winGame, onColumn, useHint, useMagic, addColumn, toggleHammer, smashTop, endTimed, timedRoundCleared, failPrecise,
   setTheme, showAch, showShop, buyShopItem, checkAchievements,
   showTasks, claimTask, recordTask, todayTasks, showCodex, discoverType,
+  toggleBlind, showStats,
   get themes(){ return THEMES; },
   get achievements(){ return ACHIEVEMENTS; },
   get shopItems(){ return SHOP_ITEMS; },
   get taskPool(){ return TASK_POOL; },
   get precise(){ return precise; },
+  get endless(){ return endless; },
   _save: function(){ return save; }
 };
 })();
